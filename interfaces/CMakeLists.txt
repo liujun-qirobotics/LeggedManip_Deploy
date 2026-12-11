@@ -1,0 +1,17 @@
+set(UNITREE_SDK_ROOT "${PROJECT_SOURCE_DIR}/third_party/installed/unitree_sdk2" CACHE PATH "Unitree SDK2 install prefix")
+set(IDLC "${PROJECT_SOURCE_DIR}/third_party/installed/cyclonedds-tools/bin/idlc" CACHE FILEPATH "Cyclone DDS 0.10.2 idlc")
+if(NOT EXISTS "${UNITREE_SDK_ROOT}/lib/libddsc.so" OR NOT EXISTS "${IDLC}")
+  message(FATAL_ERROR "Pinned DDS dependencies not installed; run scripts/install_sim.sh or scripts/install_real.sh")
+endif()
+set(GENERATED_DIR "${CMAKE_CURRENT_BINARY_DIR}/generated")
+file(MAKE_DIRECTORY "${GENERATED_DIR}")
+set(DDS_SOURCES)
+foreach(name ArmState ArmCommand TaskCommand RLStatus RLDebug SimModeRequest SimModeResponse SimVisualization SimGripperCommand)
+  add_custom_command(OUTPUT "${GENERATED_DIR}/${name}.c" "${GENERATED_DIR}/${name}.h"
+    COMMAND "${CMAKE_COMMAND}" -E env --unset=LD_LIBRARY_PATH "${IDLC}" -o "${GENERATED_DIR}" "${CMAKE_CURRENT_SOURCE_DIR}/dds/idl/${name}.idl"
+    DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/dds/idl/${name}.idl" VERBATIM)
+  list(APPEND DDS_SOURCES "${GENERATED_DIR}/${name}.c")
+endforeach()
+add_library(go2_piper_dds_types STATIC ${DDS_SOURCES})
+target_include_directories(go2_piper_dds_types PUBLIC "${GENERATED_DIR}" "${UNITREE_SDK_ROOT}/include")
+target_link_libraries(go2_piper_dds_types PUBLIC "${UNITREE_SDK_ROOT}/lib/libddsc.so")

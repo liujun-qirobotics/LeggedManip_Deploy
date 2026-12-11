@@ -1,0 +1,12 @@
+module go2_piper { module dds {
+ @final struct SimVisualization {
+  unsigned long protocol_version;
+  unsigned long long source_id;
+  unsigned long long sequence_number;
+  double simulation_time;
+  double root_pose[7];
+  float joint_position[18];
+  boolean fingers_valid;
+  float finger_position[2];
+ };
+}; };

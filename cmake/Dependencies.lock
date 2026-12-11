@@ -1,0 +1,16 @@
+# Exact upstream sources; runtime verified on x86_64, aarch64 package checksum verified only.
+UNITREE_URL=https://github.com/unitreerobotics/unitree_sdk2.git
+UNITREE_TAG=2.0.2
+UNITREE_COMMIT=811bc77cdcffb4691d4b40172f9a57857bf6cffb
+UNITREE_MUJOCO_URL=https://github.com/unitreerobotics/unitree_mujoco.git
+UNITREE_MUJOCO_COMMIT=1eb6642e3f3fdfb7fb13a9794fd6a2dd93ea0e7d
+CYCLONEDDS_URL=https://github.com/eclipse-cyclonedds/cyclonedds.git
+CYCLONEDDS_TAG=0.10.2
+CYCLONEDDS_COMMIT=9995905bce6c4cf9f740d6438bbf7fcfd1c83dfd
+ONNXRUNTIME_URL=https://github.com/microsoft/onnxruntime.git
+ONNXRUNTIME_TAG=v1.23.2
+ONNXRUNTIME_COMMIT=a83fc4d58cb48eb68890dd689f94f28288cf2278
+ORT_X64_URL=https://github.com/microsoft/onnxruntime/releases/download/v1.23.2/onnxruntime-linux-x64-1.23.2.tgz
+ORT_X64_SHA256=1fa4dcaef22f6f7d5cd81b28c2800414350c10116f5fdd46a2160082551c5f9b
+ORT_AARCH64_URL=https://github.com/microsoft/onnxruntime/releases/download/v1.23.2/onnxruntime-linux-aarch64-1.23.2.tgz
+ORT_AARCH64_SHA256=7c63c73560ed76b1fac6cff8204ffe34fe180e70d6582b5332ec094810241e5c

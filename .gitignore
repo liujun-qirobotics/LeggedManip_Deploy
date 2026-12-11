@@ -1,0 +1,31 @@
+# External sources, downloaded packages and local dependency installations.
+/third_party/
+/.deps/
+
+# Build output, runtime logs and temporary build directories.
+/build/
+/build-*/
+/cmake-build-*/
+/logs/
+CMakeFiles/
+CMakeCache.txt
+compile_commands.json
+*.o
+*.a
+*.so
+*.so.*
+*.py[cod]
+__pycache__/
+*.log
+
+# Local settings, editor data and credentials.
+/config/*.local.yaml
+/.agents/
+/.codex/
+/.aws/
+/.env
+/.env.*
+.vscode/
+.idea/
+*.swp
+*~

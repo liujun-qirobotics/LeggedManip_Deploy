@@ -1,0 +1,8 @@
+source: user_confirmed
+training_task: GO2-PIPER-WBC
+checkpoint: model_9999.pt
+checkpoint_sha256: 7093c9de3e8583c3cc95f46ccb1c7ae414a49e0043858d20be06d509bb2bba26
+onnx_sha256: 4b22c59e67ccc05a9e28cad3489e87083d4041d323909d96d6dbf00dec5f03cc
+training_config: /home/ub/software/LeggedManip_Lab/mujoco/deploy/deploy_mujoco/go2_piper/config_wbc.yaml
+training_config_sha256: 6caaba479e25c02fca8371124e7c026ea7baedb01a3ca6d34ca3c53d70faaeff
+note: source checkpoint confirmed by user; export provenance not independently verified

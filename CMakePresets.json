@@ -1,0 +1,8 @@
+{
+  "version": 3,
+  "configurePresets": [
+    {"name":"sim", "generator":"Unix Makefiles", "binaryDir":"${sourceDir}/build/sim", "cacheVariables":{"CMAKE_BUILD_TYPE":"Release", "BUILD_SIM":"ON", "BUILD_REAL":"OFF", "BUILD_TESTING":"ON"}},
+    {"name":"real", "generator":"Unix Makefiles", "binaryDir":"${sourceDir}/build/real", "cacheVariables":{"CMAKE_BUILD_TYPE":"Release", "BUILD_SIM":"OFF", "BUILD_REAL":"ON", "BUILD_TESTING":"ON"}}
+  ],
+  "buildPresets": [{"name":"sim", "configurePreset":"sim"}, {"name":"real", "configurePreset":"real"}]
+}

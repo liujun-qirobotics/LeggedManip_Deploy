@@ -1,0 +1,105 @@
+<mujoco model="mapping_fixture">
+  <worldbody>
+    <body name="base_link" pos="0 0 1">
+      <freejoint/>
+      <geom type="sphere" size="0.1" mass="1"/>
+      <site name="imu"/>
+      <body name="b0" pos="0 0 0.00">
+        <joint name="FL_hip_joint" type="hinge" axis="0 0 1"/>
+        <geom type="sphere" size="0.01" mass="0.1"/>
+      </body>
+      <body name="b1" pos="0 0 0.01">
+        <joint name="FL_thigh_joint" type="hinge" axis="0 0 1"/>
+        <geom type="sphere" size="0.01" mass="0.1"/>
+      </body>
+      <body name="b2" pos="0 0 0.02">
+        <joint name="FL_calf_joint" type="hinge" axis="0 0 1"/>
+        <geom type="sphere" size="0.01" mass="0.1"/>
+      </body>
+      <body name="b3" pos="0 0 0.03">
+        <joint name="FR_hip_joint" type="hinge" axis="0 0 1"/>
+        <geom type="sphere" size="0.01" mass="0.1"/>
+      </body>
+      <body name="b4" pos="0 0 0.04">
+        <joint name="FR_thigh_joint" type="hinge" axis="0 0 1"/>
+        <geom type="sphere" size="0.01" mass="0.1"/>
+      </body>
+      <body name="b5" pos="0 0 0.05">
+        <joint name="FR_calf_joint" type="hinge" axis="0 0 1"/>
+        <geom type="sphere" size="0.01" mass="0.1"/>
+      </body>
+      <body name="b6" pos="0 0 0.06">
+        <joint name="RL_hip_joint" type="hinge" axis="0 0 1"/>
+        <geom type="sphere" size="0.01" mass="0.1"/>
+      </body>
+      <body name="b7" pos="0 0 0.07">
+        <joint name="RL_thigh_joint" type="hinge" axis="0 0 1"/>
+        <geom type="sphere" size="0.01" mass="0.1"/>
+      </body>
+      <body name="b8" pos="0 0 0.08">
+        <joint name="RL_calf_joint" type="hinge" axis="0 0 1"/>
+        <geom type="sphere" size="0.01" mass="0.1"/>
+      </body>
+      <body name="b9" pos="0 0 0.09">
+        <joint name="RR_hip_joint" type="hinge" axis="0 0 1"/>
+        <geom type="sphere" size="0.01" mass="0.1"/>
+      </body>
+      <body name="b10" pos="0 0 0.10">
+        <joint name="RR_thigh_joint" type="hinge" axis="0 0 1"/>
+        <geom type="sphere" size="0.01" mass="0.1"/>
+      </body>
+      <body name="b11" pos="0 0 0.11">
+        <joint name="RR_calf_joint" type="hinge" axis="0 0 1"/>
+        <geom type="sphere" size="0.01" mass="0.1"/>
+      </body>
+      <body name="b12" pos="0 0 0.12">
+        <joint name="joint1" type="hinge" axis="0 0 1"/>
+        <geom type="sphere" size="0.01" mass="0.1"/>
+      </body>
+      <body name="b13" pos="0 0 0.13">
+        <joint name="joint2" type="hinge" axis="0 0 1"/>
+        <geom type="sphere" size="0.01" mass="0.1"/>
+      </body>
+      <body name="b14" pos="0 0 0.14">
+        <joint name="joint3" type="hinge" axis="0 0 1"/>
+        <geom type="sphere" size="0.01" mass="0.1"/>
+      </body>
+      <body name="b15" pos="0 0 0.15">
+        <joint name="joint4" type="hinge" axis="0 0 1"/>
+        <geom type="sphere" size="0.01" mass="0.1"/>
+      </body>
+      <body name="b16" pos="0 0 0.16">
+        <joint name="joint5" type="hinge" axis="0 0 1"/>
+        <geom type="sphere" size="0.01" mass="0.1"/>
+      </body>
+      <body name="b17" pos="0 0 0.17">
+        <joint name="joint6" type="hinge" axis="0 0 1"/>
+        <geom type="sphere" size="0.01" mass="0.1"/>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <motor name="m0" joint="FL_hip_joint" gear="1"/>
+    <motor name="m1" joint="FL_thigh_joint" gear="1"/>
+    <motor name="m2" joint="FL_calf_joint" gear="1"/>
+    <motor name="m3" joint="FR_hip_joint" gear="1"/>
+    <motor name="m4" joint="FR_thigh_joint" gear="1"/>
+    <motor name="m5" joint="FR_calf_joint" gear="1"/>
+    <motor name="m6" joint="RL_hip_joint" gear="1"/>
+    <motor name="m7" joint="RL_thigh_joint" gear="1"/>
+    <motor name="m8" joint="RL_calf_joint" gear="1"/>
+    <motor name="m9" joint="RR_hip_joint" gear="1"/>
+    <motor name="m10" joint="RR_thigh_joint" gear="1"/>
+    <motor name="m11" joint="RR_calf_joint" gear="1"/>
+    <motor name="m12" joint="joint1" gear="1"/>
+    <motor name="m13" joint="joint2" gear="1"/>
+    <motor name="m14" joint="joint3" gear="1"/>
+    <motor name="m15" joint="joint4" gear="1"/>
+    <motor name="m16" joint="joint5" gear="1"/>
+    <motor name="m17" joint="joint6" gear="1"/>
+  </actuator>
+  <sensor>
+    <framequat name="imu_quat" objtype="site" objname="imu"/>
+    <gyro name="imu_gyro" site="imu"/>
+  </sensor>
+</mujoco>

@@ -1,0 +1,37 @@
+schema_version: 1
+# Provisional simulation mappings; not approved for OEM remote or hardware.
+simulation:
+  deadzone: 0.08
+  axis_signs: [1, 1, 1, 1] # LX, LY, RX, RY after Xbox normalization
+  # Match the selected training snapshot's base_velocity.limit_ranges.
+  max_forward: 1.0
+  max_lateral: 0.6
+  max_yaw: 1.0
+  arm_xy_rate: 0.05
+  arm_z_rate: 0.05
+  # Simulation-only relative roll/pitch/yaw rates and conservative bounds in radians.
+  arm_rpy_rate: [0.3, 0.3, 0.3]
+  arm_rpy_min: [-0.5, -0.5, -0.5]
+  arm_rpy_max: [0.5, 0.5, 0.5]
+  arm_layer_threshold: 0.6
+  max_linear_accel: 0.4
+  max_yaw_accel: 0.4
+  # Training-command bounds, not physical safety limits.
+  arm_min: [0.45, -0.35, 0.1]
+  arm_max: [0.7, 0.35, 0.8]
+  buttons:
+    modifier: L1
+    wbc: Y
+    hold: A
+    stand: X
+
+# Linux joystick event IDs; adjust only after observing gamepad_calibrate output.
+xbox:
+  axes: {lx: 0, ly: 1, lt: 2, rx: 3, ry: 4, rt: 5, dpad_x: 6, dpad_y: 7}
+  buttons: {a: 0, b: 1, x: 2, y: 3, l1: 4, r1: 5, select: 6, start: 7}
+  calibration:
+    stick_center: [0, 0, 0, 0]          # LX, LY, RX, RY raw centers
+    stick_min: [-32767, -32767, -32767, -32767]
+    stick_max: [32767, 32767, 32767, 32767]
+    trigger_min: [-32767, -32767]       # LT, RT raw released
+    trigger_max: [32767, 32767]          # LT, RT raw fully pressed

@@ -1,0 +1,22 @@
+module go2_piper {
+  module dds {
+    @final struct ArmState {
+      unsigned long protocol_version;
+      unsigned long long source_id;
+      unsigned long long sequence_number;
+      unsigned long long sample_time_ns;
+      unsigned long clock_type;
+      float q[6];
+      float dq[6];
+      float tau[6];
+      boolean q_valid[6];
+      boolean dq_valid[6];
+      boolean tau_valid[6];
+      boolean connected;
+      boolean enabled;
+      unsigned long fault_code;
+      unsigned long control_mode;
+      unsigned long capabilities;
+    };
+  };
+};
