@@ -1,0 +1,10 @@
+uint8 WBC=1
+uint8 HOLD=2
+uint8 LIE=3
+uint8 STAND=4
+uint8 mode
+---
+# Queued means accepted for processing, not that the mode transition succeeded.
+bool queued
+uint64 request_id
+string reason

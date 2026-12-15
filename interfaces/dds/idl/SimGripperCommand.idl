@@ -1,9 +1,0 @@
-module go2_piper { module dds {
- @final struct SimGripperCommand {
-  unsigned long protocol_version;
-  unsigned long long session_id;
-  unsigned long long sequence_number;
-  float target[2];
-  unsigned long valid_for_ms;
- };
-}; };

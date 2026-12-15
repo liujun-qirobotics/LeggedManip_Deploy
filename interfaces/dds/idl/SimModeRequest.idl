@@ -1,8 +1,0 @@
-module go2_piper { module dds {
- @final struct SimModeRequest {
-  unsigned long protocol_version;
-  unsigned long long client_id;
-  unsigned long long request_id;
-  unsigned long command;
- };
-}; };

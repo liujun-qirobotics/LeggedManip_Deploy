@@ -29,3 +29,7 @@ __pycache__/
 .idea/
 *.swp
 *~
+
+# Local 1205 scanned scene assets, too large for normal Git hosting.
+/f1-1205_locomotion_scene/
+/f1-1205_locomotion_scene.zip

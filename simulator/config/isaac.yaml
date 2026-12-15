@@ -1,0 +1,8 @@
+# Scene paths are relative to the repository root; the training USD is read in place.
+scene: f1-1205_locomotion_scene/isaac/scene_with_visual.usda
+training_root: /home/ub/software/LeggedManip_Lab
+ground_height: -1.42953968 # world z at spawn; policy z is relative to this reference
+spawn_xyz: [-28.85288, 17.43443, -1.07953968] # scanned ground z + 0.35 m
+physics_dt: 0.005
+publish_period: 0.02
+command_timeout: 0.25

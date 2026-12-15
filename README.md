@@ -1,60 +1,49 @@
-# Go2 + PiPER RL 部署（开发中）
+# LeggedManip 部署项目：Isaac Sim 迁移中
 
-设计基线见 [Go2_PiPER_RL_Deploy_Design.md](Go2_PiPER_RL_Deploy_Design.md)，实际进展见 [docs/progress.md](docs/progress.md)。本项目使用系统工具链，不使用 Conda。
+当前阶段保留 Go2 + PiPER 的 WBC C++ 策略核心、ONNX 策略、通用 Xbox 手柄输入以及与仿真器无关的状态和动作处理。项目正转向 ROS 2 + Isaac Sim 5.1；ROS 2 接口、WBC 节点及 Isaac Sim 仿真适配已实现；技能层与真机控制尚未实现。
 
-当前提供带可选图形窗口的 MuJoCo 仿真、C++ ONNX 策略核心，以及通过仿真 DDS 请求切换的站立、WBC、返回站立和趴下流程；完整闭环行为和硬件安全验收尚未完成。实机功能尚未实现，运行脚本会明确返回失败。依赖安装将 Unitree SDK2 和 Cyclone DDS 源码克隆至 `third_party/`，ONNX Runtime 使用官方预编译 C++ 发布包；下载包和安装库放在 `third_party/downloads/`、`third_party/installed/`，所有编译中间产物及项目程序放在 `build/`，需要 GitHub 网络、系统编译工具及预先准备的 MuJoCo SDK。
+## 安装与构建公共核心
 
-本机验证方式（可通过 `--mujoco-root PATH` 指定 MuJoCo SDK）：
-
-```bash
-./scripts/install_sim.sh
-./scripts/build_sim.sh
-ctest --test-dir build/sim --output-on-failure
-./build/sim/simulator/mujoco_model_probe /home/ub/software/LeggedManip_Lab/mujoco/robots/go2_piper/scene.xml
-./build/sim/simulator/policy_probe /home/ub/software/LeggedManip_Lab/logs/rsl_rl/go2_piper_wbc/2026-11-30_16-47-42_GO2_PIPER_WBC_4096_10000/exported/policy.onnx
-./scripts/build_real.sh
-ctest --test-dir build/real --output-on-failure
-```
-
-real 构建当前仅编译公共代码与 DDS 类型，不生成硬件驱动。`install_real.sh` 仅安装公共依赖，硬件专用依赖和设备驱动尚未实现。探测工具使用 XML 自身的时间步长，不等同原 Python 控制程序。
-
-DDS 测试仅使用本机回环网卡和专用 Domain，但受限环境可能不允许枚举网络接口；需要在允许本地网络操作的环境运行。若环境中存在其他 Cyclone DDS 版本，应避免通过 `LD_LIBRARY_PATH` 覆盖项目依赖。
-
-用户确认的真机平台为 Ubuntu 22.04 x86_64。项目计划同时支持真机本地编译和在真机运行预编译产物；两种方式尚未实现或在真机验证，详见进度记录。
-
-当前阶段可手动验证仿真状态发布（仅本机回环、DDS Domain 1、有限步数）：
+在 Ubuntu 22.04 使用系统 C++ 工具链，不要求部署核心使用 Conda。准备 CMake、C++ 编译器、`libyaml-cpp-dev`、`libssl-dev`、`curl` 后：
 
 ```bash
-./build/sim/simulator/sim_state_publisher /home/ub/software/LeggedManip_Lab/mujoco/robots/go2_piper/scene.xml 1000
+./scripts/install_core_deps.sh   # 下载并校验官方 ONNX Runtime C++ 发布包
+./scripts/build_core.sh
+ctest --test-dir build/core --output-on-failure
+./build/core/controller/policy_probe policies/go2_piper/policy.onnx
 ```
 
-该命令默认不接收关节命令；显式添加 `--accept-sim-commands` 后才启用仿真专用命令和 PD。默认姿态及模型使用训练仓库的原始 MJCF。当前 Go2 消息只填充腿部位置、速度和 IMU，其他字段没有有效性标记，不能当作完整设备状态用于控制。训练配置、MJCF qpos 与旧 Python 的顺序和转换规则见 [关节顺序规范](docs/joint_order.md)；真实策略轨迹对齐尚未完成。
+ONNX Runtime 下载包和安装目录在 `third_party/`，核心编译产物在 `build/core/`。也可通过 CMake 变量 `ONNXRUNTIME_ROOT` 指向已准备的官方 C++ 发布包。`env -u LD_LIBRARY_PATH` 可以避免当前 shell 中其他库覆盖项目依赖。
 
-真机安装脚本支持自动识别 x86_64/aarch64 并准备公共依赖；缺少系统包时会通过 apt 安装，可能需要 sudo。aarch64 的发布包哈希已核对，但尚未在 ARM64 设备实测。网卡、CAN、固件和设备安全设置须根据实际硬件确认，脚本不会自动使能设备。
+## 项目内容
 
-离线策略对齐测试：
+- `controller/`：WBC 策略、模式切换与平滑过渡的公共核心；已提供 ROS 2 节点并接入 Isaac Sim。旧 `sim_fsm.hpp` 仅作迁移参考，实际新接口见 `wbc_controller.hpp`。
+- `interfaces/include/`：与通信后端解耦的状态、命令和关节名称类型，不是已完成的 ROS 2 消息接口。
+- `simulator/`：Isaac Sim 适配和场景配置，启动说明见 [Isaac Sim 仿真部署](docs/isaac_sim.md)。
+- `ros2_ws/src/`：ROS 2 消息、模式服务与 WBC 节点，详情见 [ROS 2 接口说明](docs/ros2_wbc.md)。
+- `teleop/`、`config/teleop.yaml`：通用 Xbox 兼容手柄输入及映射；尚未连接 ROS 2 或仿真控制器。
+- `policies/go2_piper/`：ONNX 策略、参数和来源清单。
+- `tests/fixtures/`：旧策略数值回归参考轨迹，用来检查重构前后的推理一致性，不证明 Isaac Sim 闭环一致。
+
+## 后续阶段
+
+1. 完成手柄、夹爪和相机接入，继续调试 Isaac Sim 闭环和场景碰撞。
+2. WBC 仿真闭环稳定后，增加 ROS 2 Action 和技能子行为树。
+
+Isaac Sim 环境和训练仓库不由本阶段安装或修改。当前 `TaskCommand.idl` 及旧原生 DDS 接口已移除，ROS 2 消息类型已定义。
+
+## Isaac Sim 场景预览
+
+使用本机已有的 Isaac Sim 5.1 和 `env_leggedmanip`：
 
 ```bash
-./build/sim/controller/replay_reference policies/go2_piper/deploy.yaml tests/fixtures/wbc_reference.jsonl
+./scripts/preview_isaac_scene.sh
+# 或指定其他 USD 场景（默认镜头仍指向 1205 场景出生点）
+./scripts/preview_isaac_scene.sh /absolute/path/to/scene.usda
 ```
 
-仿真通信测试入口需要在两个终端启动，固定使用 DDS Domain 1 和回环网卡：
+默认加载 `f1-1205_locomotion_scene/isaac/scene_with_visual.usda`；仅预览碰撞地面时可指定同目录的 `scene.usda`。脚本默认使用 `/home/ub/software/isaac-sim-5.1.0` 和 `/home/ub/miniconda3`，可分别通过 `ISAAC_SIM_ROOT`、`LEGGEDMANIP_CONDA_ROOT` 覆盖。楼体 NuRec 外观是否可见取决于 Isaac Sim 的渲染支持；该预览不加载机器人、不启动控制。场景提供方说明墙体没有碰撞、扫描空洞可能导致掉落。
 
-```bash
-# 终端 1：实际训练侧 MJCF、仿真步数、允许仿真命令
-./build/sim/simulator/sim_state_publisher /home/ub/software/LeggedManip_Lab/mujoco/robots/go2_piper/scene.xml 2000 --accept-sim-commands
-# 终端 2：显式选择仿真测试，运行 100 个策略周期
-./build/sim/controller/sim_policy_test --simulation-test policies/go2_piper/deploy.yaml 100
-```
+## WBC 核心接入约定
 
-该直接测试入口使用固定任务指令，不经过仿真状态机，不包含原 Python 的墙钟预热、碰撞保护或完整的闭环行为验收，不能用于真机。sim 模式下腿部命令超时 50 ms、机械臂最多 100 ms；到期清空仿真控制量。这些值及零力矩处理仅供仿真，不是实机安全策略。
-
-实验性仿真状态机可用 `sim_policy_test --fsm-sim policies/go2_piper/deploy.yaml 600 --request-rl` 启动，需要另行启动上述接受仿真命令的模拟器。它先进行仿真站立和机械臂准备，再根据关节误差尝试进入 RL；阈值和动作仅供实验。当前实际 MJCF 的站立准备未通过：后腿大腿关节误差超过阈值而超时。姿态稳定检查、Hold/LieDown 执行动作和交互请求仍未完成，不能用于实机。
-
-`manifest.yaml` 记录模型、checkpoint 和配置来源及哈希；加载 `deploy.yaml` 时现在会校验同目录 manifest 内的 ONNX SHA-256，不匹配会拒绝加载。它不替代策略控制参数或证明实机安全。
-
-仿真模型和场景存放于 [simulator/robot/go2_piper](simulator/robot/go2_piper)，场景路径及仿真参数由 [simulation.yaml](simulator/config/simulation.yaml) 配置，运行时读取。默认站立及 WBC/Hold/Lie 切换方式见 [仿真模式说明](docs/simulation_modes.md)。该流程目前仅适用于本机仿真，可选接入 Xbox 兼容手柄，未接入真机。
-
-手柄映射及已知限制见 [遥控输入说明](docs/teleop.md)；真机部署阶段见 [真机部署规划](docs/real_deployment_plan.md)。
-
-WBC 仿真中按住 LT+RB 进入末端姿态调整层；切层时需先将右摇杆及方向键回中。具体按键、坐标语义和只读遥控器监控方式见 [遥控输入说明](docs/teleop.md)。
+`WbcController::Step` 由适配层以策略周期调用，输入关节、机体状态和目标，输出关节目标及 PD 参数。接口支持 Hold、向 WBC 过渡、WBC、减速、返回 Hold、Lie 及故障；Hold 稳定后方可进入 WBC。适配层负责关节名称映射、反馈超时检查、手柄任务坐标积分、夹爪和时钟，并在进入 WBC 后同步初始末端目标 `(0.450, 0, 0.578, 1, 0, 0, 0)`。失效反馈会令核心进入故障并停止输出有效命令；当前无故障复位接口。上述逻辑经过核心及 Isaac Sim 地面场景的基本闭环测试，参数仍需在更多运动和场景中调试。
