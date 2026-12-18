@@ -1,0 +1,6 @@
+add_executable(test_teleop test_teleop.cpp)
+target_link_libraries(test_teleop PRIVATE teleop)
+add_test(NAME teleop_mapping COMMAND test_teleop "${PROJECT_SOURCE_DIR}/config/teleop.yaml")
+add_executable(test_teleop_orientation test_teleop_orientation.cpp)
+target_link_libraries(test_teleop_orientation PRIVATE teleop)
+add_test(NAME teleop_orientation COMMAND test_teleop_orientation)

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
-source "$root/cmake/Dependencies.lock"
+source "$root/scripts/Dependencies.lock"
 if [[ ${1:-} == --help && $# == 1 ]]; then
   printf '%s\n' 'Usage: scripts/install_dependencies.sh' 'Download and verify the pinned ONNX Runtime C++ CPU release. System packages: cmake, C++ compiler, libyaml-cpp-dev, curl.'
   exit 0

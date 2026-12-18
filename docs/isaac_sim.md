@@ -6,7 +6,7 @@
 
 - 本机 Isaac Sim 5.1、Isaac Lab 和 `env_leggedmanip`；机器人 USD 和关节配置位于 `simulator/scene/robot/go2_piper/`。
 - 系统 ROS 2 Humble、本项目 ONNX Runtime 和 ROS 2 构建产物。
-- 当前 `simulator/config/isaac.yaml` 使用 1205 建筑场景 `f1-1205_locomotion_scene/isaac/scene_with_visual.usda`；该大型资产被 Git 忽略，克隆后需要自行准备。也可切换为项目内的 `simulator/scene/simple_course.usda`。
+- 当前 `simulator/config/isaac.yaml` 使用 1205 建筑场景 `simulator/scene/f1-1205_locomotion_scene/isaac/scene_with_visual.usda`；该大型资产被 Git 忽略，克隆后需要自行准备。也可切换为项目内的 `simulator/scene/simple_course.usda`。
 
 ```bash
 ./scripts/install_dependencies.sh    # 首次准备 ONNX Runtime
@@ -14,7 +14,7 @@
 ./scripts/run_isaac.sh           # 启动 GUI、ROS 2 适配器和 WBC
 ```
 
-测试或服务器环境可用 `./scripts/run_isaac.sh --headless`；`--scene f1-1205_locomotion_scene/isaac/scene.usda` 只加载碰撞地面；可使用 `scene_with_visual.usda` 加载完整建筑。关闭仿真或按 Ctrl+C 会停止本次启动的控制节点。`logs/isaac/wbc.log` 和 `adapter.log` 包含控制节点日志；主终端输出 Isaac 日志。
+测试或服务器环境可用 `./scripts/run_isaac.sh --headless`；`--scene simulator/scene/f1-1205_locomotion_scene/isaac/scene.usda` 只加载碰撞地面；可使用 `scene_with_visual.usda` 加载完整建筑。关闭仿真或按 Ctrl+C 会停止本次启动的控制节点。`log/runtime/isaac/wbc.log` 和 `adapter.log` 包含控制节点日志；主终端输出 Isaac 日志。
 
 可以从另一个**系统 ROS 环境**终端请求模式：
 
@@ -37,7 +37,7 @@ ros2 service call /wbc/set_mode legged_wbc_interfaces/srv/SetMode "{mode: 3}"  #
 
 ```yaml
 scene: simulator/scene/simple_course.usda
-# 或：scene: f1-1205_locomotion_scene/isaac/scene_with_visual.usda
+# 或：scene: simulator/scene/f1-1205_locomotion_scene/isaac/scene_with_visual.usda
 ```
 
 对其他任意 USD 场景，需要根据其实际出生点和地面高度调整 `spawn_xyz` 和 `ground_height`。当前两份场景出生点的地面 z 均为 -1.42953968 m，机器人基座初始高度取地面 +0.35 m。
@@ -52,6 +52,10 @@ scene: simulator/scene/simple_course.usda
 
 可选的 1205 扫描场景仅提供地面碰撞；墙、天花板无碰撞，扫描空洞可能造成掉落。楼体 NuRec 外观显示效果和感知数据仍需在 GUI 中检查。
 
+## 导航传感器
+
+默认关闭。F1-1205 场景可开启 `navigation.enabled`，启动后执行 `./scripts/inspect_navigation.sh` 检查收包。依赖、坐标、RViz2 配置和限制详见 [雷达与 IMU 仿真对接方案](../雷达与IMU仿真对接方案.md)。
+
 ## 单机器人仿真性能配置
 
 默认由 CPU 执行 PhysX 和关节张量计算，GPU 负责 GUI 渲染。启动后查看 `ISAAC_READY` 中的 `physics_device=cpu`。如需对比 GPU 物理后端，将 `simulator/config/isaac.yaml` 的 `physics_device` 改为 `cuda:0` 后重启。切换后端时应重新检查行走和夹爪表现。
@@ -60,7 +64,7 @@ Isaac 主循环依次计算控制力矩、推进物理、更新机器人状态�
 
 关闭相机时，`rendering.gui_interval_steps` 默认每 10 个物理步刷新一次 GUI。增大该值会降低画面刷新率。可将 `rendering.profile` 从 `default` 改为 `performance` 减少部分特效。启用相机时采用性能配置和相机采样节拍。
 
-终端每 250 个状态发布间隔输出一行 `ISAAC_STATE_TIMING`。其中 `mean_ms`、`p95_ms`、`max_ms` 分别为平均、95 分位和最大间隔，`over_100ms` 为超过 100 ms 的次数。统计使用单调时钟，仅覆盖仿真发布端。判断 WBC 是否超时还需查看 `logs/isaac/wbc.log`。
+终端每 250 个状态发布间隔输出一行 `ISAAC_STATE_TIMING`。其中 `mean_ms`、`p95_ms`、`max_ms` 分别为平均、95 分位和最大间隔，`over_100ms` 为超过 100 ms 的次数。统计使用单调时钟，仅覆盖仿真发布端。判断 WBC 是否超时还需查看 `log/runtime/isaac/wbc.log`。
 
 ## GUI 观察视角
 
@@ -85,6 +89,6 @@ Isaac 主循环依次计算控制力矩、推进物理、更新机器人状态�
 
 深度编码为 `32FC1`，单位米。光学坐标系按 ROS 约定，+Z 是光轴；头部光轴向前且俯视约 15°，腕部光轴朝末端 +X。两组 TF 的平移与四元数直接取自 YAML 中相机相对挂载连杆的安装位姿。当前未发布 `base` 到 `end_effector` 的完整机器人 TF 链。相机是近似针孔模型，不是经过标定的 D435。渲染使用 performance 设置和 DLSS；ROS 输出为 640×480，内部渲染分辨率和画质可能不同。
 
-两台相机通过 Isaac Lab 的 TiledCamera 批量渲染，YAML 中相机 prim 的末级名称必须相同且安装连杆须为同一父 prim 下的兄弟节点。相机按仿真时间使用 6、7 步交替的节拍采样，避免将 200 Hz 物理步固定除以 7 得到约 28.6 Hz；该采样目标并不保证墙钟时间内达到 30 FPS。图像在 GPU 读取后进入长度为 1 的异步发布缓冲，消费者跟不上时丢弃旧帧；独立相机 ROS 发布进程异常退出时，启动脚本会提示并继续运行物理和 WBC。启动时预热相机后才开始发布物理状态。`logs/isaac/camera.log` 是 ROS 发布节点日志；主终端会输出 `CAMERA_CAPTURE`（帧率、渲染和读取耗时、丢帧）以及超过 50 ms 的 `CAMERA_SLOW_RENDER`。
+两台相机通过 Isaac Lab 的 TiledCamera 批量渲染，YAML 中相机 prim 的末级名称必须相同且安装连杆须为同一父 prim 下的兄弟节点。相机按仿真时间使用 6、7 步交替的节拍采样，避免将 200 Hz 物理步固定除以 7 得到约 28.6 Hz；该采样目标并不保证墙钟时间内达到 30 FPS。图像在 GPU 读取后进入长度为 1 的异步发布缓冲，消费者跟不上时丢弃旧帧；独立相机 ROS 发布进程异常退出时，启动脚本会提示并继续运行物理和 WBC。启动时预热相机后才开始发布物理状态。`log/runtime/isaac/camera.log` 是 ROS 发布节点日志；主终端会输出 `CAMERA_CAPTURE`（帧率、渲染和读取耗时、丢帧）以及超过 50 ms 的 `CAMERA_SLOW_RENDER`。
 
 目前 GPU 渲染调用仍由 Isaac 仿真主循环执行，ROS 节点分离不能保证渲染不会延迟物理更新。地面场景的短时并行接收帧率约 29 FPS；完整 NuRec 建筑场景仍出现超过 100 ms 的状态反馈间隔并使 WBC 进入 Fault，尚未达到 30 FPS 并行验收目标；不要通过重复旧状态或盲目放大 WBC 超时掩盖延迟。`--camera-preview` 用启动站立姿态观察相机并忽略 WBC 命令。机器人、场景和后续添加的垃圾处于同一 Stage，不再需要动态场景副本同步。NuRec 建筑的深度准确性仍需验证。

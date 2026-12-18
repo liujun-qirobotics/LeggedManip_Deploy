@@ -60,6 +60,7 @@ if args.camera_preview and not cameras_enabled: raise ValueError("camera-preview
 launcher = AppLauncher(headless=args.headless, enable_cameras=cameras_enabled)
 app = launcher.app
 viewport = None
+navigation = None
 try:
     import omni.usd
     import torch
@@ -106,6 +107,9 @@ try:
 
     if not omni.usd.get_context().open_stage(str(scene)):
         raise RuntimeError(f'Cannot load scene {scene}')
+    if cfg.get('navigation', {}).get('enabled', False):
+        from navigation_stream import NavigationStream
+        navigation = NavigationStream(omni.usd.get_context().get_stage(), cfg['navigation'], dt)
     render_cfg = sim_utils.RenderCfg(rendering_mode='performance', enable_shadows=False,
         enable_reflections=False, enable_global_illumination=False, enable_ambient_occlusion=False,
         enable_dl_denoiser=False, samples_per_pixel=1) if cameras_enabled or render_profile == 'performance' else sim_utils.RenderCfg()
@@ -225,6 +229,8 @@ try:
         robot.write_data_to_sim()
         sim.step(render=False)
         robot.update(dt)
+        if navigation is not None:
+            navigation.update(robot.data, count + 1)
         if count % ratio == 0:
             j = JointState(); j.header.stamp = node.get_clock().now().to_msg(); j.name = NAMES
             j.position = [float(x) for x in robot.data.joint_pos[0, ids].tolist()]
@@ -304,6 +310,8 @@ except BaseException:
     traceback.print_exc()
     raise
 finally:
+    if navigation is not None:
+        navigation.close()
     if viewport is not None:
         viewport.close()
     # Isaac Sim 5.1 can block on stage shutdown after rclpy is stopped.

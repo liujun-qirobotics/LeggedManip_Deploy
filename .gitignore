@@ -8,7 +8,6 @@
 /log/
 /build-*/
 /cmake-build-*/
-/logs/
 CMakeFiles/
 CMakeCache.txt
 compile_commands.json
@@ -21,7 +20,7 @@ __pycache__/
 *.log
 
 # Local settings, editor data and credentials.
-/config/*.local.yaml
+/src/teleop/legged_teleop/config/*.local.yaml
 /.agents/
 /.codex/
 /.aws/
@@ -33,5 +32,8 @@ __pycache__/
 *~
 
 # Local 1205 scanned scene assets, too large for normal Git hosting.
-/f1-1205_locomotion_scene/
-/f1-1205_locomotion_scene.zip
+/simulator/scene/f1-1205_locomotion_scene/
+/simulator/scene/f1-1205_locomotion_scene.zip
+
+# Locally generated SLAM maps and scan caches.
+/maps/

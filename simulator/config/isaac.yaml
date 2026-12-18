@@ -1,7 +1,7 @@
 # Paths are relative to the repository root.
 # scene: simulator/scene/simple_course.usda
 # Switch back by changing only scene to:
-scene: f1-1205_locomotion_scene/isaac/scene_with_visual.usda
+scene: simulator/scene/f1-1205_locomotion_scene/isaac/scene_with_visual.usda
 robot_root: simulator/scene/robot/go2_piper
 ground_height: -1.42953968 # world z at spawn; policy z is relative to this reference
 spawn_xyz: [-28.85288, 17.43443, -1.07953968] # scanned ground z + 0.35 m
@@ -9,6 +9,12 @@ physics_device: cpu # 单机器人使用 CPU 物理，GUI 仍由 GPU 渲染；�
 physics_dt: 0.005
 publish_period: 0.02
 command_timeout: 0.25
+navigation:
+  enabled: true # F1-1205 静态网格雷达与独立 IMU，按需启用
+  mesh: /World/Building/mesh
+  position_in_base_m: [0.10, 0.0, 0.25] # 相对机身根，按站立高度 0.35 m 估算
+  pitch_deg: 19.0
+  scan_hz: 10
 rendering:
   profile: default # default 保留当前画质；performance 减少部分渲染特效
   gui_interval_steps: 10 # GUI 每隔多少个物理步渲染一次；不控制相机帧率
