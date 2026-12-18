@@ -1,8 +1,0 @@
-find_package(yaml-cpp REQUIRED)
-add_library(teleop src/xbox_input.cpp src/command_mapper.cpp)
-target_include_directories(teleop PUBLIC include)
-target_link_libraries(teleop PRIVATE yaml-cpp)
-add_executable(gamepad_probe ../tools/cpp/gamepad_probe.cpp)
-target_link_libraries(gamepad_probe PRIVATE teleop)
-add_executable(gamepad_calibrate ../tools/cpp/gamepad_calibrate.cpp)
-target_link_libraries(gamepad_calibrate PRIVATE teleop)

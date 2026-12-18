@@ -1,8 +1,47 @@
-# Scene paths are relative to the repository root; the training USD is read in place.
+# Paths are relative to the repository root.
+# scene: simulator/scene/simple_course.usda
+# Switch back by changing only scene to:
 scene: f1-1205_locomotion_scene/isaac/scene_with_visual.usda
-training_root: /home/ub/software/LeggedManip_Lab
+robot_root: simulator/scene/robot/go2_piper
 ground_height: -1.42953968 # world z at spawn; policy z is relative to this reference
 spawn_xyz: [-28.85288, 17.43443, -1.07953968] # scanned ground z + 0.35 m
+physics_device: cpu # 单机器人使用 CPU 物理，GUI 仍由 GPU 渲染；可切回 cuda:0
 physics_dt: 0.005
 publish_period: 0.02
 command_timeout: 0.25
+rendering:
+  profile: default # default 保留当前画质；performance 减少部分渲染特效
+  gui_interval_steps: 10 # GUI 每隔多少个物理步渲染一次；不控制相机帧率
+viewport:
+  mode: chase # F1 free 自由，F2 follow 固定方向，F3 chase 跟随航向，F4 恢复配置
+  distance: 2.8 # 水平后退距离，m
+  height: 0.7 # 相对机身高度，m
+  lateral_offset: 0.0 # 左侧为正，m
+  target_height: 0.5 # 观察目标相对机身高度，m
+  smoothing:
+    enabled: true
+    position_tau: 0.15 # 水平位置、高度、航向的平滑时间常数，单位为仿真秒
+    height_tau: 0.35
+    yaw_tau: 0.25
+gripper:
+  open: [0.03, -0.03]
+  close: [0.0, 0.0] # 两指在零位接触
+  kp: 180.0
+  kd: 5.0
+  max_effort: 4.0
+  speed_m_s: 0.035
+cameras:
+  enabled: false # same-Stage cameras; full NuRec real-time performance not yet validated
+  width: 640
+  height: 480
+  fps: 30
+  head:
+    parent_frame: base
+    prim_path: /World/Robot/base/Camera
+    position: [0.27, 0.0, 0.10]
+    quaternion_wxyz_ros: [0.4304593, -0.5609855, 0.5609855, -0.4304593]
+  wrist:
+    parent_frame: end_effector
+    prim_path: /World/Robot/end_effector/Camera
+    position: [0.0, 0.0, 0.0]
+    quaternion_wxyz_ros: [0.5, -0.5, 0.5, -0.5]

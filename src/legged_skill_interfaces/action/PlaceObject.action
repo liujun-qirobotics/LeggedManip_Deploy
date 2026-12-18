@@ -1,0 +1,14 @@
+# Desired gripper release position: link0-relative x/y, world-frame z (m).
+string object_id
+float32[3] release_position
+---
+uint8 SUCCESS=0
+uint8 MANUAL_TAKEOVER=1
+uint8 CANCELED=2
+uint8 WBC_UNAVAILABLE=3
+uint8 SESSION_FAILED=4
+uint8 INVALID_GOAL=5
+uint8 INTERNAL_ERROR=6
+uint8 result_code
+string message
+---

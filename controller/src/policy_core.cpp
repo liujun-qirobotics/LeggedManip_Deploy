@@ -1,10 +1,6 @@
 #include "go2_piper/policy_core.hpp"
 #include <onnxruntime_cxx_api.h>
 #include <yaml-cpp/yaml.h>
-#include <openssl/evp.h>
-#include <fstream>
-#include <iomanip>
-#include <sstream>
 #include <algorithm>
 #include <cmath>
 #include <filesystem>
@@ -12,15 +8,6 @@
 
 namespace go2_piper {
 namespace {
-std::string sha256(const std::string& path) {
- std::ifstream f(path, std::ios::binary); if(!f) throw std::runtime_error("cannot open model for hash");
- std::unique_ptr<EVP_MD_CTX, decltype(&EVP_MD_CTX_free)> ctx(EVP_MD_CTX_new(),EVP_MD_CTX_free);
- if(!ctx || EVP_DigestInit_ex(ctx.get(),EVP_sha256(),nullptr)!=1) throw std::runtime_error("hash initialization failed");
- std::array<char,65536> buf{}; while(f) {f.read(buf.data(),buf.size()); auto n=f.gcount(); if(n>0 && EVP_DigestUpdate(ctx.get(),buf.data(),static_cast<size_t>(n))!=1) throw std::runtime_error("hash update failed");}
- if(f.bad()) throw std::runtime_error("model hash read failed");
- unsigned char digest[EVP_MAX_MD_SIZE]; unsigned int size=0; if(EVP_DigestFinal_ex(ctx.get(),digest,&size)!=1 || size!=32) throw std::runtime_error("hash finalization failed");
- std::ostringstream out; out<<std::hex<<std::setfill('0'); for(unsigned i=0;i<size;++i) out<<std::setw(2)<<static_cast<unsigned>(digest[i]); return out.str();
-}
 template <typename T> void finite(const T& xs) { for (float x:xs) if (!std::isfinite(x)) throw std::runtime_error("non-finite input"); }
 float positive(const YAML::Node& n, const char* name) { float v=n.as<float>(); if (!std::isfinite(v)||v<=0) throw std::runtime_error(std::string("invalid ")+name); return v; }
 JointVector array18(const YAML::Node& n) { if (!n.IsSequence() || n.size()!=18) throw std::runtime_error("expected array of 18"); JointVector out{}; for (size_t i=0;i<18;++i) out[i]=n[i].as<float>(); finite(out); return out; }
@@ -32,9 +19,6 @@ PolicyConfig PolicyConfig::Load(const std::string& path) {
  if(p["num_observations"].as<int>()!=210||p["num_actions"].as<int>()!=18||p["history_length"].as<int>()!=3) throw std::runtime_error("unsupported policy dimensions");
  PolicyConfig r; r.model=(std::filesystem::path(path).parent_path()/p["model"].as<std::string>()).lexically_normal().string();
  if(!std::filesystem::is_regular_file(r.model)) throw std::runtime_error("model not found: "+r.model);
- auto manifest=YAML::LoadFile((std::filesystem::path(path).parent_path()/"manifest.yaml").string());
- auto expected=manifest["onnx_sha256"].as<std::string>();
- if(expected.size()!=64 || sha256(r.model)!=expected) throw std::runtime_error("model SHA-256 does not match manifest");
  r.dt=positive(p["dt"],"dt"); r.obs_clip=positive(p["observation_clip"],"observation clip"); r.action_clip=positive(p["action_clip"],"action clip");
  r.ang_scale=positive(o["base_ang_vel_scale"],"angular scale"); r.vel_scale=positive(o["joint_vel_scale"],"velocity scale");
  r.defaults=array18(c["default_joint_pos"]); r.scale=array18(c["action_scale"]); r.kp=array18(c["kp"]); r.kd=array18(c["kd"]);

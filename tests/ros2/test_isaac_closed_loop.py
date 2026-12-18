@@ -4,7 +4,7 @@ import math
 import time
 import rclpy
 from rclpy.node import Node
-from geometry_msgs.msg import PoseStamped
+from geometry_msgs.msg import PoseStamped, Twist
 from legged_wbc_interfaces.msg import WbcStatus, TaskTarget
 from legged_wbc_interfaces.srv import SetMode
 
@@ -14,7 +14,7 @@ class Check(Node):
         self.status = self.pose = None
         self.create_subscription(WbcStatus, 'wbc/status', lambda m: setattr(self, 'status', m), 1)
         self.create_subscription(PoseStamped, 'isaac/base_pose', lambda m: setattr(self, 'pose', m), 1)
-        self.pub = self.create_publisher(TaskTarget, 'wbc/task_target', 1)
+        self.pub = self.create_publisher(Twist, 'wbc/input/navigation', 1)
         self.client = self.create_client(SetMode, 'wbc/set_mode')
     def wait(self, condition, timeout):
         end = time.monotonic() + timeout
@@ -44,7 +44,7 @@ def main():
         print('WBC started:',x0,y0,z0,'ee_z',n.status.applied_ee_pose[2],flush=True)
         end=time.monotonic()+4
         while time.monotonic()<end:
-            cmd=TaskTarget();cmd.base_velocity=[0.5,0.,0.];cmd.ee_pose=[.45,0.,.578-1.42953968,1.,0.,0.,0.];n.pub.publish(cmd)
+            cmd=Twist();cmd.linear.x=0.5;n.pub.publish(cmd)
             n.wait(lambda: True,1)
             time.sleep(.02)
         p=n.pose.pose.position

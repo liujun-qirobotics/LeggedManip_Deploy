@@ -11,7 +11,7 @@ enum class WbcRequest { None, Wbc, Hold, Lie, Stand };
 struct WbcSettings {
  JointVector stand_pose{kExampleStand}, lie_pose{kExampleLie};
  double transition_seconds{2.0}, timeout_seconds{10.0}, brake_settle_seconds{0.5};
- float stand_leg_kp{60}, stand_leg_kd{5}, linear_accel{0.4f}, yaw_accel{0.4f};
+ float stand_leg_kp{60}, stand_calf_kp{75}, stand_leg_kd{5}, stand_arm_kp_min{30}, linear_accel{0.4f}, yaw_accel{0.4f};
  std::array<float,7> initial_ee_pose{0.450f,0,0.578f,1,0,0,0};
  SimReadinessSettings readiness{};
 };

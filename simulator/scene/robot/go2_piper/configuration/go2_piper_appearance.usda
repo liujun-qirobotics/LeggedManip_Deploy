@@ -1,0 +1,606 @@
+#usda 1.0
+(
+    defaultPrim = "go2_piper"
+    doc = "Visual overrides only. UsdPreviewSurface colors are linear RGB. Original model is composed below."
+    metersPerUnit = 1
+    subLayers = [
+        @../go2_piper.usd@
+    ]
+    upAxis = "Z"
+)
+
+over "go2_piper"
+{
+    def Scope "Appearance"
+    {
+        def Material "Shell"
+        {
+            token outputs:surface.connect = </go2_piper/Appearance/Shell/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.36, 0.39, 0.42)
+                float inputs:metallic = 0.08
+                float inputs:roughness = 0.46
+                token outputs:surface
+            }
+        }
+
+        def Material "Silver"
+        {
+            token outputs:surface.connect = </go2_piper/Appearance/Silver/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.4, 0.435, 0.47)
+                float inputs:metallic = 0.62
+                float inputs:roughness = 0.38
+                token outputs:surface
+            }
+        }
+
+        def Material "Graphite"
+        {
+            token outputs:surface.connect = </go2_piper/Appearance/Graphite/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.076, 0.087, 0.102)
+                float inputs:metallic = 0.58
+                float inputs:roughness = 0.39
+                token outputs:surface
+            }
+        }
+
+        def Material "BlackCoating"
+        {
+            token outputs:surface.connect = </go2_piper/Appearance/BlackCoating/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.024, 0.029, 0.037)
+                float inputs:metallic = 0.28
+                float inputs:roughness = 0.47
+                token outputs:surface
+            }
+        }
+
+        def Material "Trim"
+        {
+            token outputs:surface.connect = </go2_piper/Appearance/Trim/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.016, 0.019, 0.024)
+                float inputs:metallic = 0.02
+                float inputs:roughness = 0.57
+                token outputs:surface
+            }
+        }
+
+        def Material "Rubber"
+        {
+            token outputs:surface.connect = </go2_piper/Appearance/Rubber/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.009, 0.011, 0.014)
+                float inputs:metallic = 0
+                float inputs:roughness = 0.83
+                token outputs:surface
+            }
+        }
+
+        def Material "Marking"
+        {
+            token outputs:surface.connect = </go2_piper/Appearance/Marking/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.86, 0.86, 0.86)
+                float inputs:metallic = 0
+                float inputs:roughness = 0.5
+                token outputs:surface
+            }
+        }
+    }
+
+    over "base"
+    {
+        over "visuals" (
+            instanceable = false
+        )
+        {
+            over "base"
+            {
+                over "Scene"
+                {
+                    over "mesh"
+                    {
+                        over "深色橡胶_001" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            rel material:binding = </go2_piper/Appearance/Shell> (
+                                bindMaterialAs = "strongerThanDescendants"
+                            )
+                        }
+
+                        over "白色logo_001" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            rel material:binding = </go2_piper/Appearance/Marking> (
+                                bindMaterialAs = "strongerThanDescendants"
+                            )
+                        }
+
+                        over "黑色贴纸_007" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            rel material:binding = </go2_piper/Appearance/Rubber> (
+                                bindMaterialAs = "strongerThanDescendants"
+                            )
+                        }
+
+                        over "黑色金属_007" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            rel material:binding = </go2_piper/Appearance/Graphite> (
+                                bindMaterialAs = "strongerThanDescendants"
+                            )
+                        }
+
+                        over "黑色塑料_003" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            rel material:binding = </go2_piper/Appearance/Trim> (
+                                bindMaterialAs = "strongerThanDescendants"
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    over "FL_hip"
+    {
+        over "visuals" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </go2_piper/Appearance/Graphite> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+        }
+    }
+
+    over "FL_calf"
+    {
+        over "visuals" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </go2_piper/Appearance/BlackCoating> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+        }
+    }
+
+    over "FL_foot"
+    {
+        over "visuals" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </go2_piper/Appearance/Rubber> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+        }
+    }
+
+    over "FL_thigh"
+    {
+        over "visuals" (
+            instanceable = false
+        )
+        {
+            over "thigh"
+            {
+                over "Scene"
+                {
+                    over "mesh"
+                    {
+                        over "深色橡胶_003" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            rel material:binding = </go2_piper/Appearance/Trim> (
+                                bindMaterialAs = "strongerThanDescendants"
+                            )
+                        }
+
+                        over "Material_009" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            rel material:binding = </go2_piper/Appearance/Silver> (
+                                bindMaterialAs = "strongerThanDescendants"
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    over "FR_hip"
+    {
+        over "visuals" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </go2_piper/Appearance/Graphite> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+        }
+    }
+
+    over "FR_calf"
+    {
+        over "visuals" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </go2_piper/Appearance/BlackCoating> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+        }
+    }
+
+    over "FR_foot"
+    {
+        over "visuals" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </go2_piper/Appearance/Rubber> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+        }
+    }
+
+    over "FR_thigh"
+    {
+        over "visuals" (
+            instanceable = false
+        )
+        {
+            over "thigh_mirror"
+            {
+                over "Scene"
+                {
+                    over "mesh"
+                    {
+                        over "深色橡胶_012" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            rel material:binding = </go2_piper/Appearance/Trim> (
+                                bindMaterialAs = "strongerThanDescendants"
+                            )
+                        }
+
+                        over "Material_011" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            rel material:binding = </go2_piper/Appearance/Silver> (
+                                bindMaterialAs = "strongerThanDescendants"
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    over "RL_hip"
+    {
+        over "visuals" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </go2_piper/Appearance/Graphite> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+        }
+    }
+
+    over "RL_calf"
+    {
+        over "visuals" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </go2_piper/Appearance/BlackCoating> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+        }
+    }
+
+    over "RL_foot"
+    {
+        over "visuals" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </go2_piper/Appearance/Rubber> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+        }
+    }
+
+    over "RL_thigh"
+    {
+        over "visuals" (
+            instanceable = false
+        )
+        {
+            over "thigh"
+            {
+                over "Scene"
+                {
+                    over "mesh"
+                    {
+                        over "深色橡胶_003" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            rel material:binding = </go2_piper/Appearance/Trim> (
+                                bindMaterialAs = "strongerThanDescendants"
+                            )
+                        }
+
+                        over "Material_009" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            rel material:binding = </go2_piper/Appearance/Silver> (
+                                bindMaterialAs = "strongerThanDescendants"
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    over "RR_hip"
+    {
+        over "visuals" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </go2_piper/Appearance/Graphite> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+        }
+    }
+
+    over "RR_calf"
+    {
+        over "visuals" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </go2_piper/Appearance/BlackCoating> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+        }
+    }
+
+    over "RR_foot"
+    {
+        over "visuals" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </go2_piper/Appearance/Rubber> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+        }
+    }
+
+    over "RR_thigh"
+    {
+        over "visuals" (
+            instanceable = false
+        )
+        {
+            over "thigh_mirror"
+            {
+                over "Scene"
+                {
+                    over "mesh"
+                    {
+                        over "深色橡胶_012" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            rel material:binding = </go2_piper/Appearance/Trim> (
+                                bindMaterialAs = "strongerThanDescendants"
+                            )
+                        }
+
+                        over "Material_011" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            rel material:binding = </go2_piper/Appearance/Silver> (
+                                bindMaterialAs = "strongerThanDescendants"
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    over "link0"
+    {
+        over "visuals" (
+            instanceable = false
+        )
+        {
+            over "base_link" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                rel material:binding = </go2_piper/Appearance/Graphite> (
+                    bindMaterialAs = "strongerThanDescendants"
+                )
+            }
+        }
+    }
+
+    over "link1"
+    {
+        over "visuals" (
+            instanceable = false
+        )
+        {
+            over "link1" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                rel material:binding = </go2_piper/Appearance/Graphite> (
+                    bindMaterialAs = "strongerThanDescendants"
+                )
+            }
+        }
+    }
+
+    over "link2"
+    {
+        over "visuals" (
+            instanceable = false
+        )
+        {
+            over "link2" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                rel material:binding = </go2_piper/Appearance/BlackCoating> (
+                    bindMaterialAs = "strongerThanDescendants"
+                )
+            }
+        }
+    }
+
+    over "link3"
+    {
+        over "visuals" (
+            instanceable = false
+        )
+        {
+            over "link3" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                rel material:binding = </go2_piper/Appearance/BlackCoating> (
+                    bindMaterialAs = "strongerThanDescendants"
+                )
+            }
+        }
+    }
+
+    over "link4"
+    {
+        over "visuals" (
+            instanceable = false
+        )
+        {
+            over "link4" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                rel material:binding = </go2_piper/Appearance/Graphite> (
+                    bindMaterialAs = "strongerThanDescendants"
+                )
+            }
+        }
+    }
+
+    over "link5"
+    {
+        over "visuals" (
+            instanceable = false
+        )
+        {
+            over "link5" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                rel material:binding = </go2_piper/Appearance/BlackCoating> (
+                    bindMaterialAs = "strongerThanDescendants"
+                )
+            }
+        }
+    }
+
+    over "link6"
+    {
+        over "visuals" (
+            instanceable = false
+        )
+        {
+            over "link6" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                rel material:binding = </go2_piper/Appearance/Graphite> (
+                    bindMaterialAs = "strongerThanDescendants"
+                )
+            }
+
+            over "gripper_base" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                rel material:binding = </go2_piper/Appearance/BlackCoating> (
+                    bindMaterialAs = "strongerThanDescendants"
+                )
+            }
+
+            over "link7" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                rel material:binding = </go2_piper/Appearance/Rubber> (
+                    bindMaterialAs = "strongerThanDescendants"
+                )
+            }
+
+            over "link8" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                rel material:binding = </go2_piper/Appearance/Rubber> (
+                    bindMaterialAs = "strongerThanDescendants"
+                )
+            }
+        }
+    }
+}

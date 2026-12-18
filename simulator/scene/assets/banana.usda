@@ -1,0 +1,71 @@
+#usda 1.0
+(
+    defaultPrim = "Banana"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Banana" (
+    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+)
+{
+    float physics:mass = 0.12
+    # Single convex capsule approximates the fruit collision shape while
+    # the seven colored spheres below supply a curved visual silhouette.
+    def Capsule "Collision" (prepend apiSchemas = ["PhysicsCollisionAPI"])
+    {
+        uniform token axis = "X"
+        double radius = 0.028
+        double height = 0.18
+        token visibility = "invisible"
+    }
+    def Sphere "Part0"
+    {
+        double radius = 0.022
+        color3f[] primvars:displayColor = [(0.95, 0.73, 0.05)]
+        double3 xformOp:translate = (-0.09, 0.027, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+    def Sphere "Part1"
+    {
+        double radius = 0.027
+        color3f[] primvars:displayColor = [(0.95, 0.73, 0.05)]
+        double3 xformOp:translate = (-0.06, 0.012, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+    def Sphere "Part2"
+    {
+        double radius = 0.030
+        color3f[] primvars:displayColor = [(0.95, 0.73, 0.05)]
+        double3 xformOp:translate = (-0.03, 0.003, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+    def Sphere "Part3"
+    {
+        double radius = 0.031
+        color3f[] primvars:displayColor = [(0.95, 0.73, 0.05)]
+        double3 xformOp:translate = (0, 0, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+    def Sphere "Part4"
+    {
+        double radius = 0.030
+        color3f[] primvars:displayColor = [(0.95, 0.73, 0.05)]
+        double3 xformOp:translate = (0.03, 0.003, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+    def Sphere "Part5"
+    {
+        double radius = 0.027
+        color3f[] primvars:displayColor = [(0.95, 0.73, 0.05)]
+        double3 xformOp:translate = (0.06, 0.012, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+    def Sphere "Part6"
+    {
+        double radius = 0.022
+        color3f[] primvars:displayColor = [(0.95, 0.73, 0.05)]
+        double3 xformOp:translate = (0.09, 0.027, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+}

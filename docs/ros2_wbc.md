@@ -1,6 +1,6 @@
 # ROS 2 WBC 仿真接口
 
-当前实现包括 ROS 2 Humble 节点、传输接口和 Isaac Sim 适配器，不包含夹爪控制、手柄节点或技能 Action。默认使用相对名称，可通过 ROS 命名空间/重映射隔离实例。消息定义位于 `ros2_ws/src/legged_wbc_interfaces`。
+当前实现包括 ROS 2 Humble 节点、传输接口和 Isaac Sim 适配器，包含手柄、夹爪控制和技能 Action。默认使用相对名称，可通过 ROS 命名空间/重映射隔离实例。消息定义位于 `src/legged_wbc_interfaces`。
 
 | 名称 | 类型 | 方向（相对于 WBC 节点） | 说明 |
 | --- | --- | --- | --- |
@@ -19,9 +19,9 @@
 构建与启动（使用系统 ROS 环境，避免混入 Conda Python 库）：
 
 ```bash
-./scripts/build_ros2.sh
+./scripts/build.sh
 source /opt/ros/humble/setup.bash
-source build/ros2/install/setup.bash
+source install/setup.bash
 ros2 run legged_wbc_controller wbc_node --ros-args -p policy_config:="$PWD/policies/go2_piper/deploy.yaml"
 ```
 
@@ -32,4 +32,4 @@ ros2 service call /wbc/set_mode legged_wbc_interfaces/srv/SetMode "{mode: 1}"
 ros2 topic echo /wbc/status
 ```
 
-没有反馈源时节点等待，服务不会进入 WBC。`./scripts/test_ros2.sh` 使用独立 ROS domain 和合成关节反馈执行进程间通信测试，**不代表 Isaac Sim 动力学闭环验证**。构建、安装和测试日志位于 `build/ros2/`；当前可执行文件依赖项目中的 ONNX Runtime 库路径，整个安装目录不是独立可搬运包。
+没有反馈源时节点等待，服务不会进入 WBC。`./scripts/test_ros2.sh` 使用独立 ROS domain 和合成关节反馈执行进程间通信测试，**不代表 Isaac Sim 动力学闭环验证**。构建、安装和 colcon 日志分别位于 `build/`、`install/` 和 `log/`，测试运行日志位于 `logs/ros2_tests/`；当前可执行文件依赖项目中的 ONNX Runtime 库路径，整个安装目录不是独立可搬运包。

@@ -1,0 +1,18 @@
+#usda 1.0
+(
+    defaultPrim = "Can"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Can" (prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"])
+{
+    float physics:mass = 0.06
+    def Cylinder "Body" (prepend apiSchemas = ["PhysicsCollisionAPI"])
+    {
+        uniform token axis = "Z"
+        double height = 0.12
+        double radius = 0.032
+        color3f[] primvars:displayColor = [(0.20, 0.50, 0.75)]
+    }
+}

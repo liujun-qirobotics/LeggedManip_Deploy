@@ -4,6 +4,8 @@
 
 # Build output, runtime logs and temporary build directories.
 /build/
+/install/
+/log/
 /build-*/
 /cmake-build-*/
 /logs/

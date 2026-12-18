@@ -22,9 +22,10 @@ bool finite_task(const UserCommand& t) {
 }
 }
 WbcController::WbcController(const PolicyConfig& p,WbcSettings s):policy_config_(p),settings_(s),builder_(p),policy_(p),readiness_(s.readiness),stand_readiness_([&]{auto r=s.readiness;r.abduction_tolerance=0.22f;return r;}()),wbc_readiness_([&]{auto r=s.readiness;r.calf_tolerance=0.18f;return r;}()) {
- if(!std::isfinite(p.dt)||p.dt<=0||!std::isfinite(s.transition_seconds)||s.transition_seconds<=0||!std::isfinite(s.timeout_seconds)||s.timeout_seconds<s.transition_seconds||!std::isfinite(s.brake_settle_seconds)||s.brake_settle_seconds<0||!std::isfinite(s.linear_accel)||s.linear_accel<=0||!std::isfinite(s.yaw_accel)||s.yaw_accel<=0) throw std::invalid_argument("invalid WBC timing or acceleration settings");
+ if(!std::isfinite(s.stand_calf_kp)||s.stand_calf_kp<0||!std::isfinite(s.stand_arm_kp_min)||s.stand_arm_kp_min<0||!std::isfinite(p.dt)||p.dt<=0||!std::isfinite(s.transition_seconds)||s.transition_seconds<=0||!std::isfinite(s.timeout_seconds)||s.timeout_seconds<s.transition_seconds||!std::isfinite(s.brake_settle_seconds)||s.brake_settle_seconds<0||!std::isfinite(s.linear_accel)||s.linear_accel<=0||!std::isfinite(s.yaw_accel)||s.yaw_accel<=0) throw std::invalid_argument("invalid WBC timing or acceleration settings");
  last_.q_des=s.stand_pose; last_.kp=p.kp; last_.kd=p.kd;
- for(int i=0;i<12;++i){last_.kp[i]=s.stand_leg_kp;last_.kd[i]=s.stand_leg_kd;}
+ for(int i=0;i<12;++i){last_.kp[i]=(i%3==2)?s.stand_calf_kp:s.stand_leg_kp;last_.kd[i]=s.stand_leg_kd;}
+ for(int i=12;i<18;++i)last_.kp[i]=std::max(last_.kp[i],s.stand_arm_kp_min);
  task_.velocity_valid=task_.ee_pose_valid=true;task_.ee_pose=s.initial_ee_pose;
 }
 void WbcController::Enter(WbcMode mode,Clock::time_point now) {
@@ -55,7 +56,8 @@ WbcOutput WbcController::Step(const RobotState& state,const UserCommand& input,W
  }
  double elapsed=std::chrono::duration<double>(now-entered_).count();
  RobotCommand cmd=last_; JointVector stand_kp=policy_config_.kp,stand_kd=policy_config_.kd;
- for(int i=0;i<12;++i){stand_kp[i]=settings_.stand_leg_kp;stand_kd[i]=settings_.stand_leg_kd;}
+ for(int i=0;i<12;++i){stand_kp[i]=(i%3==2)?settings_.stand_calf_kp:settings_.stand_leg_kp;stand_kd[i]=settings_.stand_leg_kd;}
+ for(int i=12;i<18;++i)stand_kp[i]=std::max(stand_kp[i],settings_.stand_arm_kp_min);
  if(mode_==WbcMode::Hold||mode_==WbcMode::Lie){cmd.q_des=mode_==WbcMode::Hold?settings_.stand_pose:settings_.lie_pose;cmd.kp=stand_kp;cmd.kd=stand_kd;}
  else if(mode_==WbcMode::ToWbc||mode_==WbcMode::ToHold||mode_==WbcMode::ToLie){
   auto goal=mode_==WbcMode::ToWbc?policy_config_.defaults:mode_==WbcMode::ToLie?settings_.lie_pose:settings_.stand_pose;

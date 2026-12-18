@@ -52,6 +52,6 @@ RemoteState XboxInput::Poll(){
  if(status<0&&errno!=EINTR) {close(fd_);fd_=-1;decoder_.Reset();return {};}
  if(status>0&&(p.revents&(POLLERR|POLLHUP|POLLNVAL))){close(fd_);fd_=-1;decoder_.Reset();return {};}
  js_event e{};for(int i=0;i<256;++i){ssize_t n=read(fd_,&e,sizeof(e));if(n==sizeof(e)){decoder_.Apply(e);continue;}if(n<0&&(errno==EAGAIN||errno==EWOULDBLOCK||errno==EINTR))break;close(fd_);fd_=-1;decoder_.Reset();break;}
- return decoder_.state();
+ auto state=decoder_.state();state.connected=fd_>=0;return state;
 }
 }

@@ -6,7 +6,8 @@ conda_root="${LEGGEDMANIP_CONDA_ROOT:-/home/ub/miniconda3}"
 config_file="$root/simulator/config/isaac.yaml"
 args=("$@")
 for ((i=0; i<${#args[@]}; i++)); do
- if [[ "${args[$i]}" == --config && $((i+1)) -lt ${#args[@]} ]]; then config_file="${args[$((i+1))]}"; fi
+ if [[ "${args[$i]}" == --config && $((i+1)) -lt ${#args[@]} ]]; then config_file="${args[$((i+1))]}";
+ elif [[ "${args[$i]}" == --config=* ]]; then config_file="${args[$i]#--config=}"; fi
 done
 ground_height=$(/usr/bin/python3 -c 'import sys,yaml; print(float(yaml.safe_load(open(sys.argv[1]))["ground_height"]))' "$config_file")
 mkdir -p "$root/logs/isaac"
@@ -15,25 +16,57 @@ mkdir -p "$root/logs/isaac"
  unset PYTHONPATH LD_LIBRARY_PATH CONDA_PREFIX CONDA_DEFAULT_ENV VIRTUAL_ENV
  export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
  source /opt/ros/humble/setup.bash
- source "$root/build/ros2/install/setup.bash"
- exec "$root/build/ros2/install/legged_wbc_controller/lib/legged_wbc_controller/isaac_adapter"
+ source "$root/install/setup.bash"
+ exec "$root/install/legged_wbc_controller/lib/legged_wbc_controller/isaac_adapter"
 ) >"$root/logs/isaac/adapter.log" 2>&1 &
 adapter_pid=$!
 (
  unset PYTHONPATH LD_LIBRARY_PATH CONDA_PREFIX CONDA_DEFAULT_ENV VIRTUAL_ENV
  export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
  source /opt/ros/humble/setup.bash
- source "$root/build/ros2/install/setup.bash"
+ source "$root/install/setup.bash"
  # Initial EE world height is adjusted to the supplied 1205 ground elevation.
- exec "$root/build/ros2/install/legged_wbc_controller/lib/legged_wbc_controller/wbc_node" --ros-args -p "policy_config:=$root/policies/go2_piper/deploy.yaml" -p "ground_height:=$ground_height"
+ exec "$root/install/legged_wbc_controller/lib/legged_wbc_controller/wbc_node" --ros-args -p "policy_config:=$root/policies/go2_piper/deploy.yaml" -p "ground_height:=$ground_height"
 ) >"$root/logs/isaac/wbc.log" 2>&1 &
 wbc_pid=$!
+(
+ unset PYTHONPATH LD_LIBRARY_PATH CONDA_PREFIX CONDA_DEFAULT_ENV VIRTUAL_ENV
+ export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+ source /opt/ros/humble/setup.bash
+ source "$root/install/setup.bash"
+ exec "$root/install/legged_wbc_controller/lib/legged_wbc_controller/command_coordinator" --ros-args -p "config:=$root/config/teleop.yaml" -p "ground_height:=$ground_height"
+) >"$root/logs/isaac/coordinator.log" 2>&1 &
+coordinator_pid=$!
+(
+ unset PYTHONPATH LD_LIBRARY_PATH CONDA_PREFIX CONDA_DEFAULT_ENV VIRTUAL_ENV
+ export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+ source /opt/ros/humble/setup.bash
+ source "$root/install/setup.bash"
+ exec "$root/install/legged_skill_manager/lib/legged_skill_manager/skill_manager.py" --ros-args -p "ground_height:=$ground_height" -p "config:=$root/config/teleop.yaml" -p "skills_config:=$root/simulator/config/skills.yaml"
+) >"$root/logs/isaac/skills.log" 2>&1 &
+skill_pid=$!
+(
+ unset PYTHONPATH LD_LIBRARY_PATH CONDA_PREFIX CONDA_DEFAULT_ENV VIRTUAL_ENV
+ export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+ source /opt/ros/humble/setup.bash
+ source "$root/install/setup.bash"
+ exec "$root/install/legged_wbc_controller/lib/legged_wbc_controller/gamepad_node" --ros-args -p "config:=$root/config/teleop.yaml" -p "ground_height:=$ground_height" -p "device:=${GAMEPAD_DEVICE:-/dev/input/js0}"
+) >"$root/logs/isaac/gamepad.log" 2>&1 &
+gamepad_pid=$!
 sim_pid=
+camera_pid=
 cleanup(){
  trap - EXIT INT TERM
- local p
- for p in "$adapter_pid" "$wbc_pid" ${sim_pid:+"$sim_pid"}; do kill "$p" 2>/dev/null || true; done
- for p in "$adapter_pid" "$wbc_pid" ${sim_pid:+"$sim_pid"}; do wait "$p" 2>/dev/null || true; done
+ local p watchdog
+ local children=("$adapter_pid" "$wbc_pid" "$gamepad_pid" "$coordinator_pid" "$skill_pid")
+ if [[ -n "$sim_pid" ]]; then children+=("$sim_pid"); fi
+ if [[ -n "$camera_pid" ]]; then children+=("$camera_pid"); fi
+ for p in "${children[@]}"; do kill "$p" 2>/dev/null || true; done
+ ( sleep 5; for p in "${children[@]}"; do kill -KILL "$p" 2>/dev/null || true; done ) &
+ watchdog=$!
+ for p in "${children[@]}"; do wait "$p" 2>/dev/null || true; done
+ kill "$watchdog" 2>/dev/null || true
+ wait "$watchdog" 2>/dev/null || true
 }
 trap cleanup EXIT INT TERM
 source "$conda_root/etc/profile.d/conda.sh"
@@ -43,10 +76,29 @@ bridge="$isaac_root/exts/isaacsim.ros2.bridge/humble"
 export ROS_DISTRO=humble RMW_IMPLEMENTATION=rmw_fastrtps_cpp
 export PYTHONPATH="$bridge/rclpy${PYTHONPATH:+:$PYTHONPATH}"
 export LD_LIBRARY_PATH="$bridge/lib:$CONDA_PREFIX/lib/python3.11/site-packages/nvidia/cusparselt/lib:$isaac_root/exts/omni.isaac.ml_archive/pip_prebundle/nvidia/cuda_cupti/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+camera_enabled=$(/usr/bin/python3 -c 'import sys,yaml; print("true" if yaml.safe_load(open(sys.argv[1])).get("cameras",{}).get("enabled",False) else "false")' "$config_file")
+if [[ "$camera_enabled" == true ]]; then
+ (
+  unset PYTHONPATH LD_LIBRARY_PATH CONDA_PREFIX CONDA_DEFAULT_ENV VIRTUAL_ENV
+  export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+  source /opt/ros/humble/setup.bash
+  exec /usr/bin/python3 "$root/simulator/ros2/camera_publisher.py" --config "$config_file"
+ ) >"$root/logs/isaac/camera.log" 2>&1 &
+ camera_pid=$!
+fi
 python "$root/simulator/isaac/run_sim.py" "$@" &
 sim_pid=$!
-if wait -n -p exited_pid "$adapter_pid" "$wbc_pid" "$sim_pid"; then
- if [[ "$exited_pid" != "$sim_pid" ]]; then echo "A ROS 2 controller process exited unexpectedly" >&2; exit 1; fi
-else
- status=$?; echo "Simulation process exited with status $status" >&2; exit "$status"
-fi
+while true; do
+ processes=("$adapter_pid" "$wbc_pid" "$gamepad_pid" "$coordinator_pid" "$skill_pid" "$sim_pid")
+ if [[ -n "$camera_pid" ]]; then processes+=("$camera_pid"); fi
+ status=0
+ wait -n -p exited_pid "${processes[@]}" || status=$?
+ if [[ -n "$camera_pid" && "${exited_pid:-}" == "$camera_pid" ]]; then
+  echo "Camera ROS publisher exited (status $status); WBC and simulation continue. Check logs/isaac/camera.log." >&2
+  camera_pid=
+  continue
+ fi
+ if [[ "${exited_pid:-}" == "$sim_pid" && "$status" == 0 ]]; then exit 0; fi
+ echo "A simulation or controller process exited (status $status)" >&2
+ if [[ "$status" == 0 ]]; then exit 1; else exit "$status"; fi
+done

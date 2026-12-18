@@ -1,7 +1,0 @@
-{
-  "version": 3,
-  "configurePresets": [
-    {"name":"core", "generator":"Unix Makefiles", "binaryDir":"${sourceDir}/build/core", "cacheVariables":{"CMAKE_BUILD_TYPE":"Release", "BUILD_TESTING":"ON"}}
-  ],
-  "buildPresets": [{"name":"core", "configurePreset":"core"}]
-}
