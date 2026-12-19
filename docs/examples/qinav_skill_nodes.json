@@ -1,0 +1,17 @@
+[
+  {
+    "id": "move_01",
+    "type": "MoveEndEffector",
+    "data": {"params": {"target_pose": [0.47, 0.0, -0.85153968, 1.0, 0.0, 0.0, 0.0], "duration_sec": 2.0}}
+  },
+  {
+    "id": "pick_01",
+    "type": "GraspObject",
+    "data": {"params": {"object_id": "sample_01", "object_position": [0.50, 0.0, -0.90953968]}}
+  },
+  {
+    "id": "place_01",
+    "type": "PlaceObject",
+    "data": {"params": {"object_id": "sample_01", "release_position": [0.50, 0.0, -0.90953968]}}
+  }
+]

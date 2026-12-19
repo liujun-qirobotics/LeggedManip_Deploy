@@ -43,3 +43,4 @@ ctest --test-dir build/legged_teleop --output-on-failure
 
 - [QiNav 建图与重定位](docs/QiNav建图与重定位.md)
 - [QiNav 仿真导航启动指南](docs/QiNav仿真导航启动指南.md)
+- [QiNav 操作技能接入约定](docs/QiNav技能调用接口.md)
