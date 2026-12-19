@@ -61,11 +61,11 @@ ros2 launch nav2d_core nav_robot.launch.py \
 ## 5. 初始化定位与导航 · 终端 D
 
 ```bash
-rviz2 &
+rviz2 -d simulator/config/rviz/f1_1205.rviz &
 ros2 topic echo /localize/status
 ```
 
-1. 将 RViz2 的 **Fixed Frame** 设为 `map`，按下表添加地图和点云。
+1. 将 RViz2 的 **Fixed Frame** 设为 `map`，确认底图、实时点云和洋红色机器人轮廓可见。
 2. 用 **2D Pose Estimate** 在地图上按住机器人当前位置，沿机头朝向拖动后松开。
 3. 收到 `localization_success` 后，检查实时点云与墙体轮廓是否对齐。按 Ctrl+C 结束状态监听。
 4. 按 **LB + Y** 进入 WBC，松开摇杆。用 **Nav2 Goal** 在前方 1～2 米空旷区域拖出目标朝向，松开后观察规划路径、移动与到点停车。
@@ -74,7 +74,7 @@ ros2 topic echo /localize/status
 
 ## 6. RViz2 显示预设
 
-建议使用俯视视图 **TopDownOrtho**，背景 RGB 设为 `30, 35, 43`，关闭 Grid。先添加底图，再叠加代价地图、点云和路径。下表为推荐显示值。
+仓库预设使用俯视视图 **TopDownOrtho**，背景 RGB 设为 `30, 35, 43`，关闭 Grid。先添加底图，再叠加代价地图、点云和路径。下表为推荐显示值。
 
 | 显示类型 | Topic | 颜色 | Alpha | 其他设置 |
 | --- | --- | --- | --- | --- |
@@ -87,9 +87,20 @@ ros2 topic echo /localize/status
 - **三个 Map** 的 Topic 均建议设为 Reliable、Transient Local、Keep Last、Depth 1。若无数据，先用 `ros2 topic info -v <话题名>` 核对发布端。若发布端为 Volatile，显示端也改为 Volatile。
 - **PointCloud2** 选择 Best Effort、Volatile，Position Transformer 选 XYZ，Color Transformer 选 FlatColor。需要看高度时切到 AxisColor，Axis 选 Z。
 - **图层取舍** 两张代价地图共用 RViz2 内置色表。日常行走保留局部代价地图，检查绕行路线时再开启全局代价地图。核对定位时暂时关闭两张代价地图。
-- **保存布局** 在 File → Save Config As 中保存为 `~/f1_1205.rviz`。下次用 `rviz2 -d ~/f1_1205.rviz &` 替换第 5 节的启动命令。
+- **保存布局** 如需个人布局，用 File → Save Config As 另存到用户目录。
 
-## 7. 快速检查与退出
+## 7. F1-1205 通道复测
+
+以无头模式为基准。仿真雷达相对机身根的位置为 [0.10, 0, 0.34] m，下俯 19°。WBC 静立时机身离地约 0.26 m，对应 QiNav 地面坐标系中约 0.60 m 的安装高度。出生高度 0.35 m 只用于初始化。行走时雷达随身体运动。雷达以 Reliable 发布，IMU 保持 Best Effort。
+
+1. 手动定位后按 LB + Y，在通道另一端选目标。观察绿色路径、洋红色局部轮廓和两侧代价区域，确认能通过、到点停车。
+2. 需要检查障碍物时启用橙色 PointCloud2 图层 `ql/nav/cloud_blocking`。该图层使用 Best Effort。开阔区域的局部代价可能全为零。
+3. 出现 No map received 时先检查 `ros2 topic hz /local_costmap/costmap`。若有数据且切到 odom 后可见，检查 `ros2 run tf2_ros tf2_echo map odom` 和 `log/runtime/isaac/navigation.log` 的 lag_ms。有头渲染可能使仿真时间累积落后。切回 map 并以无头模式重新验证。
+4. 定期更新路径本身不表示失败。若停车，先检查 `ros2 topic echo /navigate_to_pose/_action/status --once --qos-durability transient_local` 的对应目标。状态 4 表示成功，5 表示取消，6 表示中止。中止后检查控制器碰撞告警和目标占用判定，排除障碍后重新下发目标。
+
+本机手动复测已通过该通道。此次仅调整安装高度，未改变障碍物过滤和导航参数。
+
+## 8. 快速检查与退出
 
 在终端 D 按需执行。持续输出的命令用 Ctrl+C 结束。
 

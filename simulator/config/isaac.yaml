@@ -12,7 +12,7 @@ command_timeout: 0.25
 navigation:
   enabled: true # F1-1205 静态网格雷达与独立 IMU，按需启用
   mesh: /World/Building/mesh
-  position_in_base_m: [0.10, 0.0, 0.25] # 相对机身根，按站立高度 0.35 m 估算
+  position_in_base_m: [0.10, 0.0, 0.34] # 相对机身根，按 WBC 静立约 0.26 m 对齐 QiNav 离地 0.60 m
   pitch_deg: 19.0
   scan_hz: 10
 rendering:
