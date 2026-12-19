@@ -42,7 +42,7 @@ class Coordinator final : public rclcpp::Node {
    if(req->operation==Request::START){
     if(!freshWbc()||manualPaused()){res->reason="WBC not ready or manual takeover active";return;}
     if(!session_id_.empty()){res->reason="another skill session is active";return;}
-    session_id_=session_prefix_+"-"+std::to_string(++session_serial_);skill_time_={};nav_time_={};res->accepted=true;res->session_id=session_id_;res->reason="started";
+    session_id_=session_prefix_+"-"+std::to_string(++session_serial_);skill_time_={};resetNavigation();res->accepted=true;res->session_id=session_id_;res->reason="started";
    }else if(req->operation==Request::END){
     if(session_id_.empty()||req->session_id!=session_id_){res->reason="session is not active";return;}
     res->accepted=true;res->session_id=session_id_;res->reason="ended";session_id_.clear();skill_time_={};
@@ -50,17 +50,18 @@ class Coordinator final : public rclcpp::Node {
   });
   status_sub_=create_subscription<msg::WbcStatus>("wbc/status",1,[this](msg::WbcStatus::ConstSharedPtr s){
    status_=*s;status_time_=Clock::now();
-   if(s->mode!=msg::WbcStatus::WBC){interruptSkill(msg::SkillInterruption::WBC_INACTIVE);initialized_=false;skill_time_={};nav_time_={};manual_time_={};manual_seen_={};manual_active_=false;}
+   if(s->mode!=msg::WbcStatus::WBC){interruptSkill(msg::SkillInterruption::WBC_INACTIVE);initialized_=false;skill_time_={};resetNavigation();manual_time_={};manual_seen_={};manual_active_=false;}
   });
   manual_sub_=create_subscription<msg::ManualCommand>("wbc/input/manual",1,[this](msg::ManualCommand::ConstSharedPtr m){
    if(!freshWbc()||!validManual(*m))return;
    auto now=Clock::now();manual_=*m;manual_time_=now;
-   if(m->active){if(!manual_active_){interruptSkill(msg::SkillInterruption::MANUAL_TAKEOVER);syncFromStatus();}manual_active_=true;manual_seen_=now;skill_time_={};nav_time_={};if(m->gripper && m->gripper!=last_grip_){std_msgs::msg::Int8 g;g.data=m->gripper;grip_->publish(g);}last_grip_=m->gripper;}
+   if(m->active){if(!manual_active_){interruptSkill(msg::SkillInterruption::MANUAL_TAKEOVER);syncFromStatus();}manual_active_=true;manual_seen_=now;skill_time_={};resetNavigation();if(m->gripper && m->gripper!=last_grip_){std_msgs::msg::Int8 g;g.data=m->gripper;grip_->publish(g);}last_grip_=m->gripper;}
    else {manual_active_=false;manual_.base_velocity.fill(0);last_grip_=0;}
   });
   nav_sub_=create_subscription<geometry_msgs::msg::Twist>("wbc/input/navigation",1,[this](geometry_msgs::msg::Twist::ConstSharedPtr m){
    if(!freshWbc()||manualPaused()||!session_id_.empty())return;
    if(!std::isfinite(m->linear.x)||!std::isfinite(m->linear.y)||!std::isfinite(m->angular.z))return;
+   if(age(nav_time_)>=source_timeout_)resetNavigation();
    nav_={static_cast<float>(std::clamp(m->linear.x,-double(config_.max_forward),double(config_.max_forward))),static_cast<float>(std::clamp(m->linear.y,-double(config_.max_lateral),double(config_.max_lateral))),static_cast<float>(std::clamp(m->angular.z,-double(config_.max_yaw),double(config_.max_yaw)))};nav_time_=Clock::now();
   });
   skill_sub_=create_subscription<msg::SkillTarget>("wbc/input/skill",1,[this](msg::SkillTarget::ConstSharedPtr m){
@@ -71,9 +72,10 @@ class Coordinator final : public rclcpp::Node {
    if(!freshWbc()||manualPaused()||session_id_.empty()||m->session_id!=session_id_||age(skill_time_)>=source_timeout_||(m->command!=1&&m->command!=-1))return;
    std_msgs::msg::Int8 g;g.data=m->command;grip_->publish(g);
   });
-  timer_=create_wall_timer(20ms,[this]{tick();});
+  timer_=create_wall_timer(kPeriod,[this]{tick();});
  }
  private:
+ static constexpr auto kPeriod=20ms;
  static bool validTime(double v){return std::isfinite(v)&&v>0;}
  static double age(Clock::time_point t){return t==Clock::time_point{}?1e9:std::chrono::duration<double>(Clock::now()-t).count();}
  bool freshWbc()const{return age(status_time_)<status_timeout_&&status_.mode==msg::WbcStatus::WBC&&status_.feedback_fresh&&status_.command_valid;}
@@ -106,10 +108,19 @@ class Coordinator final : public rclcpp::Node {
   if(current>hi)return std::max(hi,current+std::min(0.f,delta));
   return std::clamp(current+delta,lo,hi);
  }
+ void resetNavigation(){
+  nav_time_={};
+  nav_output_.fill(0.f);
+ }
+ // Never extend a stop or keep driving in the old direction after a reversal.
+ static float rampAxis(float previous,float requested,float step){
+  if(requested==0.f || previous*requested<0.f)return 0.f;
+  return std::copysign(std::min(std::abs(requested),std::abs(previous)+step),requested);
+ }
  void tick(){
   if(manual_active_&&age(manual_time_)>=manual_timeout_){manual_active_=false;last_grip_=0;}
   bool paused=manualPaused();std_msgs::msg::Bool p;p.data=paused;pause_->publish(p);
-  if(!freshWbc()){interruptSkill(msg::SkillInterruption::WBC_INACTIVE);initialized_=false;return;}
+  if(!freshWbc()){resetNavigation();interruptSkill(msg::SkillInterruption::WBC_INACTIVE);initialized_=false;return;}
   if(!initialized_)syncFromStatus();
   target_.base_velocity.fill(0);
   if(paused){
@@ -120,11 +131,18 @@ class Coordinator final : public rclcpp::Node {
     if(rotate){for(int i=0;i<3;++i)rpy_[i]=boundedStep(rpy_[i],manual_.arm_rpy_rate[i]*.02f,config_.arm_rpy_min[i],config_.arm_rpy_max[i]);std::array<float,3> zero{};auto q=teleop::UpdateOrientation(rpy_,zero,{-3.2f,-3.2f,-3.2f},{3.2f,3.2f,3.2f},.02f);for(int i=0;i<4;++i)target_.ee_pose[i+3]=q[i];}
    }
   } else if(age(skill_time_)<source_timeout_){target_=skill_;target_.base_velocity[0]=std::clamp(target_.base_velocity[0],-config_.max_forward,config_.max_forward);target_.base_velocity[1]=std::clamp(target_.base_velocity[1],-config_.max_lateral,config_.max_lateral);target_.base_velocity[2]=std::clamp(target_.base_velocity[2],-config_.max_yaw,config_.max_yaw);}
-  else if(age(nav_time_)<source_timeout_)target_.base_velocity=nav_;
+  else if(age(nav_time_)<source_timeout_){
+   constexpr float period=std::chrono::duration<float>(kPeriod).count();
+   for(size_t i=0;i<nav_.size();++i){
+    const float accel=i==2?config_.max_yaw_accel:config_.max_linear_accel;
+    nav_output_[i]=rampAxis(nav_output_[i],nav_[i],accel*period);
+   }
+   target_.base_velocity=nav_output_;
+  }else resetNavigation();
   target_.header.stamp=get_clock()->now();out_->publish(target_);
  }
  teleop::MapperConfig config_;double ground_,manual_timeout_,release_delay_,source_timeout_,status_timeout_;
- msg::WbcStatus status_;msg::ManualCommand manual_;msg::TaskTarget skill_,target_;std::array<float,3> rpy_{},nav_{};
+ msg::WbcStatus status_;msg::ManualCommand manual_;msg::TaskTarget skill_,target_;std::array<float,3> rpy_{},nav_{},nav_output_{};
  Clock::time_point status_time_{},manual_time_{},manual_seen_{},nav_time_{},skill_time_{};bool initialized_{},manual_active_{};int last_grip_{};
  std::string session_id_,session_prefix_;uint64_t session_serial_{};
  rclcpp::Publisher<msg::TaskTarget>::SharedPtr out_;rclcpp::Publisher<std_msgs::msg::Bool>::SharedPtr pause_;rclcpp::Publisher<std_msgs::msg::Int8>::SharedPtr grip_;

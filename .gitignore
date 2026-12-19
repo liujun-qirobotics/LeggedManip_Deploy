@@ -32,8 +32,14 @@ __pycache__/
 *~
 
 # Local 1205 scanned scene assets, too large for normal Git hosting.
-/simulator/scene/f1-1205_locomotion_scene/
+/simulator/scene/f1-1205_locomotion_scene/*
+!/simulator/scene/f1-1205_locomotion_scene/isaac/
+/simulator/scene/f1-1205_locomotion_scene/isaac/*
+!/simulator/scene/f1-1205_locomotion_scene/isaac/scene_with_mesh.usda
 /simulator/scene/f1-1205_locomotion_scene.zip
 
 # Locally generated SLAM maps and scan caches.
 /maps/
+
+# Local media server guide contains credentials
+/ZLMediaKit_推拉流对接指南_*.md

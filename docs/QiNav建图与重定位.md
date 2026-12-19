@@ -9,7 +9,7 @@ cd /home/ub/wbc/LeggedManip_Deploy
 source scripts/setup_sim_env.sh
 ```
 
-核对输出为 Domain 50、LOCALHOST_ONLY=1、MANAGE_LIVOX_DRIVER=false。脚本沿用已设置的域和本机通信选项，未设置时默认 50 和 1。它只影响当前终端及其后代进程。切换通信域后需重启旧域中的节点。使用其他安装路径时可预设 QINAV_WS 和 LIVOX_INSTALL。
+核对输出为 Domain 0、LOCALHOST_ONLY=1、MANAGE_LIVOX_DRIVER=false。脚本默认使用域 0，保留显式指定的域，启用本机通信。它只影响当前终端及其后代进程。切换通信域后需重启旧域中的节点。使用其他安装路径时可预设 QINAV_WS 和 LIVOX_INSTALL。
 
 ## 建图
 

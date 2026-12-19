@@ -1,0 +1,52 @@
+{
+  "version": "1.0",
+  "root_node_id": "seq",
+  "nodes": [
+    {
+      "id": "seq",
+      "type": "Sequence"
+    },
+    {
+      "id": "pick_01",
+      "type": "GraspObject",
+      "data": {
+        "params": {
+          "object_id": "sample_01",
+          "object_position": [
+            0.5,
+            0.0,
+            -0.90953968
+          ]
+        }
+      }
+    },
+    {
+      "id": "place_01",
+      "type": "PlaceObject",
+      "data": {
+        "params": {
+          "object_id": "sample_01",
+          "release_position": [
+            0.5,
+            0.0,
+            -0.90953968
+          ]
+        }
+      }
+    }
+  ],
+  "edges": [
+    {
+      "type": "execution",
+      "source": "seq",
+      "target": "pick_01",
+      "order": 0
+    },
+    {
+      "type": "execution",
+      "source": "seq",
+      "target": "place_01",
+      "order": 1
+    }
+  ]
+}

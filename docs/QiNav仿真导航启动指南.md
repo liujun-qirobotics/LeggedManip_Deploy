@@ -1,6 +1,19 @@
 # Go2 + PiPER｜QiNav 仿真导航启动指南
 
-适用于 Isaac Sim 的 F1-1205 场景。已有地图时，从启动仿真到下发导航目标共用 4 个终端。首次建图见 [建图与重定位](QiNav建图与重定位.md)。
+## 管控平台启动（默认）
+
+在本机使用 ROS 域 0 和本机通信。QiNav 从 `~/.qi_nav_env.sh` 读取 `ROBOT_TYPE=unitree_go2`、`MANAGE_LIVOX_DRIVER=false`、`ROS_DOMAIN_ID=0`、`ROS_LOCALHOST_ONLY=1`。首次配置或修改后台环境后，在没有活动任务时运行 `./scripts/configure_platform_sim.sh`。它为 mqtt-adapter 和 pcl-relay 安装 systemd 覆盖配置，重启两者和 qi-nav-server、qi-mqtt-gateway。日常无需重复执行。
+
+1. 在仓库根目录执行 `./scripts/run_isaac.sh --headless`。等待 `ISAAC_READY`，保持静止。
+2. 由平台选择地图并启动定位和导航。先确认平台已加载相应地图，平台地图目录与手动建图的 `maps/2d` 独立。不要再手动启动下文终端 B、C。
+3. 可选打开 RViz2，按下文终端 D 操作。定位成功后按 LB + Y 进入 WBC。
+4. 下发 GoToGoal 前用 `ros2 topic info /cmd_vel -v` 确认发布者为导航速度平滑器、订阅者含 `wbc_command_coordinator`，并检查其他订阅者是否连接硬件。仅在仿真环境中使用。平台下发目标后用 `ros2 topic echo /cmd_vel` 观察指令。
+
+速度话题由 `simulator/config/isaac.yaml` 的 `navigation.cmd_vel_topic` 控制，修改后重启仿真。若更改该值，导航输出也须匹配。
+
+## 手动启动（独立排查）
+
+仅在平台未运行定位与导航栈时使用。已有地图时，从启动仿真到下发导航目标共用 4 个终端。首次建图见 [建图与重定位](QiNav建图与重定位.md)。
 
 | 终端 | 运行内容 | 继续条件 |
 | --- | --- | --- |
@@ -17,7 +30,7 @@
 
 ```bash
 cd /home/ub/wbc/LeggedManip_Deploy
-export ROS_DOMAIN_ID=50 ROS_LOCALHOST_ONLY=1
+export ROS_DOMAIN_ID=0 ROS_LOCALHOST_ONLY=1
 ./scripts/run_isaac.sh --headless
 ```
 
@@ -28,7 +41,7 @@ cd /home/ub/wbc/LeggedManip_Deploy
 source scripts/setup_sim_env.sh
 ```
 
-核对输出中的 `ROS_DOMAIN_ID=50`、`ROS_LOCALHOST_ONLY=1` 和 `MANAGE_LIVOX_DRIVER=false`。地图目录为 `maps/2d/`。更换地图时，B 和 C 使用同一批保存的 PCD 与 YAML 文件。
+核对输出中的 `ROS_DOMAIN_ID=0`、`ROS_LOCALHOST_ONLY=1` 和 `MANAGE_LIVOX_DRIVER=false`。地图目录为 `maps/2d/`。更换地图时，B 和 C 使用同一批保存的 PCD 与 YAML 文件。
 
 ## 3. 启动定位 · 终端 B
 
@@ -52,7 +65,7 @@ ros2 launch nav2d_core nav_robot.launch.py \
   robot_type:=unitree_go2 \
   map:="$MAPS_DIR/f1_1205.yaml" \
   use_sim_time:=false \
-  cmd_vel_topic:=/wbc/input/navigation \
+  cmd_vel_topic:=/cmd_vel \
   max_speed:=0.3
 ```
 
@@ -114,8 +127,8 @@ done
 ros2 run tf2_ros tf2_echo map base_link
 
 # 检查导航发布者、协调节点订阅者和实际速度
-ros2 topic info /wbc/input/navigation -v
-ros2 topic echo /wbc/input/navigation
+ros2 topic info /cmd_vel -v
+ros2 topic echo /cmd_vel
 ```
 
 手柄接管不会取消导航目标。需要结束导航时，先在 RViz2 的 Navigation ² 面板取消当前目标，确认机器人停稳，再按 **LB + A** 返回 Hold。依次关闭导航、定位、RViz2 和仿真。

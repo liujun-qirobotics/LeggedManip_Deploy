@@ -2,8 +2,6 @@
 import argparse
 import math
 import os
-import re
-from types import SimpleNamespace
 import threading
 import sys
 import time
@@ -14,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[2]
 parser = argparse.ArgumentParser()
 parser.add_argument('--config', default=str(ROOT / 'simulator/config/isaac.yaml'))
 parser.add_argument('--headless', action='store_true')
+parser.add_argument('--head-camera', action='store_true', help='enable the head RGB camera for this run')
 parser.add_argument('--camera-preview', action='store_true', help='preview cameras in stand without WBC feedback')
 parser.add_argument('--max-steps', type=int, default=0, help='0 means unlimited')
 parser.add_argument('--scene', default=None)
@@ -55,7 +54,7 @@ for key in ('kp', 'kd', 'max_effort', 'speed_m_s'):
 
 from isaaclab.app import AppLauncher
 camera_config = cfg.get("cameras", {})
-cameras_enabled = bool(camera_config.get("enabled", False))
+cameras_enabled = args.head_camera or bool(camera_config.get("enabled", False))
 if args.camera_preview and not cameras_enabled: raise ValueError("camera-preview requires cameras.enabled=true")
 launcher = AppLauncher(headless=args.headless, enable_cameras=cameras_enabled)
 app = launcher.app
@@ -71,7 +70,7 @@ try:
     from geometry_msgs.msg import PoseStamped
     import isaaclab.sim as sim_utils
     from isaaclab.assets import Articulation
-    from isaaclab.sensors import TiledCamera, TiledCameraCfg
+    from isaaclab.sensors import Camera, CameraCfg
     from isaaclab.utils.math import convert_camera_frame_orientation_convention
     from camera_stream import CameraStream
     from go2_piper_articulation_cfg import GO2_PIPER_CFG
@@ -112,7 +111,9 @@ try:
         navigation = NavigationStream(omni.usd.get_context().get_stage(), cfg['navigation'], dt)
     render_cfg = sim_utils.RenderCfg(rendering_mode='performance', enable_shadows=False,
         enable_reflections=False, enable_global_illumination=False, enable_ambient_occlusion=False,
-        enable_dl_denoiser=False, samples_per_pixel=1) if cameras_enabled or render_profile == 'performance' else sim_utils.RenderCfg()
+        enable_dl_denoiser=False, samples_per_pixel=1) if cameras_enabled or render_profile == 'performance' else sim_utils.RenderCfg(
+            # The enclosed scan blocks the exterior lights in the GUI's default RTX profile.
+            enable_shadows=False if scene.name == 'scene_with_mesh.usda' else None)
     sim = sim_utils.SimulationContext(sim_utils.SimulationCfg(dt=dt, device=cfg.get("physics_device", "cpu"), render=render_cfg))
     robot_cfg = GO2_PIPER_CFG.copy()
     robot_cfg.prim_path = '/World/Robot'
@@ -136,39 +137,27 @@ try:
         width, height, fps = int(camera_config['width']), int(camera_config['height']), float(camera_config['fps'])
         if width <= 0 or height <= 0 or not math.isfinite(fps) or fps <= 0 or fps > 1.0 / dt:
             raise ValueError('invalid camera dimensions or fps')
-        batch_paths = {name: camera_config[name]['prim_path'] for name in ('head', 'wrist')}
-        prim_paths = [Path(batch_paths[name]) for name in ('head', 'wrist')]
-        if prim_paths[0].name != prim_paths[1].name or prim_paths[0].parent.parent != prim_paths[1].parent.parent:
-            raise ValueError('tiled cameras must have the same leaf name and sibling parent links')
-        for name in ('head', 'wrist'):
+        names_enabled = ['head']
+        if camera_config.get('wrist', {}).get('enabled', False):
+            names_enabled.append('wrist')
+        depth = camera_config.get('depth', False)
+        batch_paths = {name: camera_config[name]['prim_path'] for name in names_enabled}
+        for name in names_enabled:
             item = camera_config[name]
             if Path(item['prim_path']).parent.name != item['parent_frame']:
                 raise ValueError(f'{name} camera prim parent must match its TF parent')
             path = item['prim_path']
             spawn_cfg = sim_utils.PinholeCameraCfg(focal_length=18.0, horizontal_aperture=20.955,
-                vertical_aperture=20.955 * height / width, clipping_range=(0.1, 20.0))
+                vertical_aperture=20.955 * height / width, clipping_range=(0.1, 80.0 if name == "head" else 20.0))
             rot = torch.tensor(item['quaternion_wxyz_ros'], dtype=torch.float32).unsqueeze(0)
             rotation = convert_camera_frame_orientation_convention(rot, origin='ros', target='opengl').squeeze(0).numpy()
             spawn_cfg.func(path, spawn_cfg, translation=tuple(item['position']), orientation=rotation)
-        parent_expr = '|'.join(re.escape(path.parent.name) for path in prim_paths)
-        pattern = f'{prim_paths[0].parent.parent}/({parent_expr})/{prim_paths[0].name}'
-        tiled_cfg = TiledCameraCfg(prim_path=pattern,
-            spawn=None, update_period=0.0, width=width, height=height,
-            data_types=['rgb', 'distance_to_image_plane'])
-        tiled = TiledCamera(tiled_cfg)
+            camera_cfg = CameraCfg(prim_path=path, spawn=None, update_period=0.0,
+                width=width, height=height,
+                data_types=['rgb', 'distance_to_image_plane'] if depth else ['rgb'])
+            cameras[name] = Camera(camera_cfg)
         print('CAMERAS_SAME_STAGE ' + ' '.join(batch_paths.values()), flush=True)
     sim.reset()
-    if cameras_enabled:
-        paths = [str(prim.GetPath()) for prim in tiled._view.prims]
-        class TiledView:
-            def __init__(self, sensor, index): self.sensor, self.index = sensor, index
-            @property
-            def data(self):
-                data = self.sensor.data
-                return SimpleNamespace(
-                    output={key: value[self.index:self.index+1] for key, value in data.output.items()},
-                    intrinsic_matrices=data.intrinsic_matrices[self.index:self.index+1])
-        cameras = {name: TiledView(tiled, paths.index(path)) for name, path in batch_paths.items()}
     names = list(robot.joint_names)
     if len(set(names)) != len(names) or any(name not in names for name in NAMES):
         raise RuntimeError(f'Robot joint names do not match policy: {names}')
@@ -187,14 +176,15 @@ try:
         print('CAMERA_WARMUP start', flush=True)
         for _ in range(3):
             sim.render()
-            tiled.update(1.0 / fps)
             for camera in cameras.values():
+                camera.update(1.0 / fps)
                 camera.data.output['rgb'][0].contiguous().cpu().numpy()
-                camera.data.output['distance_to_image_plane'][0].contiguous().cpu().numpy()
+                if depth:
+                    camera.data.output['distance_to_image_plane'][0].contiguous().cpu().numpy()
         print('CAMERA_WARMUP complete', flush=True)
     rclpy.init()
     node = Interface()
-    stream = CameraStream(node, cameras, width, height, fps) if cameras_enabled else None
+    stream = CameraStream(node, cameras, width, height, fps, depth) if cameras_enabled else None
     next_camera_sim_time = 0.0
     last_slow_render = 0.0
     print(f'ISAAC_READY scene={scene} joints={names} dt={dt} physics_device={sim.device} '
@@ -263,7 +253,8 @@ try:
                 publish_gaps.clear()
         if cameras_enabled:
             try:
-                tiled.update(dt)
+                for camera in cameras.values():
+                    camera.update(dt)
             except Exception as exc:
                 print(f'CAMERA_ERROR disabling capture; simulation continues: {exc}', flush=True)
                 stream.close()

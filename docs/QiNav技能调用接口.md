@@ -1,10 +1,10 @@
 # QiNav 操作技能接入约定
 
-LeggedManip_Deploy 已提供三个 ROS 2 Action 服务端。QiNav 负责任务顺序、导航和失败分支，操作技能在 LeggedManip_Deploy 内执行。本文定义双方接入约定。当前 QiNav 尚未注册这三个节点。
+LeggedManip_Deploy 已提供三个 ROS 2 Action 服务端。QiNav 负责任务顺序、导航和失败分支，操作技能在 LeggedManip_Deploy 内执行。本文定义双方接入约定。本机 QiNav 已注册三个节点，跨版本源码增改清单见 [交接说明](qinav_handoff/README.md)。
 
 ## 1. 交付与调用
 
-交付 [legged_skill_interfaces](../src/skills/legged_skill_interfaces) 整个包。双方使用相同版本，客户端在已编译工作空间中加载接口即可。仅编译接口包不会自动注册工作流节点。
+交付 [legged_skill_interfaces](../src/skills/legged_skill_interfaces) 整个包。双方保持 Action 接口定义一致，客户端在已编译工作空间中加载接口即可。仅编译接口包不会自动注册工作流节点。
 
 | 平台节点 type 与 Action 类名 | ROS 2 名称 | data.params 必填字段 |
 | --- | --- | --- |
@@ -18,9 +18,9 @@ LeggedManip_Deploy 已提供三个 ROS 2 Action 服务端。QiNav 负责任务�
 - 末端位姿顺序为 `[x,y,z,qw,qx,qy,qz]`。四元数归一化，时长 0.2～30 秒。服务端按当前已应用目标检查轨迹速度，时长过短即使已接收也可能中止。
 - 三个服务共用一个忙标志。每次只发一个目标。Action 不发布阶段进度，QiNav 可在等待期间显示 running，结束时读取结果。
 
-## 2. QiNav 需要接入的位置
+## 2. QiNav 接入位置
 
-以下路径相对 QiNav 的 `src/qi_servers/nav_server/nav_server/workflow/`。接入时由 QiNav 侧实施。
+以下路径相对 QiNav 的 `src/qi_servers/nav_server/nav_server/workflow/`。本机已接入，表中当前行为描述的是原有机制。
 
 | 文件 | 当前行为 | 接入要求 |
 | --- | --- | --- |
@@ -30,7 +30,7 @@ LeggedManip_Deploy 已提供三个 ROS 2 Action 服务端。QiNav 负责任务�
 | skills/common.py | WorkflowSkill 同步执行 runner，上报 failed 后仍可返回 SUCCESS | 复用状态上报格式，为操作技能单独实现异步行为，失败返回 FAILURE |
 | controller.py | 软暂停恢复时重建树，跳过已完成节点和已被后续执行越过的失败节点 | 中断时取消活动目标，恢复前核对未完成节点能否重发 |
 
-现有 TakePhoto 通过 HTTP POST 调用相机。新节点直接用 rclpy ActionClient。建议三个构造函数共用一个异步行为实现，按类型绑定 Action 类和地址。平台编辑器同步增加对应节点、参数校验和结果展示。
+现有 TakePhoto 通过 HTTP POST 调用相机。新节点直接用 rclpy ActionClient。三个节点共用一个异步行为实现，按类型绑定 Action 类和地址。平台编辑器同步增加对应节点、参数校验和结果展示。
 
 ## 3. 一次调用如何执行
 

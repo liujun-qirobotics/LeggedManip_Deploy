@@ -21,8 +21,8 @@ _leggedmanip_setup_sim_env() {
         fi
     done
     export PYTHONDONTWRITEBYTECODE=1
-    export ROS_DOMAIN_ID="${ROS_DOMAIN_ID:-50}"
-    export ROS_LOCALHOST_ONLY="${ROS_LOCALHOST_ONLY:-1}"
+    export ROS_DOMAIN_ID="${ROS_DOMAIN_ID:-0}"
+    export ROS_LOCALHOST_ONLY=1
     export MANAGE_LIVOX_DRIVER=false
     export MAPS_DIR="$root/maps/2d"
     mkdir -p "$MAPS_DIR" || return 1

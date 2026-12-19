@@ -1,15 +1,17 @@
 # Paths are relative to the repository root.
 # scene: simulator/scene/simple_course.usda
-# Switch back by changing only scene to:
-scene: simulator/scene/f1-1205_locomotion_scene/isaac/scene_with_visual.usda
+# scene: simulator/scene/f1-1205_locomotion_scene/isaac/scene_with_visual.usda
+scene: simulator/scene/f1-1205_locomotion_scene/isaac/scene_with_mesh.usda
 robot_root: simulator/scene/robot/go2_piper
 ground_height: -1.42953968 # world z at spawn; policy z is relative to this reference
 spawn_xyz: [-28.85288, 17.43443, -1.07953968] # scanned ground z + 0.35 m
 physics_device: cpu # 单机器人使用 CPU 物理，GUI 仍由 GPU 渲染；可切回 cuda:0
 physics_dt: 0.005
 publish_period: 0.02
-command_timeout: 0.25
+feedback_timeout: 0.5 # WBC 等待仿真状态反馈的超时阈值，秒
+command_timeout: 1.0 # Isaac 等待关节控制指令的超时阈值，秒
 navigation:
+  cmd_vel_topic: /cmd_vel # QiNav 速度输出，供指令协调节点订阅
   enabled: true # F1-1205 静态网格雷达与独立 IMU，按需启用
   mesh: /World/Building/mesh
   position_in_base_m: [0.10, 0.0, 0.34] # 相对机身根，按 WBC 静立约 0.26 m 对齐 QiNav 离地 0.60 m
@@ -37,7 +39,8 @@ gripper:
   max_effort: 4.0
   speed_m_s: 0.035
 cameras:
-  enabled: false # same-Stage cameras; full NuRec real-time performance not yet validated
+  enabled: false # 可用 --head-camera 单次开启，推流节点独立启动
+  depth: false
   width: 640
   height: 480
   fps: 30
@@ -47,6 +50,7 @@ cameras:
     position: [0.27, 0.0, 0.10]
     quaternion_wxyz_ros: [0.4304593, -0.5609855, 0.5609855, -0.4304593]
   wrist:
+    enabled: false
     parent_frame: end_effector
     prim_path: /World/Robot/end_effector/Camera
     position: [0.0, 0.0, 0.0]

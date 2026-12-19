@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.16)
+project(legged_camera_streamer)
+find_package(ament_cmake REQUIRED)
+install(PROGRAMS camera_streamer.py DESTINATION lib/${PROJECT_NAME} RENAME camera_streamer)
+install(DIRECTORY config DESTINATION share/${PROJECT_NAME})
+ament_package()

@@ -46,9 +46,23 @@ def main():
  p=subprocess.Popen([str(binary),'--ros-args','-p',f'config:={ROOT}/src/teleop/legged_teleop/config/teleop.yaml'])
  try:
   n.wait(lambda:n.out is not None and n.paused is False)
-  nav=Twist();nav.linear.x=.4
+  nav=Twist();nav.linear.x=.6;nav.linear.y=-.2;nav.angular.z=.8
+  send=lambda:n.nav.publish(nav)
+  n.wait(lambda:n.out.base_velocity[0]>0,publish=send)
+  assert all(abs(v-e)<1e-5 for v,e in zip(n.out.base_velocity,(.008,-.008,.008)))
+  n.wait(lambda:n.out.base_velocity[0]>.599,publish=send)
+  assert abs(n.out.base_velocity[1]+.2)<1e-5
+  nav.linear.x=.1;nav.linear.y=0.;nav.angular.z=-.5
+  n.wait(lambda:n.out.base_velocity[0]<.11,publish=send)
+  assert abs(n.out.base_velocity[0]-.1)<1e-5 and list(n.out.base_velocity[1:])==[0.,0.]
+  n.wait(lambda:n.out.base_velocity[2]<-.03,publish=send)
+  nav=Twist()
+  n.wait(lambda:not any(n.out.base_velocity),publish=send)
+  nav.linear.x=.4
   n.wait(lambda:n.out.base_velocity[0]>.39,publish=lambda:n.nav.publish(nav))
   n.wait(lambda:abs(n.out.base_velocity[0])<.01,timeout=2)
+  n.wait(lambda:n.out.base_velocity[0]>0,publish=send)
+  assert abs(n.out.base_velocity[0]-.008)<1e-5
   session=n.start();skill=n.target(.2,.55,session)
   n.wait(lambda:n.out.ee_pose[0]>.54,publish=lambda:n.skill.publish(skill))
   n.pump(.4,lambda:n.nav.publish(nav));assert abs(n.out.base_velocity[0])<.01, 'navigation took over during an active skill session'

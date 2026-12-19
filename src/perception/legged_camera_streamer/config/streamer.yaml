@@ -1,0 +1,8 @@
+camera_streamer:
+  ros__parameters:
+    topic: /camera/head/rgb
+    server: rtmp://8.160.163.92:1935/live
+    stream: H2P2607A0013_visible
+    encoder: auto  # auto / h264_nvenc / libx264
+    fps: 30
+    bitrate: 2000k

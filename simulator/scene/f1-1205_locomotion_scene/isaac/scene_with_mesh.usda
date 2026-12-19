@@ -1,0 +1,137 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    metersPerUnit = 1
+    upAxis = "Z"
+    subLayers = [@./scene.usda@]
+)
+
+over "World"
+{
+    over "Ground"
+    {
+        token visibility = "invisible"
+    }
+
+    def Xform "Building" (
+        prepend references = @../visual/mesh-model.usdz[gauss.usda]@
+    )
+    {
+        over "gauss" (
+            active = false
+        )
+        {
+        }
+        over "mesh" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            token visibility = "inherited"
+            rel material:binding = </World/MatteScan>
+        }
+    }
+
+    def Material "MatteScan"
+    {
+        token outputs:surface.connect = </World/MatteScan/Surface.outputs:surface>
+        def Shader "Surface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.48, 0.49, 0.50)
+            # Keep shaded parts of the scan legible without brightening props.
+            color3f inputs:emissiveColor = (0.025, 0.025, 0.025)
+            float inputs:roughness = 1
+            float inputs:metallic = 0
+            float inputs:ior = 1.05
+            token outputs:surface
+        }
+    }
+
+    # Mesh lighting. Keep the directional key stronger than the side lights
+    # so the shape of the untextured scan remains visible when turning.
+    def DomeLight "Ambient"
+    {
+        float inputs:intensity = 90
+        color3f inputs:color = (0.90, 0.95, 1)
+    }
+    def DistantLight "Key"
+    {
+        float inputs:intensity = 1800
+        color3f inputs:color = (1, 0.96, 0.90)
+        float inputs:angle = 0.2
+        float3 xformOp:rotateXYZ = (60, 0, 30)
+        uniform token[] xformOpOrder = ["xformOp:rotateXYZ"]
+    }
+    def DistantLight "Fill" (
+        prepend apiSchemas = ["ShadowAPI"]
+    )
+    {
+        bool inputs:shadow:enable = 0
+        float inputs:intensity = 480
+        color3f inputs:color = (0.81, 0.91, 1)
+        float inputs:angle = 0.2
+        float3 xformOp:rotateXYZ = (60, 0, 150)
+        uniform token[] xformOpOrder = ["xformOp:rotateXYZ"]
+    }
+    def DistantLight "Rim" (
+        prepend apiSchemas = ["ShadowAPI"]
+    )
+    {
+        bool inputs:shadow:enable = 0
+        float inputs:intensity = 300
+        color3f inputs:color = (0.89, 0.94, 1)
+        float inputs:angle = 0.2
+        float3 xformOp:rotateXYZ = (60, 0, 270)
+        uniform token[] xformOpOrder = ["xformOp:rotateXYZ"]
+    }
+
+    # Map XY relative to the 1205 spawn. Allow a few mm for settling on the scan.
+    def Xform "Objects"
+    {
+        # Map (-3.9, -5.1) m
+        def Xform "Apple_01" (
+            prepend references = @../../assets/apple.usda@
+        )
+        {
+            double3 xformOp:translate = (-32.75288, 12.33443, -1.4146)
+            float3 xformOp:scale = (0.4, 0.4, 0.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            # Flat contact patch keeps the fruit from rolling down the scanned floor.
+            def Cube "Rest" (prepend apiSchemas = ["PhysicsCollisionAPI"])
+            {
+                double size = 1
+                token visibility = "invisible"
+                double3 xformOp:translate = (0, 0, -0.061)
+                float3 xformOp:scale = (0.06, 0.06, 0.012)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+        }
+        # Map (-0.3, -18.3) m
+        def Xform "Banana_01" (
+            prepend references = @../../assets/banana.usda@
+        )
+        {
+            double3 xformOp:translate = (-29.15288, -0.86557, -1.41942)
+            float3 xformOp:scale = (0.76, 0.76, 0.76)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            # Flat contact patch keeps the fruit from rolling down the scanned floor.
+            def Cube "Rest" (prepend apiSchemas = ["PhysicsCollisionAPI"])
+            {
+                double size = 1
+                token visibility = "invisible"
+                double3 xformOp:translate = (0, 0, -0.026)
+                float3 xformOp:scale = (0.14, 0.035, 0.009)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+        }
+        # Map (-6.7, -41.7) m
+        def Xform "Can_01" (
+            prepend references = @../../assets/can.usda@
+        )
+        {
+            double3 xformOp:translate = (-35.55288, -24.26557, -1.396)
+            float3 xformOp:scale = (0.8, 0.8, 0.8)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+    }
+}

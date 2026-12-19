@@ -6,11 +6,12 @@ import time
 from sensor_msgs.msg import Image, CameraInfo
 
 class CameraStream:
-    def __init__(self, node, cameras, width, height, fps):
+    def __init__(self, node, cameras, width, height, fps, enable_depth):
+        self.enable_depth = enable_depth
         self.node, self.cameras = node, cameras
         self.width, self.height = width, height
         self.pubs = {name: (node.create_publisher(Image, f'isaac/camera/{name}/rgb', 1),
-                            node.create_publisher(Image, f'isaac/camera/{name}/depth', 1),
+                            node.create_publisher(Image, f'isaac/camera/{name}/depth', 1) if enable_depth else None,
                             node.create_publisher(CameraInfo, f'isaac/camera/{name}/camera_info', 1))
                      for name in cameras}
         self.matrices = {name: [float(x) for x in camera.data.intrinsic_matrices[0].cpu().numpy().reshape(-1)]
@@ -33,7 +34,7 @@ class CameraStream:
         for name, camera in self.cameras.items():
             data = camera.data.output
             rgb = data['rgb'][0, :, :, :3].contiguous().cpu().numpy().tobytes()
-            depth = data['distance_to_image_plane'][0, :, :, 0].contiguous().cpu().numpy().tobytes()
+            depth = data['distance_to_image_plane'][0, :, :, 0].contiguous().cpu().numpy().tobytes() if self.enable_depth else None
             images.append((name, rgb, depth))
         elapsed = time.monotonic() - started
         if render_seconds + elapsed > 0.05 and time.monotonic() - self.last_slow > 1.0:
@@ -74,17 +75,20 @@ class CameraStream:
                 color.header.stamp, color.header.frame_id = stamp, f'{name}_camera_optical_frame'
                 color.height, color.width, color.encoding, color.step = self.height, self.width, 'rgb8', self.width * 3
                 color.data = array('B', rgb)
-                depth_msg = Image()
-                depth_msg.header = color.header
-                depth_msg.height, depth_msg.width, depth_msg.encoding, depth_msg.step = self.height, self.width, '32FC1', self.width * 4
-                depth_msg.data = array('B', depth)
+                pubs = self.pubs[name]
+                pubs[0].publish(color)
+                if depth is not None:
+                    depth_msg = Image()
+                    depth_msg.header = color.header
+                    depth_msg.height, depth_msg.width, depth_msg.encoding, depth_msg.step = self.height, self.width, '32FC1', self.width * 4
+                    depth_msg.data = array('B', depth)
+                    pubs[1].publish(depth_msg)
                 info = CameraInfo()
                 info.header, info.height, info.width, info.distortion_model = color.header, self.height, self.width, 'plumb_bob'
                 info.k = matrix
                 info.r = [1., 0., 0., 0., 1., 0., 0., 0., 1.]
                 info.p = [matrix[0], 0., matrix[2], 0., 0., matrix[4], matrix[5], 0., 0., 0., 1., 0.]
-                pubs = self.pubs[name]
-                pubs[0].publish(color); pubs[1].publish(depth_msg); pubs[2].publish(info)
+                pubs[2].publish(info)
 
     def close(self):
         with self.cv:

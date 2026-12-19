@@ -1,0 +1,36 @@
+{
+  "version": "1.0",
+  "root_node_id": "seq",
+  "nodes": [
+    {
+      "id": "seq",
+      "type": "Sequence"
+    },
+    {
+      "id": "move_01",
+      "type": "MoveEndEffector",
+      "data": {
+        "params": {
+          "target_pose": [
+            0.47,
+            0.0,
+            -0.85153968,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "duration_sec": 2.0
+        }
+      }
+    }
+  ],
+  "edges": [
+    {
+      "type": "execution",
+      "source": "seq",
+      "target": "move_01",
+      "order": 0
+    }
+  ]
+}

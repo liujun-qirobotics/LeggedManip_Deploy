@@ -6,7 +6,7 @@
 
 - 本机 Isaac Sim 5.1、Isaac Lab 和 `env_leggedmanip`；机器人 USD 和关节配置位于 `simulator/scene/robot/go2_piper/`。
 - 系统 ROS 2 Humble、本项目 ONNX Runtime 和 ROS 2 构建产物。
-- 当前 `simulator/config/isaac.yaml` 使用 1205 建筑场景 `simulator/scene/f1-1205_locomotion_scene/isaac/scene_with_visual.usda`；该大型资产被 Git 忽略，克隆后需要自行准备。也可切换为项目内的 `simulator/scene/simple_course.usda`。
+- 当前 `simulator/config/isaac.yaml` 使用 1205 建筑 Mesh 场景 `simulator/scene/f1-1205_locomotion_scene/isaac/scene_with_mesh.usda`；该大型资产被 Git 忽略，克隆后需要自行准备。也可切换为项目内的 `simulator/scene/simple_course.usda`。
 
 ```bash
 ./scripts/install_dependencies.sh    # 首次准备 ONNX Runtime
@@ -79,16 +79,39 @@ Isaac 主循环依次计算控制力矩、推进物理、更新机器人状态�
 
 两种跟随模式共用水平距离、横向偏移、视点高度和目标高度。增大 `smoothing.height_tau` 可以减弱步态颠簸，减小 `yaw_tau` 可以更快跟上转向。时间常数为零即取消该方向的平滑。视角仅在有头显示时更新，不改变传感器安装位姿或话题。跟随视角没有墙体遮挡检测，室内可缩短 `distance` 或切换到自由视角。
 
-## 头部和腕部相机
+## 头部 RGB 相机与平台视频
 
-两台相机直接挂载在物理仿真正在使用的同一份 Isaac Stage、同一台机器人上。`simulator/config/isaac.yaml` 可设置开关、位置、姿态和帧率。当前配置目标为双相机各 30 FPS、640×480；启动 `./scripts/run_isaac.sh` 时若启用相机，会同时启动独立 ROS 2 节点 `isaac_camera_publisher`。相机捕获仍由 Isaac 进程完成，ROS 转发和图像发布由独立节点完成；不再创建第二份 Stage 或同步机器人副本。
+常规启动保持相机关闭。需要画面时，在仓库根目录使用两个终端。首次使用或修改节点代码后执行 `./scripts/build.sh`。
 
-- `/camera/head/rgb`、`/camera/head/depth`、`/camera/head/camera_info`
-- `/camera/wrist/rgb`、`/camera/wrist/depth`、`/camera/wrist/camera_info`
-- `/tf_static`：`base → head_camera_optical_frame`、`end_effector → wrist_camera_optical_frame`
+**终端一，启动仿真与头部相机**
 
-深度编码为 `32FC1`，单位米。光学坐标系按 ROS 约定，+Z 是光轴；头部光轴向前且俯视约 15°，腕部光轴朝末端 +X。两组 TF 的平移与四元数直接取自 YAML 中相机相对挂载连杆的安装位姿。当前未发布 `base` 到 `end_effector` 的完整机器人 TF 链。相机是近似针孔模型，不是经过标定的 D435。渲染使用 performance 设置和 DLSS；ROS 输出为 640×480，内部渲染分辨率和画质可能不同。
+```bash
+./scripts/run_isaac.sh --headless --head-camera
+```
 
-两台相机通过 Isaac Lab 的 TiledCamera 批量渲染，YAML 中相机 prim 的末级名称必须相同且安装连杆须为同一父 prim 下的兄弟节点。相机按仿真时间使用 6、7 步交替的节拍采样，避免将 200 Hz 物理步固定除以 7 得到约 28.6 Hz；该采样目标并不保证墙钟时间内达到 30 FPS。图像在 GPU 读取后进入长度为 1 的异步发布缓冲，消费者跟不上时丢弃旧帧；独立相机 ROS 发布进程异常退出时，启动脚本会提示并继续运行物理和 WBC。启动时预热相机后才开始发布物理状态。`log/runtime/isaac/camera.log` 是 ROS 发布节点日志；主终端会输出 `CAMERA_CAPTURE`（帧率、渲染和读取耗时、丢帧）以及超过 50 ms 的 `CAMERA_SLOW_RENDER`。
+头部相机挂在当前仿真机器人的 `base` 上。默认输出 640×480 的 `rgb8` 图像，目标为 30 Hz。深度和腕部相机关闭。光学坐标系的 +Z 沿光轴指向前下方。可通过以下命令检查本地画面频率。
 
-目前 GPU 渲染调用仍由 Isaac 仿真主循环执行，ROS 节点分离不能保证渲染不会延迟物理更新。地面场景的短时并行接收帧率约 29 FPS；完整 NuRec 建筑场景仍出现超过 100 ms 的状态反馈间隔并使 WBC 进入 Fault，尚未达到 30 FPS 并行验收目标；不要通过重复旧状态或盲目放大 WBC 超时掩盖延迟。`--camera-preview` 用启动站立姿态观察相机并忽略 WBC 命令。机器人、场景和后续添加的垃圾处于同一 Stage，不再需要动态场景副本同步。NuRec 建筑的深度准确性仍需验证。
+```bash
+source scripts/setup_sim_env.sh
+ros2 topic hz /camera/head/rgb
+```
+
+相机内参见 `/camera/head/camera_info`，静态变换为 `base → head_camera_optical_frame`。如需每次开启，在 `simulator/config/isaac.yaml` 中设置 `cameras.enabled: true`。
+
+**终端二，向平台推流**
+
+确认 `src/perception/legged_camera_streamer/config/streamer.yaml` 中的设备序列号和通道属于当前设备，且没有其他程序占用同名流。启动后，画面会发送至配置的外部服务器。
+
+```bash
+./scripts/run_head_stream.sh
+```
+
+节点优先使用 NVENC，探测失败时使用 libx264。按 Ctrl+C 可单独结束推流。需要独立检查服务端画面时执行
+
+```bash
+ffplay -rtsp_transport tcp rtsp://8.160.163.92:8554/live/H2P2607A0013_visible
+```
+
+**时序与排查**
+
+修改帧率时同步调整 `isaac.yaml` 的 `cameras.fps` 和 `streamer.yaml` 的 `fps`。30 Hz 对应每 6 或 7 个 5 ms 物理步采集一次。渲染占用仿真主循环，编码和网络发送在独立进程执行。检查 `CAMERA_CAPTURE` 的实际帧率、`ISAAC_STATE_TIMING` 的状态间隔和推流终端的 `FFmpeg input`。若导航受到影响，重新启动仿真并去掉 `--head-camera`，同时保持 YAML 中的相机开关关闭。

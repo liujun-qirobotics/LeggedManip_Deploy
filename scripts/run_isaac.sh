@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 set -eo pipefail
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+export ROS_DOMAIN_ID="${ROS_DOMAIN_ID:-0}"
+export ROS_LOCALHOST_ONLY=1 MANAGE_LIVOX_DRIVER=false
 isaac_root="${ISAAC_SIM_ROOT:-/home/ub/software/isaac-sim-5.1.0}"
 conda_root="${LEGGEDMANIP_CONDA_ROOT:-/home/ub/miniconda3}"
 config_file="$root/simulator/config/isaac.yaml"
@@ -10,6 +12,17 @@ for ((i=0; i<${#args[@]}; i++)); do
  elif [[ "${args[$i]}" == --config=* ]]; then config_file="${args[$i]#--config=}"; fi
 done
 ground_height=$(/usr/bin/python3 -c 'import sys,yaml; print(float(yaml.safe_load(open(sys.argv[1]))["ground_height"]))' "$config_file")
+feedback_timeout=$(/usr/bin/python3 -c 'import sys,yaml; print(float(yaml.safe_load(open(sys.argv[1])).get("feedback_timeout", 0.1)))' "$config_file")
+cmd_vel_topic=$(/usr/bin/python3 - "$config_file" <<'PYTHON'
+import re, sys, yaml
+with open(sys.argv[1]) as stream:
+    topic = yaml.safe_load(stream).get('navigation', {}).get('cmd_vel_topic', '/cmd_vel')
+if not isinstance(topic, str) or not re.fullmatch(r'(/[a-zA-Z_][a-zA-Z_0-9]*)+', topic):
+    raise SystemExit('navigation.cmd_vel_topic must be an absolute ROS topic name')
+print(topic)
+PYTHON
+)
+echo "Simulation ROS domain=$ROS_DOMAIN_ID localhost=$ROS_LOCALHOST_ONLY navigation=$cmd_vel_topic"
 mkdir -p "$root/log/runtime/isaac"
 # ROS 2 executables run in their own system-Python environment.
 (
@@ -26,7 +39,7 @@ adapter_pid=$!
  source /opt/ros/humble/setup.bash
  source "$root/install/setup.bash"
  # Initial EE world height is adjusted to the supplied 1205 ground elevation.
- exec "$root/install/legged_wbc_controller/lib/legged_wbc_controller/wbc_node" --ros-args -p "policy_config:=$root/policies/go2_piper/deploy.yaml" -p "ground_height:=$ground_height"
+ exec "$root/install/legged_wbc_controller/lib/legged_wbc_controller/wbc_node" --ros-args -p "policy_config:=$root/policies/go2_piper/deploy.yaml" -p "ground_height:=$ground_height" -p "feedback_timeout:=$feedback_timeout"
 ) >"$root/log/runtime/isaac/wbc.log" 2>&1 &
 wbc_pid=$!
 (
@@ -34,7 +47,7 @@ wbc_pid=$!
  export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
  source /opt/ros/humble/setup.bash
  source "$root/install/setup.bash"
- exec "$root/install/legged_wbc_controller/lib/legged_wbc_controller/command_coordinator" --ros-args -p "config:=$root/src/teleop/legged_teleop/config/teleop.yaml" -p "ground_height:=$ground_height"
+ exec "$root/install/legged_wbc_controller/lib/legged_wbc_controller/command_coordinator" --ros-args -r "/wbc/input/navigation:=$cmd_vel_topic" -p "config:=$root/src/teleop/legged_teleop/config/teleop.yaml" -p "ground_height:=$ground_height"
 ) >"$root/log/runtime/isaac/coordinator.log" 2>&1 &
 coordinator_pid=$!
 (
@@ -98,6 +111,9 @@ export ROS_DISTRO=humble RMW_IMPLEMENTATION=rmw_fastrtps_cpp
 export PYTHONPATH="$bridge/rclpy${PYTHONPATH:+:$PYTHONPATH}"
 export LD_LIBRARY_PATH="$bridge/lib:$CONDA_PREFIX/lib/python3.11/site-packages/nvidia/cusparselt/lib:$isaac_root/exts/omni.isaac.ml_archive/pip_prebundle/nvidia/cuda_cupti/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 camera_enabled=$(/usr/bin/python3 -c 'import sys,yaml; print("true" if yaml.safe_load(open(sys.argv[1])).get("cameras",{}).get("enabled",False) else "false")' "$config_file")
+for arg in "$@"; do
+ if [[ "$arg" == --head-camera ]]; then camera_enabled=true; fi
+done
 if [[ "$camera_enabled" == true ]]; then
  (
   unset PYTHONPATH LD_LIBRARY_PATH CONDA_PREFIX CONDA_DEFAULT_ENV VIRTUAL_ENV

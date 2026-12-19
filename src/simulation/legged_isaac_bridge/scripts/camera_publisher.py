@@ -16,7 +16,11 @@ class CameraPublisher(Node):
         self.subs = []
         transforms = []
         for name in ('head', 'wrist'):
+            if name == 'wrist' and not config.get(name, {}).get('enabled', False):
+                continue
             for suffix, msg_type in (('rgb', Image), ('depth', Image), ('camera_info', CameraInfo)):
+                if suffix == "depth" and not config.get("depth", False):
+                    continue
                 pub = self.create_publisher(msg_type, f'camera/{name}/{suffix}', 1)
                 self.pubs.append(pub)
                 self.subs.append(self.create_subscription(msg_type, f'isaac/camera/{name}/{suffix}', lambda msg, p=pub: p.publish(msg), 1))

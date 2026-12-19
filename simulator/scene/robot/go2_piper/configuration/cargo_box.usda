@@ -1,0 +1,77 @@
+#usda 1.0
+(
+    defaultPrim = "CargoBox"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+# Origin at the outer bottom centre. Colliders belong to the existing base body.
+def Xform "CargoBox"
+{
+    def Cube "Floor" (
+        prepend apiSchemas = ["PhysicsCollisionAPI"]
+    )
+    {
+        double size = 1
+        color3f[] primvars:displayColor = [(0.045, 0.06, 0.075)]
+        double3 xformOp:translate = (0, 0, 0.003)
+        float3 xformOp:scale = (0.23, 0.17, 0.006)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+    }
+    def Cube "Front" (
+        prepend apiSchemas = ["PhysicsCollisionAPI"]
+    )
+    {
+        double size = 1
+        color3f[] primvars:displayColor = [(0.025, 0.22, 0.36)]
+        double3 xformOp:translate = (0.112, 0, 0.034)
+        float3 xformOp:scale = (0.006, 0.17, 0.056)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+    }
+    def Cube "Rear" (
+        prepend apiSchemas = ["PhysicsCollisionAPI"]
+    )
+    {
+        double size = 1
+        color3f[] primvars:displayColor = [(0.025, 0.22, 0.36)]
+        double3 xformOp:translate = (-0.112, 0, 0.034)
+        float3 xformOp:scale = (0.006, 0.17, 0.056)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+    }
+    def Cube "Left" (
+        prepend apiSchemas = ["PhysicsCollisionAPI"]
+    )
+    {
+        double size = 1
+        color3f[] primvars:displayColor = [(0.025, 0.22, 0.36)]
+        double3 xformOp:translate = (0, 0.082, 0.034)
+        float3 xformOp:scale = (0.218, 0.006, 0.056)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+    }
+    def Cube "Right" (
+        prepend apiSchemas = ["PhysicsCollisionAPI"]
+    )
+    {
+        double size = 1
+        color3f[] primvars:displayColor = [(0.025, 0.22, 0.36)]
+        double3 xformOp:translate = (0, -0.082, 0.034)
+        float3 xformOp:scale = (0.218, 0.006, 0.056)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+    }
+    def Cube "MountLeft"
+    {
+        double size = 1
+        color3f[] primvars:displayColor = [(0.045, 0.06, 0.075)]
+        double3 xformOp:translate = (0.105, 0.034, -0.008)
+        float3 xformOp:scale = (0.15, 0.018, 0.016)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+    }
+    def Cube "MountRight"
+    {
+        double size = 1
+        color3f[] primvars:displayColor = [(0.045, 0.06, 0.075)]
+        double3 xformOp:translate = (0.105, -0.034, -0.008)
+        float3 xformOp:scale = (0.15, 0.018, 0.016)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+    }
+}
