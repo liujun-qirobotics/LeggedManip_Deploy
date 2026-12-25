@@ -16,6 +16,8 @@ class CameraPublisher(Node):
         self.subs = []
         transforms = []
         for name in ('head', 'wrist'):
+            if name == 'head' and not config[name].get('enabled', True):
+                continue
             if name == 'wrist' and not config.get(name, {}).get('enabled', False):
                 continue
             for suffix, msg_type in (('rgb', Image), ('depth', Image), ('camera_info', CameraInfo)):
@@ -46,9 +48,14 @@ class CameraPublisher(Node):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--config', required=True)
+    parser.add_argument('--wrist-camera', action='store_true')
+    parser.add_argument('--head-camera', action='store_true')
     args = parser.parse_args()
     with open(args.config, encoding='utf-8') as stream:
         config = yaml.safe_load(stream)['cameras']
+    if args.wrist_camera:
+        config['head']['enabled'] = args.head_camera
+        config['wrist']['enabled'] = config['depth'] = True
     rclpy.init()
     node = CameraPublisher(config)
     try:

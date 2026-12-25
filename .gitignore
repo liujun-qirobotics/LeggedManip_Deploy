@@ -43,3 +43,6 @@ __pycache__/
 
 # Local media server guide contains credentials
 /ZLMediaKit_推拉流对接指南_*.md
+
+# Rolling wrist camera RGB-D records
+/ggcnn_results/

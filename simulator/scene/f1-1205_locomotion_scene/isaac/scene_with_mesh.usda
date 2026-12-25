@@ -89,10 +89,11 @@ over "World"
     def Xform "Objects"
     {
         # Map (-3.9, -5.1) m
-        def Xform "Apple_01" (
+        def Xform "Apple_01" (prepend apiSchemas = ["MaterialBindingAPI"]
             prepend references = @../../assets/apple.usda@
         )
         {
+            rel material:binding:physics = </World/GroundMaterial>
             double3 xformOp:translate = (-32.75288, 12.33443, -1.4146)
             float3 xformOp:scale = (0.4, 0.4, 0.4)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
@@ -119,8 +120,8 @@ over "World"
             {
                 double size = 1
                 token visibility = "invisible"
-                double3 xformOp:translate = (0, 0, -0.026)
-                float3 xformOp:scale = (0.14, 0.035, 0.009)
+                double3 xformOp:translate = (-0.004, -0.004, -0.028)
+                float3 xformOp:scale = (0.052, 0.025, 0.005)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
         }

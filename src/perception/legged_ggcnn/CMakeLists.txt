@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.16)
+project(legged_ggcnn)
+find_package(ament_cmake REQUIRED)
+install(PROGRAMS preview.py DESTINATION lib/${PROJECT_NAME})
+install(FILES inference.py grasp_images.py DESTINATION lib/${PROJECT_NAME})
+ament_package()

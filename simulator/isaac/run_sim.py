@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[2]
 parser = argparse.ArgumentParser()
 parser.add_argument('--config', default=str(ROOT / 'simulator/config/isaac.yaml'))
 parser.add_argument('--headless', action='store_true')
+parser.add_argument('--wrist-camera', action='store_true', help='enable wrist RGB-D only unless --head-camera also given')
 parser.add_argument('--head-camera', action='store_true', help='enable the head RGB camera for this run')
 parser.add_argument('--camera-preview', action='store_true', help='preview cameras in stand without WBC feedback')
 parser.add_argument('--max-steps', type=int, default=0, help='0 means unlimited')
@@ -54,7 +55,7 @@ for key in ('kp', 'kd', 'max_effort', 'speed_m_s'):
 
 from isaaclab.app import AppLauncher
 camera_config = cfg.get("cameras", {})
-cameras_enabled = args.head_camera or bool(camera_config.get("enabled", False))
+cameras_enabled = args.wrist_camera or args.head_camera or bool(camera_config.get("enabled", False))
 if args.camera_preview and not cameras_enabled: raise ValueError("camera-preview requires cameras.enabled=true")
 launcher = AppLauncher(headless=args.headless, enable_cameras=cameras_enabled)
 app = launcher.app
@@ -90,9 +91,16 @@ try:
             self.create_subscription(Int8, 'wbc/gripper_request', self.on_gripper, 1)
             self.gripper_state = self.create_publisher(JointState, 'wbc/gripper_state', 1)
             self.gripper_goal = [0.0, 0.0]
+            self.closing = False
+            from grasp_truth import create_truth
+            self.truth = create_truth(self, omni.usd.get_context().get_stage(), robot)
             self.cmd = None
             self.received_at = None
         def on_gripper(self, msg):
+            if msg.data == -1 and not self.closing and self.truth:
+                self.truth.publish(self.get_clock().now().to_msg(), closing=True)
+            if msg.data in (-1, 1):
+                self.closing = msg.data == -1
             if msg.data == 1: self.gripper_goal = list(cfg['gripper']['open'])
             elif msg.data == -1: self.gripper_goal = list(cfg['gripper']['close'])
         def on_command(self, msg):
@@ -137,10 +145,10 @@ try:
         width, height, fps = int(camera_config['width']), int(camera_config['height']), float(camera_config['fps'])
         if width <= 0 or height <= 0 or not math.isfinite(fps) or fps <= 0 or fps > 1.0 / dt:
             raise ValueError('invalid camera dimensions or fps')
-        names_enabled = ['head']
-        if camera_config.get('wrist', {}).get('enabled', False):
+        names_enabled = [] if args.wrist_camera and not args.head_camera else ['head']
+        if args.wrist_camera or camera_config.get('wrist', {}).get('enabled', False):
             names_enabled.append('wrist')
-        depth = camera_config.get('depth', False)
+        depth = args.wrist_camera or camera_config.get('depth', False)
         batch_paths = {name: camera_config[name]['prim_path'] for name in names_enabled}
         for name in names_enabled:
             item = camera_config[name]
@@ -192,6 +200,7 @@ try:
     last_publish = None
     publish_gaps = []
     next_tick = time.monotonic()
+    ros_start_ns = node.get_clock().now().nanoseconds
     count = 0
     stand_pos = torch.tensor(STAND, device=sim.device)
     stand_kp = torch.tensor([60.,60.,75.]*4 + [40.,40.,40.,30.,30.,30.], device=sim.device)
@@ -220,7 +229,7 @@ try:
         sim.step(render=False)
         robot.update(dt)
         if navigation is not None:
-            navigation.update(robot.data, count + 1)
+            navigation.update(robot.data, count + 1, ros_start_ns)
         if count % ratio == 0:
             j = JointState(); j.header.stamp = node.get_clock().now().to_msg(); j.name = NAMES
             j.position = [float(x) for x in robot.data.joint_pos[0, ids].tolist()]
@@ -241,6 +250,8 @@ try:
             pose.pose.position.x,pose.pose.position.y,pose.pose.position.z = map(float,xyz)
             pose.pose.orientation = imu.orientation
             node.pose.publish(pose)
+            if node.truth:
+                node.truth.publish(j.header.stamp)
             now = time.monotonic()
             if last_publish is not None:
                 publish_gaps.append((now - last_publish) * 1000)
@@ -291,7 +302,10 @@ try:
         elif remaining < -0.1:
             # Allow short render overruns to be recovered on following physics
             # steps; bound catch-up after a prolonged stall.
-            next_tick = time.monotonic() - 0.1
+            resumed_tick = time.monotonic() - 0.1
+            if navigation is not None:
+                navigation.skip_backlog(resumed_tick - next_tick)
+            next_tick = resumed_tick
     print(f'ISAAC_EXIT steps={count}', flush=True)
     if stream: stream.close()
     node.destroy_node(); print("ISAAC_NODE_CLOSED", flush=True)

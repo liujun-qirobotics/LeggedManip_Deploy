@@ -1,4 +1,4 @@
-# Approximate object position: link0-relative x/y, world-frame z (m).
+# Map x/y and height above the reference floor, in metres.
 string object_id
 float32[3] object_position
 ---

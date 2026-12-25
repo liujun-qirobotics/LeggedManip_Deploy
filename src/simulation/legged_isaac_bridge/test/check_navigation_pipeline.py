@@ -24,6 +24,8 @@ os.mkfifo(directory/'samples')
 stream = NavigationStream.__new__(NavigationStream)
 stream.epoch = 1_700_000_000_000_000_000
 stream.dt_ns = round(cfg['physics_dt'] * 1e9)
+stream.scan_steps = scanner.steps
+stream.pending_ns = 0
 stream.dropped = 0
 data = SimpleNamespace(root_link_pos_w=np.array([cfg['spawn_xyz']]),
     root_link_quat_w=np.array([[1.,0.,0.,0.]]), root_link_lin_vel_w=np.zeros((1,3)),
@@ -68,6 +70,19 @@ with open(directory/'samples', 'r+b', buffering=0) as pipe:
         if step == 220:
             assert hits is None
     assert scanner.gaps == 1 and hits
+    # Two stalls in one sweep must not corrupt per-point timing.
+    base = stream.epoch
+    for step in range(241,281):
+        if step in (245, 257):
+            stream.skip_backlog(.3)
+        stream.update(data, step)
+        values = SAMPLE.unpack(pipe.read(SAMPLE.size))
+        imu, hits = scanner.sample(values)
+        expected = base + step*stream.dt_ns + (600_000_000 if step >= 261 else 0)
+        assert values[1] == imu[0] == expected
+        if step in (260,280):
+            assert hits[-1][0]-hits[0][0] == (scanner.steps-1)*stream.dt_ns
+    assert stream.pending_ns == 0
     stream.close()
 print('IMU lever arm, FIFO, scan timing and dropped-step recovery OK')
 

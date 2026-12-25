@@ -21,8 +21,8 @@ rendering:
   profile: default # default 保留当前画质；performance 减少部分渲染特效
   gui_interval_steps: 10 # GUI 每隔多少个物理步渲染一次；不控制相机帧率
 viewport:
-  mode: chase # F1 free 自由，F2 follow 固定方向，F3 chase 跟随航向，F4 恢复配置
-  distance: 2.8 # 水平后退距离，m
+  mode: chase # F1 free 自由，F2 follow 前方回看，F3 chase 后方跟随，F4 恢复配置
+  distance: 2.8 # 前后跟随的水平距离，m
   height: 0.7 # 相对机身高度，m
   lateral_offset: 0.0 # 左侧为正，m
   target_height: 0.5 # 观察目标相对机身高度，m
@@ -32,7 +32,7 @@ viewport:
     height_tau: 0.35
     yaw_tau: 0.25
 gripper:
-  open: [0.03, -0.03]
+  open: [0.040, -0.040] # 两指总开度 80 mm
   close: [0.0, 0.0] # 两指在零位接触
   kp: 180.0
   kd: 5.0
@@ -53,5 +53,5 @@ cameras:
     enabled: false
     parent_frame: end_effector
     prim_path: /World/Robot/end_effector/Camera
-    position: [0.0, 0.0, 0.0]
+    position: [-0.15, 0.0, 0.07]  # 相对末端后上方，光轴沿末端 +X
     quaternion_wxyz_ros: [0.5, -0.5, 0.5, -0.5]

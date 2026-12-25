@@ -5,13 +5,18 @@
     "data": {"params": {"target_pose": [0.47, 0.0, -0.85153968, 1.0, 0.0, 0.0, 0.0], "duration_sec": 2.0}}
   },
   {
+    "id": "align_01",
+    "type": "ApproachObject",
+    "data": {"params": {"object_id": "Apple_01", "object_position": [-3.989, -5.021, 0.011], "target_yaw": -2.223643}}
+  },
+  {
     "id": "pick_01",
     "type": "GraspObject",
-    "data": {"params": {"object_id": "sample_01", "object_position": [0.50, 0.0, -0.90953968]}}
+    "data": {"params": {"object_id": "Apple_01", "object_position": [-3.989, -5.021, 0.011]}}
   },
   {
     "id": "place_01",
     "type": "PlaceObject",
-    "data": {"params": {"object_id": "sample_01", "release_position": [0.50, 0.0, -0.90953968]}}
+    "data": {"params": {"object_id": "Apple_01"}}
   }
 ]

@@ -68,6 +68,7 @@ skill_pid=$!
 gamepad_pid=$!
 sim_pid=
 camera_pid=
+ggcnn_pid=
 nav_pid=
 nav_dir=
 cleanup(){
@@ -76,6 +77,7 @@ cleanup(){
  local children=("$adapter_pid" "$wbc_pid" "$gamepad_pid" "$coordinator_pid" "$skill_pid")
  if [[ -n "$sim_pid" ]]; then children+=("$sim_pid"); fi
  if [[ -n "$camera_pid" ]]; then children+=("$camera_pid"); fi
+ if [[ -n "$ggcnn_pid" ]]; then children+=("$ggcnn_pid"); fi
  if [[ -n "$nav_pid" ]]; then children+=("$nav_pid"); fi
  for p in "${children[@]}"; do kill "$p" 2>/dev/null || true; done
  ( sleep 5; for p in "${children[@]}"; do kill -KILL "$p" 2>/dev/null || true; done ) &
@@ -103,6 +105,27 @@ if /usr/bin/python3 -c 'import sys,yaml; sys.exit(not yaml.safe_load(open(sys.ar
  ) >"$root/log/runtime/isaac/navigation.log" 2>&1 &
  nav_pid=$!
 fi
+# Start perception before activating Isaac's separate Python environment.
+camera_mode=$(/usr/bin/python3 - "$config_file" <<'PYTHON'
+import sys, yaml
+with open(sys.argv[1]) as stream:
+    cfg = yaml.safe_load(stream).get('cameras', {})
+print('off' if not cfg.get('enabled') else 'rgbd' if
+      cfg.get('wrist', {}).get('enabled') and cfg.get('depth') else 'camera')
+PYTHON
+)
+camera_args=()
+for arg in "$@"; do
+ case "$arg" in
+  --wrist-camera) camera_mode=rgbd; camera_args+=("$arg") ;;
+  --head-camera) if [[ "$camera_mode" == off ]]; then camera_mode=camera; fi; camera_args+=("$arg") ;;
+ esac
+done
+if [[ "$camera_mode" == rgbd ]]; then
+ "$root/scripts/run_ggcnn.sh" >"$root/log/runtime/isaac/ggcnn.log" 2>&1 &
+ ggcnn_pid=$!
+ echo "Starting GG-CNN for wrist RGB-D. Log: log/runtime/isaac/ggcnn.log"
+fi
 source "$conda_root/etc/profile.d/conda.sh"
 conda activate env_leggedmanip
 source "$isaac_root/setup_conda_env.sh"
@@ -110,16 +133,12 @@ bridge="$isaac_root/exts/isaacsim.ros2.bridge/humble"
 export ROS_DISTRO=humble RMW_IMPLEMENTATION=rmw_fastrtps_cpp
 export PYTHONPATH="$bridge/rclpy${PYTHONPATH:+:$PYTHONPATH}"
 export LD_LIBRARY_PATH="$bridge/lib:$CONDA_PREFIX/lib/python3.11/site-packages/nvidia/cusparselt/lib:$isaac_root/exts/omni.isaac.ml_archive/pip_prebundle/nvidia/cuda_cupti/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
-camera_enabled=$(/usr/bin/python3 -c 'import sys,yaml; print("true" if yaml.safe_load(open(sys.argv[1])).get("cameras",{}).get("enabled",False) else "false")' "$config_file")
-for arg in "$@"; do
- if [[ "$arg" == --head-camera ]]; then camera_enabled=true; fi
-done
-if [[ "$camera_enabled" == true ]]; then
+if [[ "$camera_mode" != off ]]; then
  (
   unset PYTHONPATH LD_LIBRARY_PATH CONDA_PREFIX CONDA_DEFAULT_ENV VIRTUAL_ENV
   export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
   source /opt/ros/humble/setup.bash
-  exec /usr/bin/python3 "$root/install/legged_isaac_bridge/lib/legged_isaac_bridge/camera_publisher.py" --config "$config_file"
+  exec /usr/bin/python3 "$root/install/legged_isaac_bridge/lib/legged_isaac_bridge/camera_publisher.py" --config "$config_file" "${camera_args[@]}"
  ) >"$root/log/runtime/isaac/camera.log" 2>&1 &
  camera_pid=$!
 fi
@@ -128,9 +147,15 @@ sim_pid=$!
 while true; do
  processes=("$adapter_pid" "$wbc_pid" "$gamepad_pid" "$coordinator_pid" "$skill_pid" "$sim_pid")
  if [[ -n "$camera_pid" ]]; then processes+=("$camera_pid"); fi
+ if [[ -n "$ggcnn_pid" ]]; then processes+=("$ggcnn_pid"); fi
  if [[ -n "$nav_pid" ]]; then processes+=("$nav_pid"); fi
  status=0
  wait -n -p exited_pid "${processes[@]}" || status=$?
+ if [[ -n "$ggcnn_pid" && "${exited_pid:-}" == "$ggcnn_pid" ]]; then
+  echo "GG-CNN exited (status $status); visual grasp unavailable. Check log/runtime/isaac/ggcnn.log. WBC and simulation continue." >&2
+  ggcnn_pid=
+  continue
+ fi
  if [[ -n "$nav_pid" && "${exited_pid:-}" == "$nav_pid" ]]; then
   echo "Navigation sensor process exited (status $status). Check log/runtime/isaac/navigation.log." >&2
   nav_pid=

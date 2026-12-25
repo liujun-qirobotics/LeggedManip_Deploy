@@ -7,13 +7,116 @@
 
 def Xform "Banana" (prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"])
 {
-    float physics:mass = 0.12
-    def Capsule "Collision" (prepend apiSchemas = ["PhysicsCollisionAPI"])
+    float physics:mass = 0.06
+    # Short local X capsules follow the curved peel from the thick end to the stem.
+    def Capsule "Segment_00" (prepend apiSchemas = ["PhysicsCollisionAPI"])
     {
         token visibility = "invisible"
         uniform token axis = "X"
-        double radius = 0.028
-        double height = 0.18
+        double radius = 0.012000
+        double height = 0.010335435
+        double3 xformOp:translate = (-0.095041666, 0.020212631, 0.001317130)
+        quatd xformOp:orient = (0.973390731, 0.000000000, 0.042106728, -0.225249880)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+    }
+
+    def Capsule "Segment_01" (prepend apiSchemas = ["PhysicsCollisionAPI"])
+    {
+        token visibility = "invisible"
+        uniform token axis = "X"
+        double radius = 0.018500
+        double height = 0.016811148
+        double3 xformOp:translate = (-0.079625000, 0.013209394, 0.000039352)
+        quatd xformOp:orient = (0.979042947, 0.000000000, 0.035863893, -0.200471168)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+    }
+
+    def Capsule "Segment_02" (prepend apiSchemas = ["PhysicsCollisionAPI"])
+    {
+        token visibility = "invisible"
+        uniform token axis = "X"
+        double radius = 0.022500
+        double height = 0.019549331
+        double3 xformOp:translate = (-0.059583334, 0.005599194, -0.001287037)
+        quatd xformOp:orient = (0.986489724, 0.000000000, 0.027366964, -0.161521123)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+    }
+
+    def Capsule "Segment_03" (prepend apiSchemas = ["PhysicsCollisionAPI"])
+    {
+        token visibility = "invisible"
+        uniform token axis = "X"
+        double radius = 0.025000
+        double height = 0.022094050
+        double3 xformOp:translate = (-0.036458333, -0.000720219, -0.002331018)
+        quatd xformOp:orient = (0.994204312, 0.000000000, 0.016966480, -0.106159902)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+    }
+
+    def Capsule "Segment_04" (prepend apiSchemas = ["PhysicsCollisionAPI"])
+    {
+        token visibility = "invisible"
+        uniform token axis = "X"
+        double radius = 0.026000
+        double height = 0.040099897
+        double3 xformOp:translate = (-0.005625000, -0.003621239, -0.002793982)
+        quatd xformOp:orient = (0.999896728, 0.000000000, 0.002251548, -0.014193811)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+    }
+
+    def Capsule "Segment_05" (prepend apiSchemas = ["PhysicsCollisionAPI"])
+    {
+        token visibility = "invisible"
+        uniform token axis = "X"
+        double radius = 0.024000
+        double height = 0.018862004
+        double3 xformOp:translate = (0.026750000, -0.002006945, -0.002583333)
+        quatd xformOp:orient = (0.995190364, 0.000000000, -0.013318213, 0.097050323)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+    }
+
+    def Capsule "Segment_06" (prepend apiSchemas = ["PhysicsCollisionAPI"])
+    {
+        token visibility = "invisible"
+        uniform token axis = "X"
+        double radius = 0.020000
+        double height = 0.016367020
+        double3 xformOp:translate = (0.046791666, 0.003400538, -0.001858796)
+        quatd xformOp:orient = (0.985376809, 0.000000000, -0.022247245, 0.168930770)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+    }
+
+    def Capsule "Segment_07" (prepend apiSchemas = ["PhysicsCollisionAPI"])
+    {
+        token visibility = "invisible"
+        uniform token axis = "X"
+        double radius = 0.015500
+        double height = 0.013786327
+        double3 xformOp:translate = (0.063749999, 0.010505208, -0.000939814)
+        quatd xformOp:orient = (0.973294993, 0.000000000, -0.028982273, 0.227721067)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+    }
+
+    def Capsule "Segment_08" (prepend apiSchemas = ["PhysicsCollisionAPI"])
+    {
+        token visibility = "invisible"
+        uniform token axis = "X"
+        double radius = 0.010000
+        double height = 0.014624436
+        double3 xformOp:translate = (0.079166667, 0.019196159, 0.000148148)
+        quatd xformOp:orient = (0.960035778, 0.000000000, -0.034293601, 0.277768344)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+    }
+
+    def Capsule "Segment_09" (prepend apiSchemas = ["PhysicsCollisionAPI"])
+    {
+        token visibility = "invisible"
+        uniform token axis = "X"
+        double radius = 0.006500
+        double height = 0.019715840
+        double3 xformOp:translate = (0.096124997, 0.031366417, 0.001622685)
+        quatd xformOp:orient = (0.943912835, 0.000000000, -0.039181372, 0.327861831)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
     }
 
     def Material "Peel"

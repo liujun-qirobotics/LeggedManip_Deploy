@@ -15,7 +15,7 @@ def Xform "CargoBox"
         double size = 1
         color3f[] primvars:displayColor = [(0.045, 0.06, 0.075)]
         double3 xformOp:translate = (0, 0, 0.003)
-        float3 xformOp:scale = (0.23, 0.17, 0.006)
+        float3 xformOp:scale = (0.23, 0.15, 0.006)
         uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
     }
     def Cube "Front" (
@@ -24,8 +24,8 @@ def Xform "CargoBox"
     {
         double size = 1
         color3f[] primvars:displayColor = [(0.025, 0.22, 0.36)]
-        double3 xformOp:translate = (0.112, 0, 0.034)
-        float3 xformOp:scale = (0.006, 0.17, 0.056)
+        double3 xformOp:translate = (0.112, 0, 0.028)
+        float3 xformOp:scale = (0.006, 0.15, 0.044)
         uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
     }
     def Cube "Rear" (
@@ -34,8 +34,8 @@ def Xform "CargoBox"
     {
         double size = 1
         color3f[] primvars:displayColor = [(0.025, 0.22, 0.36)]
-        double3 xformOp:translate = (-0.112, 0, 0.034)
-        float3 xformOp:scale = (0.006, 0.17, 0.056)
+        double3 xformOp:translate = (-0.112, 0, 0.028)
+        float3 xformOp:scale = (0.006, 0.15, 0.044)
         uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
     }
     def Cube "Left" (
@@ -44,8 +44,8 @@ def Xform "CargoBox"
     {
         double size = 1
         color3f[] primvars:displayColor = [(0.025, 0.22, 0.36)]
-        double3 xformOp:translate = (0, 0.082, 0.034)
-        float3 xformOp:scale = (0.218, 0.006, 0.056)
+        double3 xformOp:translate = (0, 0.072, 0.028)
+        float3 xformOp:scale = (0.218, 0.006, 0.044)
         uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
     }
     def Cube "Right" (
@@ -54,24 +54,24 @@ def Xform "CargoBox"
     {
         double size = 1
         color3f[] primvars:displayColor = [(0.025, 0.22, 0.36)]
-        double3 xformOp:translate = (0, -0.082, 0.034)
-        float3 xformOp:scale = (0.218, 0.006, 0.056)
+        double3 xformOp:translate = (0, -0.072, 0.028)
+        float3 xformOp:scale = (0.218, 0.006, 0.044)
         uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
     }
-    def Cube "MountLeft"
+    def Cube "FrontRail"
     {
         double size = 1
         color3f[] primvars:displayColor = [(0.045, 0.06, 0.075)]
-        double3 xformOp:translate = (0.105, 0.034, -0.008)
-        float3 xformOp:scale = (0.15, 0.018, 0.016)
+        double3 xformOp:translate = (0.095, -0.09, -0.008)
+        float3 xformOp:scale = (0.016, 0.10, 0.016)
         uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
     }
-    def Cube "MountRight"
+    def Cube "RearRail"
     {
         double size = 1
         color3f[] primvars:displayColor = [(0.045, 0.06, 0.075)]
-        double3 xformOp:translate = (0.105, -0.034, -0.008)
-        float3 xformOp:scale = (0.15, 0.018, 0.016)
+        double3 xformOp:translate = (-0.095, -0.09, -0.008)
+        float3 xformOp:scale = (0.016, 0.10, 0.016)
         uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
     }
 }

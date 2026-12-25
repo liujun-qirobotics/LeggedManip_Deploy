@@ -91,10 +91,8 @@ class ViewportFollow:
             sim.set_camera_view([x-3, y-3, z+2], [x, y, z])
             self.anchor = (x, y, z)
             return
-        yaw = 0.0
-        if self.mode == 'chase':
-            w, qx, qy, qz = robot.data.root_quat_w[0].tolist()
-            yaw = math.atan2(2*(w*qz + qx*qy), 1-2*(qy*qy + qz*qz))
+        w, qx, qy, qz = robot.data.root_quat_w[0].tolist()
+        yaw = math.atan2(2*(w*qz + qx*qy), 1-2*(qy*qy + qz*qz))
         if self.smooth and self.anchor is not None:
             elapsed = max(0., sim_time - self.last_time)
 
@@ -110,5 +108,7 @@ class ViewportFollow:
         self.yaw = yaw
         self.last_time = sim_time
         c, s = math.cos(yaw), math.sin(yaw)
-        eye = [x-self.distance*c-self.side*s, y-self.distance*s+self.side*c, z+self.height]
+        # Reflect the camera across the body lateral axis, keeping left offset.
+        longitudinal = self.distance if self.mode == 'follow' else -self.distance
+        eye = [x+longitudinal*c-self.side*s, y+longitudinal*s+self.side*c, z+self.height]
         self._track(eye, [x, y, z+self.target_height])

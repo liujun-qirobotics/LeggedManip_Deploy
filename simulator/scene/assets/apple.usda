@@ -7,7 +7,7 @@
 
 def Xform "Apple" (prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"])
 {
-    float physics:mass = 0.16
+    float physics:mass = 0.07
     def Sphere "Collision" (prepend apiSchemas = ["PhysicsCollisionAPI"])
     {
         token visibility = "invisible"

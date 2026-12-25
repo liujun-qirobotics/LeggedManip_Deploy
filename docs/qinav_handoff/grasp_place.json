@@ -11,12 +11,8 @@
       "type": "GraspObject",
       "data": {
         "params": {
-          "object_id": "sample_01",
-          "object_position": [
-            0.5,
-            0.0,
-            -0.90953968
-          ]
+          "object_id": "Apple_01",
+          "object_position": [-3.989, -5.021, 0.011]
         }
       }
     },
@@ -25,12 +21,7 @@
       "type": "PlaceObject",
       "data": {
         "params": {
-          "object_id": "sample_01",
-          "release_position": [
-            0.5,
-            0.0,
-            -0.90953968
-          ]
+          "object_id": "Apple_01"
         }
       }
     }

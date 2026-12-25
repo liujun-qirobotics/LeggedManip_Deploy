@@ -1,6 +1,5 @@
-# Desired gripper release position: link0-relative x/y, world-frame z (m).
+# Return the object to its last successful grasp target in map coordinates.
 string object_id
-float32[3] release_position
 ---
 uint8 SUCCESS=0
 uint8 MANUAL_TAKEOVER=1

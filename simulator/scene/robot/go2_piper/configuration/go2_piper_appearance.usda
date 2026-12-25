@@ -114,14 +114,6 @@ over "go2_piper"
 
     over "base"
     {
-        def Xform "CargoBox" (
-            prepend references = @./cargo_box.usda@
-        )
-        {
-            double3 xformOp:translate = (-0.265, 0, 0.074)
-            uniform token[] xformOpOrder = ["xformOp:translate"]
-        }
-
         over "visuals" (
             instanceable = false
         )

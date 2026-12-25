@@ -1,12 +1,49 @@
-# First version: link0 is assumed approximately level with the world.
+# 米、弧度、秒。地图 XY 由 QiNav 提供，Z 以场景参考地面为零。
+localization:
+  max_age_sec: 0.5
+  link0_in_base: [0.0, 0.0, 0.07]
 grasp:
+  target_source: ggcnn  # ggcnn / map / sim_truth
   approach_distance: 0.05
   lift_height: 0.05
-  pitch_rad: 0.7853981633974483
-  # Approximate object-to-end-effector offset in the mixed WBC position convention.
-  object_to_ee_offset: [0.0, 0.0, 0.0]
+  carry_height: 0.15  # 相对抓取点的总抬升
+  pitch_rad: 1.0472  # 约 60°，训练配置的 pitch 上限
+  # 下列三项用于地图或真值模式及原位放置，不作用于 GG-CNN 抓取。
+  forward_offset: 0.030  # 沿起始机身前向，m
+  lateral_offset: -0.010  # 沿起始机身横向，左正右负，m
+  height_above_center: 0.005  # 抓取与原位释放点高于物体中心的距离，m
 place:
-  approach_distance: 0.05
-  retreat_height: 0.05
-  pitch_rad: 0.7853981633974483
-gripper_command_sec: 1.5
+  home_position: [0.45, 0.0, 0.578]
+settle_sec: 1.0
+gripper_command_sec: 2.0
+
+# Nav2 结束后的小范围底盘对准。速度为 m/s、rad/s。
+approach:
+  distance: 1.15  # 地图观察航点与目标的距离
+  stop_distance: 0.62  # 视觉接近的停车触发距离，预留惯性
+  forward_speed: 0.22
+  max_travel: 0.95
+  tolerance_yaw: 0.10472  # 6° 内停转
+  resume_yaw: 0.174533  # 停稳期间超过 10° 才重新转向
+  max_correction: 0.75
+  max_yaw: 0.48
+  min_yaw: 0.30
+  stable_sec: 0.5
+  timeout_sec: 60.0
+
+ggcnn:
+  grasp_miss_limit: 5  # 近观连续未检测到目标的帧数上限
+  grasp_confidence: 0.20  # 近观 YOLO 整图检测和技能接收共用
+  labels:
+    Apple_01: apple
+    Banana_01: banana
+    Can_01: blue_can
+  far_observation: [0.40, 0.0, 0.50]
+  far_observation_pitch_rad: 0.6108652382  # 35°
+  observation: [0.35, 0.0, 0.40]  # 近观位，link0 XY 和离地高度（m）
+  insertion_m: 0.035  # 沿抓取姿态的末端 +X 轴深入
+  min_tcp_clearance_m: 0.005  # 仿真 TCP 目标最低离地高度
+  max_abs_roll_deg: 90.0  # 原地抓取，允许完整的平行夹爪 Roll 范围
+  observation_pitch_rad: 0.9599310886  # 55°，向前下方看
+  pitch_rad: 0.785398  # 45° 抓取
+  timeout_sec: 8.0
