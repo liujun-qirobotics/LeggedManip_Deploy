@@ -1,19 +1,35 @@
 # LeggedManip_Deploy
 
-Go2 + PiPER 的 ROS 2 Humble 工作空间。支持 Isaac Sim 5.1 仿真、ONNX 全身控制、手柄操作及末端移动、抓取和放置 Action。
+Go2 + PiPER 的 ROS 2 Humble 工作空间。当前住宅场景使用 MuJoCo、ONNX 全身控制和 QiNav。
 
-## 编译与启动
+## MuJoCo 住宅仿真
 
-在 Ubuntu 22.04 安装 ROS 2 Humble、colcon、CMake、C++ 工具链、`libyaml-cpp-dev` 和 `curl`。首次缺少 ONNX Runtime C++ 时执行 `./scripts/install_dependencies.sh`。该脚本仅安装项目内的 ONNX Runtime，不安装 Isaac Sim 或 ROS 2。
+```bash
+./scripts/build.sh --mujoco
+./scripts/run_mujoco.sh
+```
+
+默认住宅包含苹果、香蕉和易拉罐。重新建图追加 `--mapping`。默认接收导航速度并启动腕部视觉与技能服务，按第 06 篇另行启动 QiNav。
+
+- [01 项目目录与编译](docs/01_项目目录与编译.md)
+- [02 遥操与视角](docs/02_遥操与视角.md)
+- [03 整体控制架构](docs/03_整体控制架构.md)
+- [04 住宅建图与保存](docs/04_住宅建图与保存.md)
+- [05 导航与抓放手动测试](docs/05_导航与抓放手动测试.md)
+- [06 腕部视觉与三目标工作流](docs/06_腕部视觉与三目标工作流.md)
+
+全量编译还需要 GLFW 开发包、MuJoCo C SDK 和 Livox ROS 2 消息包。默认从 `/opt/sdk_lidar/livox_ros_driver2/install` 加载消息包，可通过 `LIVOX_INSTALL` 指定路径。
+
+## 全量编译与技能检查
+
+在 Ubuntu 22.04 安装 ROS 2 Humble、colcon、CMake、C++ 工具链、`libyaml-cpp-dev` 和 `curl`。首次缺少 ONNX Runtime C++ 时执行 `./scripts/install_dependencies.sh`。该脚本仅安装项目内的 ONNX Runtime，ROS 2 需另行安装。
 
 在仓库根目录运行以下命令。
 
 ```bash
 ./scripts/build.sh
-./scripts/run_isaac.sh
+./scripts/run_mujoco.sh
 ```
-
-启动脚本自动加载工作空间，仿真使用已有的 `env_leggedmanip` 和 Isaac Sim。默认场景需要本地 `simulator/scene/f1-1205_locomotion_scene/` 资产。场景切换见 [Isaac Sim 仿真部署](docs/isaac_sim.md)。
 
 在另一个终端进入仓库根目录，加载环境后查看技能。
 
@@ -23,11 +39,9 @@ source install/setup.bash
 ros2 action list -t
 ```
 
-切换 WBC、调用技能、查看结果及排查故障见 [部署侧手动测试指南](docs/部署侧手动测试指南.md)。
-
 ## 工作空间与测试
 
-功能包位于 `src/`。构建脚本使用 `colcon build --base-paths src`，避免扫描第三方源码。构建产物、安装文件、colcon 日志分别位于 `build/`、`install/`、`log/`，运行日志位于 `log/runtime/isaac/`。
+功能包位于 `src/`。构建脚本使用 `colcon build --base-paths src`，避免扫描第三方源码。构建产物、安装文件、colcon 日志分别位于 `build/`、`install/`、`log/`，运行日志位于 `log/runtime/mujoco/`。
 
 控制器包的 C++ 测试可以在编译后独立运行，无需启动仿真。
 
@@ -35,12 +49,3 @@ ros2 action list -t
 ctest --test-dir build/legged_wbc_core --output-on-failure
 ctest --test-dir build/legged_teleop --output-on-failure
 ```
-
-- [目录说明](docs/project_layout.md)
-- [ROS 2 接口](docs/ros2_wbc.md)
-- [指令协调节点](docs/指令协调节点说明.md)
-- [手柄操作](docs/teleop.md)
-
-- [QiNav 建图与重定位](docs/QiNav建图与重定位.md)
-- [QiNav 仿真导航启动指南](docs/QiNav仿真导航启动指南.md)
-- [QiNav 操作技能接入约定](docs/QiNav技能调用接口.md)

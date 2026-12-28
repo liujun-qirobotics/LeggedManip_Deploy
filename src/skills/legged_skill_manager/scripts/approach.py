@@ -10,10 +10,7 @@ class AlignmentError(ValueError):
 
 
 def validate(cfg):
-    if not (0 < cfg['distance'] < 1.5
-            and .40 <= cfg['stop_distance'] < cfg['distance']
-            and 0 < cfg['forward_speed'] <= .3
-            and 0 < cfg['max_travel'] <= 1.2
+    if not (0 < cfg['min_range'] <= cfg['distance'] <= cfg['max_range'] < 1.5
             and 0 < cfg['tolerance_yaw'] < cfg['resume_yaw'] < math.pi/2
             and 0 < cfg['max_correction'] <= 1.
             and 0 < cfg['min_yaw'] <= cfg['max_yaw'] <= .5
@@ -38,9 +35,29 @@ class ApproachObjectTree(py_trees.behaviour.Behaviour):
         self.node, self.request, self.session = node, request, session
         self.pose = arm
         self.cfg = node.skills_cfg['approach']
+        if node.target_source == 'ggcnn':
+            override = node.skills_cfg['mobile_grasp'].get('overrides', {}).get(request.object_id)
+            if override:
+                self.cfg = dict(self.cfg, **{k: override[k] for k in ('distance','min_range','max_range')})
+                validate(self.cfg)
+        place = node.skills_cfg['place']
+        self.bin = request.object_id == place['bin_id']
+        if self.bin:
+            self.speed = place['bin_forward_speed']
+            self.advance_limit = place['bin_max_advance']
+            if not (0 < self.speed <= .30 and 0 < self.advance_limit <= .35):
+                raise AlignmentError('invalid bin approach speed or travel limit')
+            self.cfg = dict(self.cfg, distance=place['bin_distance'],
+                            min_range=place['bin_min_range'], max_range=place['bin_max_range'])
+            validate(self.cfg)
+            if math.dist(request.object_position, place['bin_position']) > .01:
+                raise AlignmentError('bin position differs from skills.yaml')
 
     def initialise(self):
         self.started = self.last_tick = time.monotonic()
+        self.origin = None
+        self.advancing = False
+        self.drive_time = 0.
         self.next_log = 0.
         self.filtered = None
         self.stable_since = None
@@ -65,6 +82,17 @@ class ApproachObjectTree(py_trees.behaviour.Behaviour):
         distance = math.hypot(x, y)
         if not all(map(math.isfinite, (distance, offset))) or distance < 1e-4:
             raise AlignmentError('invalid object direction or robot pose')
+        raw_distance = distance
+        if self.bin:
+            if self.origin is None:
+                self.origin = frame.planar_pose[:2]
+            travel = math.dist(self.origin, frame.planar_pose[:2])
+            if travel > self.advance_limit or raw_distance < cfg['min_range']:
+                raise AlignmentError(f'bin approach stopped: travel={travel:.3f} range={raw_distance:.3f}')
+            if self.advancing:
+                self.drive_time += now-self.last_tick
+            if self.drive_time > 4.:
+                raise AlignmentError('bin approach forward timeout')
         # Smooth gait oscillations only after validating the raw observation.
         if distance < .15:
             raise AlignmentError('too close to turn toward the object')
@@ -97,134 +125,28 @@ class ApproachObjectTree(py_trees.behaviour.Behaviour):
             turn = min(cfg['max_yaw'], max(cfg['min_yaw'], abs(bearing)))
             if self.last_turn * bearing >= 0:
                 wz = math.copysign(min(turn, max(cfg['min_yaw'], abs(self.last_turn)+.8*dt)), bearing)
+        vx = 0.
+        if self.bin:
+            # Use unfiltered range for braking. Leave room for WBC deceleration.
+            stop = cfg['distance']+.04 if self.advancing else cfg['max_range']
+            self.advancing = aligned and abs(bearing) <= cfg['tolerance_yaw'] and raw_distance > stop
+            if self.advancing:
+                if travel >= self.advance_limit or raw_distance > cfg['max_range']+self.advance_limit-travel:
+                    raise AlignmentError('bin outside remaining correction distance')
+                vx = self.speed
+                self.stable_since = None
+            elif raw_distance > cfg['max_range']:
+                self.stable_since = None
         self.last_turn = wz
         if now >= self.next_log:
             self.node.get_logger().info(
-                f'approach {self.summary} vx=0.000 wz={wz:+.3f}')
+                f'approach {self.summary} vx={vx:.3f} wz={wz:+.3f}')
             self.next_log = now+1.
         self.last_tick = now
-        self.publish([0., 0., wz])
-        if aligned and now-self.stable_since >= cfg['stable_sec']:
-            return py_trees.common.Status.SUCCESS
-        return py_trees.common.Status.RUNNING
-
-
-class RetryStep(py_trees.behaviour.Behaviour):
-    """Advance once toward the mapped target, measuring travel along its bearing."""
-    def __init__(self, track, request, attempt):
-        super().__init__(f'far_retry_step_{attempt}')
-        self.track, self.request, self.attempt = track, request, attempt
-
-    def initialise(self):
-        node = self.track.node
-        self.origin = node.tracking_frame().planar_pose[:2]
-        dx, dy = (a-b for a,b in zip(self.request.object_position, self.origin))
-        distance = math.hypot(dx, dy)
-        if not math.isfinite(distance) or distance < .60:
-            raise AlignmentError('too close for a 20 cm observation retry')
-        self.direction = dx/distance, dy/distance
-        self.started = time.monotonic()
-        self.stopped = None
-        node.get_logger().info(f'far retry {self.attempt}/2: advance 0.20 m')
-
-    def publish(self, speed):
-        cmd = SkillTarget(session_id=self.track.session)
-        cmd.target.header.stamp = self.track.node.get_clock().now().to_msg()
-        cmd.target.ee_pose = self.track.pose
-        cmd.target.base_velocity = [speed, 0., 0.]
-        self.track.node.target_pub.publish(cmd)
-
-    def terminate(self, new_status):
-        self.publish(0.)
-
-    def update(self):
-        node = self.track.node
-        cfg = node.skills_cfg['approach']
-        pose = node.tracking_frame().planar_pose
-        x, y, _ = correction(cfg, pose, self.request.object_position, self.request.target_yaw)
-        dx, dy = pose[0]-self.origin[0], pose[1]-self.origin[1]
-        ux, uy = self.direction
-        travel = dx*ux + dy*uy
-        now = time.monotonic()
-        if (not math.isfinite(travel) or not .35 < math.hypot(x,y)
-                or abs(math.atan2(y,x)) > .45 or abs(dx*uy-dy*ux) > .10
-                or not -.05 <= travel <= .30 or now-self.started > 5.):
-            raise AlignmentError(f'far retry {self.attempt} motion outside limits: {travel:.3f} m')
-        if self.stopped is None and travel < .20:
-            self.publish(min(.16, cfg['forward_speed']))
-            return py_trees.common.Status.RUNNING
-        self.publish(0.)
-        if self.stopped is None:
-            self.stopped = now
-        if now-self.stopped < cfg['stable_sec']:
-            return py_trees.common.Status.RUNNING
-        node.get_logger().info(f'far retry {self.attempt}/2: stopped after {travel:.3f} m')
-        return py_trees.common.Status.SUCCESS
-
-
-class VisualAdvance(py_trees.behaviour.Behaviour):
-    """Lock the distant surface in map once, then use planar localization."""
-    def __init__(self, track, request):
-        super().__init__('advance_to_visual_target')
-        self.track, self.request = track, request
-        self.cfg = track.node.skills_cfg['approach']
-
-    def initialise(self):
-        node = self.track.node
-        center, _ = self.track.estimate
-        node.vision.select()
-        px, py, yaw = node.tracking_frame().planar_pose
-        base = node.base_pose.pose.position
-        # Rotate the measured horizontal displacement from Isaac into map.
-        angle = yaw - node.vision.frame(center).yaw
-        dx, dy = center[0]-base.x, center[1]-base.y
-        self.target = (px+math.cos(angle)*dx-math.sin(angle)*dy,
-                       py+math.sin(angle)*dx+math.cos(angle)*dy)
-        self.origin = (px, py)
-        error = math.dist(self.target, self.request.object_position[:2])
-        if not math.isfinite(error) or error > .30 or not -.06 < center[2]-node.ground < .20:
-            raise AlignmentError(f'far detection inconsistent with ground target: offset={error:.3f} m')
-        self.started = self.progress_at = time.monotonic()
-        self.next_log = 0.
-        self.best = math.inf
-        self.stopped = None
-        self.turning = False
-        node.get_logger().info(f'far observation locked map={self.target}, offset={error:.3f} m')
-
-    def update(self):
-        node, cfg = self.track.node, self.cfg
-        now = time.monotonic()
-        pose = node.tracking_frame().planar_pose
-        x, y, _ = correction(cfg, pose, self.target, self.request.target_yaw)
-        distance, bearing = math.hypot(x,y), math.atan2(y,x)
-        self.track.summary = f'visual range={distance:.3f} m bearing={math.degrees(bearing):+.1f} deg'
-        if (not math.isfinite(distance) or distance < .35 or abs(bearing) > .45
-                or math.dist(self.origin, pose[:2]) > cfg['max_travel']
-                or now-self.started > min(15., cfg['timeout_sec'])):
-            raise AlignmentError('advance outside limits: '+self.track.summary)
-        vx = wz = 0.
-        if distance <= cfg['stop_distance'] and self.stopped is None:
-            self.stopped = now
-        if self.stopped is None:
-            if distance < self.best-.035:
-                self.best, self.progress_at = distance, now
-            if now-self.progress_at > 3.:
-                raise AlignmentError('no forward progress: '+self.track.summary)
-            self.turning = abs(bearing) > (.045 if self.turning else cfg['tolerance_yaw'])
-            if self.turning:
-                wz = math.copysign(min(cfg['max_yaw'], max(cfg['min_yaw'], abs(bearing))), bearing)
-            if abs(bearing) < cfg['resume_yaw']:
-                vx = min(cfg['forward_speed'], max(.16, distance-cfg['stop_distance']))
-        cmd = SkillTarget(session_id=self.track.session)
-        cmd.target.header.stamp = node.get_clock().now().to_msg()
-        cmd.target.ee_pose = self.track.pose
-        cmd.target.base_velocity = [vx, 0., wz]
-        node.target_pub.publish(cmd)
-        if now >= self.next_log:
-            node.get_logger().info(f'advance {self.track.summary} vx={vx:.2f} wz={wz:.2f}')
-            self.next_log = now+.5
-        if self.stopped is not None and now-self.stopped >= cfg['stable_sec']:
-            if not .39 <= distance <= cfg['stop_distance']+.06 or abs(bearing) > cfg['resume_yaw']:
-                raise AlignmentError('outside near observation window: '+self.track.summary)
+        self.publish([vx, 0., wz])
+        if aligned and self.stable_since is not None and now-self.stable_since >= cfg['stable_sec']:
+            if not cfg['min_range'] <= raw_distance <= cfg['max_range']:
+                raise AlignmentError(f'outside grasp range after alignment: {raw_distance:.3f} m')
+            self.node.get_logger().info(f'aligned range={raw_distance:.3f} m, bearing={math.degrees(bearing):+.1f} deg')
             return py_trees.common.Status.SUCCESS
         return py_trees.common.Status.RUNNING

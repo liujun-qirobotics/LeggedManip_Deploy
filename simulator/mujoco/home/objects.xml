@@ -1,0 +1,47 @@
+<mujocoinclude>
+  <asset>
+    <mesh name="apple" file="apple.obj" scale="0.4 0.4 0.4" />
+    <texture name="apple" type="2d" file="../../scene/assets/apple.png" />
+    <material name="apple" rgba="1 1 1 1" texture="apple" specular="0.22" shininess="0.28" emission="0" />
+    <mesh name="banana" file="banana.obj" scale="0.76 0.76 0.76" />
+    <texture name="banana" type="2d" file="../../scene/assets/banana.png" />
+    <material name="banana" rgba="1 1 1 1" texture="banana" specular="0.22" shininess="0.28" emission="0" />
+    <mesh name="can" file="can.obj" scale="0.8 0.8 0.8" />
+    <texture name="can" type="2d" file="../../scene/assets/can.png" />
+    <material name="can" rgba="1 1 1 1" texture="can" specular="0.22" shininess="0.28" emission="0" />
+  </asset>
+  <worldbody>
+    <body name="Apple_01" pos="2.55 0.64 0.032" euler="0 0 0.3">
+      <freejoint name="Apple_01_free" />
+      <geom type="mesh" material="apple" group="1" mesh="apple" contype="0" conaffinity="0" mass="0" />
+      <geom type="sphere" pos="0 0 0" size="0.026" group="5" rgba="0 0 0 0" mass="0.07" condim="4" friction="0.9 0.001 0.0001" />
+      <geom type="capsule" size="0.0017" material="coffee" group="1" fromto="0 0 0.0164 0.0032 0 0.0344" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="0.009 0 0.032" size="0.009 0.004 0.0015" material="leaf" group="1" euler="0 0.4 0" contype="0" conaffinity="0" mass="0" />
+    </body>
+    <body name="Banana_01" pos="8.42 3.27 0.024" euler="0 0 0.7">
+      <freejoint name="Banana_01_free" />
+      <geom type="mesh" material="banana" group="1" mesh="banana" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" pos="-0.07223167 0.0153616 0.001001019" size="0.00912 0.003927465" group="5" rgba="0 0 0 0" mass="0.006" condim="4" friction="0.9 0.001 0.0001" quat="0.6585172 0.1592757 0.7180651 -0.1592757" />
+      <geom type="capsule" pos="-0.060515 0.01003914 2.990752e-05" size="0.01406 0.006388236" group="5" rgba="0 0 0 0" mass="0.006" condim="4" friction="0.9 0.001 0.0001" quat="0.6669283 0.1417545 0.7176475 -0.1417545" />
+      <geom type="capsule" pos="-0.04528333 0.004255387 -0.0009781481" size="0.0171 0.007428746" group="5" rgba="0 0 0 0" mass="0.006" condim="4" friction="0.9 0.001 0.0001" quat="0.6782022 0.1142127 0.7169049 -0.1142127" />
+      <geom type="capsule" pos="-0.02770833 -0.0005473664 -0.001771574" size="0.019 0.008395739" group="5" rgba="0 0 0 0" mass="0.006" condim="4" friction="0.9 0.001 0.0001" quat="0.6910115 0.07506639 0.7150057 -0.07506639" />
+      <geom type="capsule" pos="-0.004275 -0.002752142 -0.002123426" size="0.01976 0.01523796" group="5" rgba="0 0 0 0" mass="0.006" condim="4" friction="0.9 0.001 0.0001" quat="0.7054417 0.01003654 0.7086258 -0.01003654" />
+      <geom type="capsule" pos="0.02033 -0.001525278 -0.001963333" size="0.01824 0.007167562" group="5" rgba="0 0 0 0" mass="0.006" condim="4" friction="0.9 0.001 0.0001" quat="0.7131233 -0.06862494 0.6942885 0.06862494" />
+      <geom type="capsule" pos="0.03556167 0.002584409 -0.001412685" size="0.0152 0.006219468" group="5" rgba="0 0 0 0" mass="0.006" condim="4" friction="0.9 0.001 0.0001" quat="0.7124978 -0.1194521 0.6810354 0.1194521" />
+      <geom type="capsule" pos="0.04845 0.007983958 -0.0007142586" size="0.01178 0.005238804" group="5" rgba="0 0 0 0" mass="0.006" condim="4" friction="0.9 0.001 0.0001" quat="0.7087171 -0.1610231 0.6677299 0.1610231" />
+      <geom type="capsule" pos="0.06016667 0.01458908 0.0001125925" size="0.0076 0.005557286" group="5" rgba="0 0 0 0" mass="0.006" condim="4" friction="0.9 0.001 0.0001" quat="0.703097 -0.1964119 0.6545986 0.1964119" />
+      <geom type="capsule" pos="0.073055 0.02383848 0.001233241" size="0.00494 0.007492019" group="5" rgba="0 0 0 0" mass="0.006" condim="4" friction="0.9 0.001 0.0001" quat="0.6951526 -0.2318333 0.6397418 0.2318333" />
+    </body>
+    <body name="Can_01" pos="8.41 -3.18 0.052" euler="0 0 -1.5">
+      <freejoint name="Can_01_free" />
+      <geom type="mesh" material="can" group="1" mesh="can" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="0 0 0" size="0.0256 0.048" group="5" rgba="0 0 0 0" mass="0.06" condim="4" friction="0.9 0.001 0.0001" />
+      <geom type="cylinder" pos="0 0 -0.0432" size="0.0248 0.0032" material="steel" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="0 0 -0.0472" size="0.0232 0.0012" material="silver" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="0 0 0.0432" size="0.0248 0.0032" material="steel" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="0 0 0.0472" size="0.0232 0.0012" material="silver" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="0.009 0 0.0488" size="0.008 0.005 0.0007" material="ink" group="1" euler="0 0 0" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-0.002 0 0.0496" size="0.006 0.0035 0.0005" material="steel" group="1" contype="0" conaffinity="0" mass="0" />
+    </body>
+  </worldbody>
+</mujocoinclude>

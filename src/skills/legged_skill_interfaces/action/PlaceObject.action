@@ -1,4 +1,4 @@
-# Return the object to its last successful grasp target in map coordinates.
+# Return to the pickup point, or release over the bin after successful bin alignment.
 string object_id
 ---
 uint8 SUCCESS=0

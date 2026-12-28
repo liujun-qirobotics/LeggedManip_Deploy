@@ -80,7 +80,7 @@ cancel_active(self.node, _spin_for)
 | GraspObject | `/skills/grasp_object` | `object_id`、`object_position` |
 | PlaceObject | `/skills/place_object` | `object_id` |
 
-GraspObject 接收地图 X、Y 和相对参考地面的高度，单位为米。停稳后，技能层从 `map → base_link` 获取平面位置与航向，从 `/isaac/base_pose` 获取机身高度、横滚和俯仰。数据缺失或超过 0.5 秒将中止抓取。PlaceObject 仅接收物体 ID，使用最近一次成功抓取的同一物体地图点，按当前定位重新计算放置目标。定位有效期同抓取，启动放置后该记录即被消耗。
+GraspObject 接收地图 X、Y 和相对参考地面的高度，单位为米。停稳后，技能层从 `map → base_link` 获取平面位置与航向，从 `/mujoco/sim/base_pose` 获取机身高度、横滚和俯仰。数据缺失或超过 0.5 秒将中止抓取。PlaceObject 仅接收物体 ID，抓取后由 QiNav 先导航至桶前并调用 ApproachObject 对齐 TrashBin_01，再由技能按当前定位计算桶口上方的释放目标。定位有效期同抓取，启动放置后该记录即被消耗。
 
 更新接口包后重新构建、加载环境并重启客户端。旧工作流须删除放置位置字段，并转换抓取坐标。MoveEndEffector 的 x、y 相对 link0，z 为世界高度。末端位姿按 [x, y, z, qw, qx, qy, qz] 传递。工作流节点 id 与 object_id 分别标识执行节点和操作对象，抓取与放置同一物体时应使用不同节点 id 和相同 object_id。
 

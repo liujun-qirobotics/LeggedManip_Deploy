@@ -25,7 +25,7 @@ def local_surface(depth, mask, u, v, k):
 def blue_can_caps(rgb, depth, k):
     """Use blue pixels to find the metal lid of the upright 96 mm scene can."""
     blue = cv2.inRange(cv2.cvtColor(rgb, cv2.COLOR_RGB2HSV), (90,90,35), (128,255,255))
-    blue[~np.isfinite(depth) | (depth < .175) | (depth > .65)] = 0
+    blue[~np.isfinite(depth) | (depth < .175) | (depth > .90)] = 0
     _, _, stats, _ = cv2.connectedComponentsWithStats(cv2.dilate(blue, np.ones((9,9),'uint8')))
     for x,y,w,h,area in stats[1:]:
         if area < 200:
@@ -38,7 +38,7 @@ def blue_can_caps(rgb, depth, k):
         slab = ((depth > near-.035) & (depth < near+.046)).astype('uint8')
         # Separate the nearly planar lid from the steep side and background.
         delta = cv2.morphologyEx(depth, cv2.MORPH_GRADIENT, np.ones((5,5),'uint8'))
-        slab[delta>.0055] = 0
+        slab[delta>max(.0055, .009*near)] = 0
         slab = cv2.morphologyEx(slab, cv2.MORPH_CLOSE,np.ones((9,9),'uint8'))
         contours, _ = cv2.findContours(slab,cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_SIMPLE)
         for contour in contours:
@@ -122,14 +122,14 @@ class Detector:
             info['method'] = 'blue_can'
         else:
             result = self.seg.predict(rgb[:, :, ::-1].copy(), classes=[self.cls],
-                                      conf=.25 if locate else self.grasp_confidence,
+                                      conf=self.grasp_confidence,
                                       imgsz=960, device=self.device, verbose=False, retina_masks=True)[0]
             # Only distant localization may retry a central crop.
             region = np.s_[:, :]
             if locate and result.masks is None:
                 half = min(h,w)//4
                 region = np.s_[h//2-half:h//2+half, w//2-half:w//2+half]
-                result = self.seg.predict(rgb[region][:,:,::-1].copy(), classes=[self.cls], conf=.25,
+                result = self.seg.predict(rgb[region][:,:,::-1].copy(), classes=[self.cls], conf=self.grasp_confidence,
                                           imgsz=960, device=self.device, verbose=False, retina_masks=True)[0]
                 info['center_crop'] = True
             if result.masks is None:
@@ -166,7 +166,13 @@ class Detector:
             return overlay, dict(info, reason='located', object_xyz_m=center.tolist())
         # Keep metric scale through a square crop; exclude out-of-range depth
         # from *candidates*, even when filling holes for the convolution.
-        side = min(h, w, max(300, 4*max(bw,bh)))
+        # Preserve the grasp network's metric field of view near the 0.61 m
+        # reference depth. YOLO still sees the full frame.
+        target_z = depth[(mask > 0) & np.isfinite(depth) & (depth >= .175) & (depth <= 1.5)]
+        if not target_z.size:
+            return overlay, dict(info, reason='insufficient_depth')
+        reference = round(300*.61/max(.61,float(np.median(target_z))))
+        side = min(h, w, max(210, reference, 4*max(bw,bh)))
         x0 = min(w-side, max(0, x+(bw-side)//2))
         y0 = min(h-side, max(0, y+(bh-side)//2))
         roi = np.s_[y0:y0+side, x0:x0+side]

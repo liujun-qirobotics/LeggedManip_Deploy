@@ -1,0 +1,234 @@
+{
+  "version": "1.0",
+  "root_node_id": "seq",
+  "nodes": [
+    {
+      "id": "seq",
+      "type": "Sequence"
+    },
+    {
+      "id": "goto_1",
+      "type": "GoToGoal",
+      "data": {
+        "params": {
+          "x": 1.85168,
+          "y": 0.46466,
+          "yaw": 0.246,
+          "approach_handoff_m": 0.05
+        }
+      }
+    },
+    {
+      "id": "align_1",
+      "type": "ApproachObject",
+      "data": {
+        "params": {
+          "object_id": "Apple_01",
+          "object_position": [
+            2.55,
+            0.64,
+            0.026
+          ],
+          "target_yaw": 0.246
+        }
+      }
+    },
+    {
+      "id": "pick_1",
+      "type": "GraspObject",
+      "data": {
+        "params": {
+          "object_id": "Apple_01",
+          "object_position": [
+            2.55,
+            0.64,
+            0.026
+          ]
+        }
+      }
+    },
+    {
+      "id": "place_1",
+      "type": "PlaceObject",
+      "data": {
+        "params": {
+          "object_id": "Apple_01"
+        }
+      }
+    },
+    {
+      "id": "goto_2",
+      "type": "GoToGoal",
+      "data": {
+        "params": {
+          "x": 7.69236,
+          "y": 2.96236,
+          "yaw": 0.4,
+          "approach_handoff_m": 0.05
+        }
+      }
+    },
+    {
+      "id": "align_2",
+      "type": "ApproachObject",
+      "data": {
+        "params": {
+          "object_id": "Banana_01",
+          "object_position": [
+            8.42,
+            3.27,
+            0.024
+          ],
+          "target_yaw": 0.4
+        }
+      }
+    },
+    {
+      "id": "pick_2",
+      "type": "GraspObject",
+      "data": {
+        "params": {
+          "object_id": "Banana_01",
+          "object_position": [
+            8.42,
+            3.27,
+            0.024
+          ]
+        }
+      }
+    },
+    {
+      "id": "place_2",
+      "type": "PlaceObject",
+      "data": {
+        "params": {
+          "object_id": "Banana_01"
+        }
+      }
+    },
+    {
+      "id": "goto_3",
+      "type": "GoToGoal",
+      "data": {
+        "params": {
+          "x": 7.8687,
+          "y": -2.70524,
+          "yaw": -0.72,
+          "approach_handoff_m": 0.05
+        }
+      }
+    },
+    {
+      "id": "align_3",
+      "type": "ApproachObject",
+      "data": {
+        "params": {
+          "object_id": "Can_01",
+          "object_position": [
+            8.41,
+            -3.18,
+            0.052
+          ],
+          "target_yaw": -0.72
+        }
+      }
+    },
+    {
+      "id": "pick_3",
+      "type": "GraspObject",
+      "data": {
+        "params": {
+          "object_id": "Can_01",
+          "object_position": [
+            8.41,
+            -3.18,
+            0.052
+          ]
+        }
+      }
+    },
+    {
+      "id": "place_3",
+      "type": "PlaceObject",
+      "data": {
+        "params": {
+          "object_id": "Can_01"
+        }
+      }
+    }
+  ],
+  "edges": [
+    {
+      "type": "execution",
+      "source": "seq",
+      "target": "goto_1",
+      "order": 0
+    },
+    {
+      "type": "execution",
+      "source": "seq",
+      "target": "align_1",
+      "order": 1
+    },
+    {
+      "type": "execution",
+      "source": "seq",
+      "target": "pick_1",
+      "order": 2
+    },
+    {
+      "type": "execution",
+      "source": "seq",
+      "target": "place_1",
+      "order": 3
+    },
+    {
+      "type": "execution",
+      "source": "seq",
+      "target": "goto_2",
+      "order": 4
+    },
+    {
+      "type": "execution",
+      "source": "seq",
+      "target": "align_2",
+      "order": 5
+    },
+    {
+      "type": "execution",
+      "source": "seq",
+      "target": "pick_2",
+      "order": 6
+    },
+    {
+      "type": "execution",
+      "source": "seq",
+      "target": "place_2",
+      "order": 7
+    },
+    {
+      "type": "execution",
+      "source": "seq",
+      "target": "goto_3",
+      "order": 8
+    },
+    {
+      "type": "execution",
+      "source": "seq",
+      "target": "align_3",
+      "order": 9
+    },
+    {
+      "type": "execution",
+      "source": "seq",
+      "target": "pick_3",
+      "order": 10
+    },
+    {
+      "type": "execution",
+      "source": "seq",
+      "target": "place_3",
+      "order": 11
+    }
+  ]
+}

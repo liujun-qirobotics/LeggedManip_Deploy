@@ -7,20 +7,10 @@ import message_filters
 import numpy as np
 from scipy.spatial.transform import Rotation
 from geometry_msgs.msg import PoseStamped
-from sensor_msgs.msg import JointState
 from std_msgs.msg import String
 from rclpy.time import Time
 from rclpy.qos import qos_profile_sensor_data, QoSProfile, DurabilityPolicy
 from tf2_ros import TransformException
-
-# go2_piper_physics.usd: joint1..6, localPos0 / localRot0 (wxyz).
-# All revolute axes are local Z and child joint frames are identity.
-OFFSETS = np.array([[0,0,.123], [0,0,0], [.28503,0,0], [-.021984,-.25075,0],
-                    [0,0,0], [.000088259,-.091,0]])
-FIXED = Rotation.from_quat(np.roll([
-    [1,0,0,0], [.04800847,-.048013408,-.7054761,-.7054739],
-    [.6239962,0,0,-.7814274], [.7071055,.7071081,0,0],
-    [.7071055,-.7071081,0,0], [.7071055,.7071081,0,0]], -1, axis=1)).as_matrix()
 
 def rotation(q):
     return Rotation.from_quat([q.x, q.y, q.z, q.w]).as_matrix()
@@ -28,16 +18,6 @@ def rotation(q):
 
 def xyz(v):
     return np.array([v.x, v.y, v.z])
-
-
-def tool(joints):
-    positions = dict(zip(joints.name, joints.position))
-    angles = [positions[f'joint{i}'] for i in range(1, 7)]
-    p, r = np.zeros(3), np.eye(3)
-    for offset, fixed, turn in zip(OFFSETS, FIXED, Rotation.from_euler('z', angles).as_matrix()):
-        p += r @ offset
-        r = r @ fixed @ turn
-    return p + .130*r[:, 2], r @ Rotation.from_euler('y', -1.57).as_matrix()
 
 
 class WristTracker:
@@ -68,9 +48,11 @@ class WristTracker:
         self.states = deque(maxlen=60)
         self.samples = ()
         self.reason = 'no wrist detections'
+        self.tool_topic = node.declare_parameter('tool_pose_topic', '/mujoco/sim/tool_pose').value
+        feedback = (PoseStamped, self.tool_topic)
         self.sync = message_filters.TimeSynchronizer([
             message_filters.Subscriber(node, cls, topic, qos_profile=qos_profile_sensor_data)
-            for cls, topic in [(PoseStamped, 'isaac/base_pose'), (JointState, 'isaac/joint_states')]
+            for cls, topic in [(PoseStamped, node.base_topic), feedback]
         ], 12)
         self.sync.registerCallback(self.state)
         node.create_subscription(String, 'ggcnn/candidate', self.candidate, 1)
@@ -94,8 +76,13 @@ class WristTracker:
             roll_limit_rad=self.roll_limit, grasp_confidence=self.grasp_confidence))))
         self.node.get_logger().info(f'wrist mode={mode} target={object_id} label={label} request={token}')
 
-    def state(self, base, joints):
-        self.states.append((Time.from_msg(base.header.stamp).nanoseconds, base.pose, joints))
+    def state(self, base, tool_pose):
+        self.states.append((Time.from_msg(base.header.stamp).nanoseconds, base.pose, tool_pose))
+
+    def measured_tool(self, feedback):
+        if feedback.header.frame_id != 'base_link':
+            raise ValueError('unexpected tool pose frame')
+        return xyz(feedback.pose.position)-self.mount, rotation(feedback.pose.orientation)
 
     def fresh_image(self):
         return (self.image_stamp is not None and
@@ -133,18 +120,18 @@ class WristTracker:
                 raise ValueError('stale wrist candidate')
             confidence = 1. if self.label == 'blue_can' else data['confidence']
             if (data['frame'] != 'wrist_camera_optical_frame'
-                    or not (.40 if locate else self.grasp_confidence) <= confidence <= 1
+                    or not self.grasp_confidence <= confidence <= 1
                     or (self.label == 'blue_can' and data.get('method') != 'blue_can')
                     or (not locate and (not .3 <= data['score'] <= 1
                         or not 0 < data['opening_m'] <= .08))):
                 raise ValueError('invalid detection, score or opening')
             if not self.states:
                 raise ValueError('missing synchronized robot state')
-            stamp, base, joints = min(self.states, key=lambda s: abs(s[0]-t))
+            stamp, base, tool_pose = min(self.states, key=lambda s: abs(s[0]-t))
             if abs(stamp-t) > 40000000:
                 raise ValueError('camera and robot timestamps differ')
             tf = self.node.tf_buffer.lookup_transform('end_effector', data['frame'], Time()).transform
-            p, r = tool(joints)
+            p, r = self.measured_tool(tool_pose)
             point = np.asarray(data['object_xyz_m' if locate else 'grasp_xyz_m'], dtype=float)
             if point.shape != (3,) or not np.isfinite(point).all() or not .175 <= point[2] <= (1.6 if locate else 1.5):
                 raise ValueError('invalid camera point')
@@ -193,12 +180,13 @@ class WristTracker:
         """World error relative to the locked visual point, never object truth."""
         if not self.states:
             raise ValueError('missing state for pre-close correction')
-        stamp, base, joints = self.states[-1]
+        stamp, base, tool_pose = self.states[-1]
         if not 0 <= self.node.get_clock().now().nanoseconds-stamp <= 150000000:
             raise ValueError('stale state for pre-close correction')
-        ee, axes = tool(joints)
-        # The contact-pad midpoint lies 0.789 mm beyond end_effector along tool X.
-        tcp = xyz(base.position) + rotation(base.orientation) @ (self.mount+ee+.000789*axes[:,0])
+        ee, axes = self.measured_tool(tool_pose)
+        # Both models use the pad midpoint at link6 + 130.789 mm.
+        offset = .000789
+        tcp = xyz(base.position) + rotation(base.orientation) @ (self.mount+ee+offset*axes[:,0])
         error = center-tcp
         if not np.isfinite(error).all():
             raise ValueError('invalid pre-close error')

@@ -1,0 +1,1174 @@
+<mujocoinclude>
+  <asset>
+    <texture name="walnut" type="2d" file="walnut.png" />
+    <texture name="oak" type="2d" file="oak.png" />
+    <texture name="linen" type="2d" file="linen.png" />
+    <texture name="stone" type="2d" file="stone.png" />
+    <texture name="hills" type="2d" file="hills.png" />
+    <material name="plaster" rgba="0.95 0.91 0.83 1" specular="0.055" shininess="0.28" emission="0" />
+    <material name="tea" rgba="0.42 0.59 0.54 1" specular="0.055" shininess="0.28" emission="0" />
+    <material name="clay" rgba="0.74 0.42 0.28 1" specular="0.055" shininess="0.28" emission="0" />
+    <material name="ivory" rgba="0.98 0.94 0.84 1" specular="0.055" shininess="0.28" emission="0" />
+    <material name="charcoal" rgba="0.1 0.12 0.13 1" specular="0.055" shininess="0.28" emission="0" />
+    <material name="ink" rgba="0.04 0.065 0.08 1" specular="0.055" shininess="0.28" emission="0" />
+    <material name="jade" rgba="0.16 0.42 0.38 1" specular="0.055" shininess="0.28" emission="0" />
+    <material name="blue" rgba="0.21 0.33 0.43 1" specular="0.055" shininess="0.28" emission="0" />
+    <material name="leaf" rgba="0.17 0.38 0.19 1" specular="0.055" shininess="0.28" emission="0" />
+    <material name="leaf2" rgba="0.36 0.56 0.24 1" specular="0.055" shininess="0.28" emission="0" />
+    <material name="ceramic" rgba="0.82 0.88 0.82 1" specular="0.055" shininess="0.28" emission="0" />
+    <material name="rust" rgba="0.77 0.29 0.14 1" specular="0.055" shininess="0.28" emission="0" />
+    <material name="brass" rgba="0.85 0.59 0.24 1" specular="0.35" shininess="0.28" emission="0" />
+    <material name="steel" rgba="0.65 0.68 0.68 1" specular="0.35" shininess="0.28" emission="0" />
+    <material name="silver" rgba="0.79 0.81 0.79 1" specular="0.35" shininess="0.28" emission="0" />
+    <material name="smoke" rgba="0.32 0.35 0.35 1" specular="0.055" shininess="0.28" emission="0" />
+    <material name="darkwood" rgba="0.28 0.145 0.08 1" specular="0.055" shininess="0.28" emission="0" />
+    <material name="coffee" rgba="0.22 0.105 0.06 1" specular="0.055" shininess="0.28" emission="0" />
+    <material name="flax" rgba="0.73 0.65 0.52 1" specular="0.055" shininess="0.28" emission="0" />
+    <material name="window" rgba="0.69 0.84 0.91 1" specular="0.06" shininess="0.28" emission="0.38" />
+    <material name="paper" rgba="1 0.81 0.49 1" specular="0.06" shininess="0.28" emission="0.46" />
+    <material name="wood" rgba="1 1 1 1" texture="walnut" texrepeat="0.65 1.5" texuniform="true" specular="0.06" shininess="0.28" emission="0" />
+    <material name="flooring" rgba="1 1 1 1" texture="oak" texrepeat="0.47 0.47" texuniform="true" specular="0.06" shininess="0.28" emission="0" />
+    <material name="marble" rgba="1 1 1 1" texture="stone" texrepeat="0.7 0.7" texuniform="true" specular="0.16" shininess="0.28" emission="0" />
+    <material name="painting" rgba="1 1 1 1" texture="hills" specular="0.06" shininess="0.28" emission="0" />
+    <material name="sand" rgba="0.98 0.91 0.79 1" texture="linen" specular="0.015" shininess="0.28" emission="0" />
+    <material name="moss" rgba="0.34 0.56 0.49 1" texture="linen" specular="0.015" shininess="0.28" emission="0" />
+    <material name="denim" rgba="0.32 0.46 0.57 1" texture="linen" specular="0.015" shininess="0.28" emission="0" />
+    <material name="ochre" rgba="0.97 0.63 0.28 1" texture="linen" specular="0.015" shininess="0.28" emission="0" />
+    <material name="cotton" rgba="1 1 1 1" texture="linen" specular="0.015" shininess="0.28" emission="0" />
+    <material name="rose" rgba="0.87 0.54 0.42 1" texture="linen" specular="0.015" shininess="0.28" emission="0" />
+    <mesh name="scroll_184" file="scroll_184.obj" scale="0.01 0.92 0.46" />
+    <mesh name="padded_0" file="cushion.obj" scale="0.46 0.505 0.123" />
+    <mesh name="padded_1" file="cushion.obj" scale="0.16 0.505 0.44" />
+    <mesh name="padded_2" file="cushion.obj" scale="0.54 0.13 0.32" />
+    <mesh name="padded_3" file="cushion.obj" scale="0.12 0.275 0.255" />
+    <mesh name="padded_4" file="cushion.obj" scale="0.48 0.51 0.1225" />
+    <mesh name="padded_5" file="cushion.obj" scale="0.2 0.2 0.0425" />
+    <mesh name="padded_6" file="cushion.obj" scale="0.04 0.225 0.1125" />
+    <mesh name="padded_7" file="cushion.obj" scale="0.08 0.54 0.36" />
+    <mesh name="padded_8" file="cushion.obj" scale="0.275 0.47 0.112" />
+    <mesh name="padded_9" file="cushion.obj" scale="1.215 1.08 0.145" />
+    <mesh name="padded_10" file="cushion.obj" scale="0.91 1.135 0.09" />
+    <mesh name="padded_11" file="cushion.obj" scale="0.12 1.11 0.0425" />
+    <mesh name="padded_12" file="cushion.obj" scale="0.245 1.145 0.0325" />
+    <mesh name="scroll_166" file="scroll_166.obj" scale="0.01 0.83 0.405" />
+  </asset>
+  <worldbody>
+    <geom type="plane" pos="0 0 0" size="0 0 0.05" material="flooring" group="5" name="floor" friction="1.5 0.5 0.5" />
+    <geom type="box" pos="-3.8 0 1.45" size="0.09 6.89 1.45" material="plaster" group="4" name="wall_west" />
+    <geom type="box" pos="14.6 0 1.45" size="0.09 6.89 1.45" material="plaster" group="4" name="wall_east" />
+    <geom type="box" pos="5.4 6.8 1.45" size="9.2 0.09 1.45" material="plaster" group="4" name="wall_north" />
+    <geom type="box" pos="5.4 -6.8 1.45" size="9.2 0.09 1.45" material="plaster" group="4" name="wall_south" />
+    <geom type="box" pos="10.1 0 1.45" size="4.5 0.08 1.45" material="plaster" group="4" name="wall_bed_divider" />
+    <geom type="box" pos="5.6 0 1.45" size="0.09 1.3 1.45" material="tea" group="4" name="wall_centre" />
+    <geom type="box" pos="5.6 -4.85 1.45" size="0.09 1.95 1.45" material="plaster" group="4" name="wall_wing_-1" />
+    <geom type="box" pos="5.6 4.85 1.45" size="0.09 1.95 1.45" material="plaster" group="4" name="wall_wing_1" />
+    <body name="master_frame" pos="5.6 2.1 0" euler="0 0 0">
+      <body name="master_jamb0" pos="0 -0.77 0" euler="0 0 0">
+        <geom type="box" pos="0 0 1.1" size="0.12 0.03 1.1" material="wood" group="5" />
+      </body>
+      <body name="master_jamb1" pos="0 0.77 0" euler="0 0 0">
+        <geom type="box" pos="0 0 1.1" size="0.12 0.03 1.1" material="wood" group="5" />
+      </body>
+      <geom type="box" pos="0 0 2.55" size="0.09 0.8 0.35" material="plaster" group="5" />
+      <geom type="box" pos="0 0 2.19" size="0.12 0.8 0.0425" material="wood" group="5" />
+      <body name="master_leaf" pos="0 -0.73 0" euler="0 0 -1.51">
+        <joint name="master_hinge" type="hinge" axis="0 0 1" range="-1.57 0" ref="-1.51" damping="1" frictionloss="0.15" />
+        <geom type="box" pos="0 0.72 1.065" size="0.029 0.72 1.045" material="wood" group="5" mass="12" name="master_panel" />
+        <geom type="box" pos="-0.032 0.72 0.51" size="0.0035 0.585 0.365" material="darkwood" group="1" contype="0" conaffinity="0" mass="0" />
+        <geom type="box" pos="-0.037 0.72 0.51" size="0.0025 0.56 0.34" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+        <geom type="box" pos="-0.032 0.72 1.5" size="0.0035 0.585 0.495" material="darkwood" group="1" contype="0" conaffinity="0" mass="0" />
+        <geom type="box" pos="-0.037 0.72 1.5" size="0.0025 0.56 0.47" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+        <geom type="box" pos="-0.044 1.29 0.65" size="0.008 0.0375 0.105" material="brass" group="1" contype="0" conaffinity="0" mass="0" />
+        <geom type="box" pos="0.032 0.72 0.51" size="0.0035 0.585 0.365" material="darkwood" group="1" contype="0" conaffinity="0" mass="0" />
+        <geom type="box" pos="0.037 0.72 0.51" size="0.0025 0.56 0.34" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+        <geom type="box" pos="0.032 0.72 1.5" size="0.0035 0.585 0.495" material="darkwood" group="1" contype="0" conaffinity="0" mass="0" />
+        <geom type="box" pos="0.037 0.72 1.5" size="0.0025 0.56 0.47" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+        <geom type="box" pos="0.044 1.29 0.65" size="0.008 0.0375 0.105" material="brass" group="1" contype="0" conaffinity="0" mass="0" />
+        <body name="master_handle" pos="0 1.29 0.65" euler="0 0 0" gravcomp="1">
+          <joint name="master_handle_hinge" type="hinge" axis="1 0 0" range="0 0.785398" stiffness="0.15" springref="0" damping="0.03" frictionloss="0.005" armature="0.002" />
+          <geom type="capsule" size="0.015" material="brass" group="5" fromto="-0.035 0 0 -0.115 0 0" mass="0.05" />
+          <geom type="capsule" size="0.016" material="brass" group="5" fromto="-0.115 0 0 -0.115 -0.17 0" mass="0.05" />
+          <geom type="capsule" size="0.015" material="brass" group="5" fromto="0.035 0 0 0.115 0 0" mass="0.05" />
+          <geom type="capsule" size="0.016" material="brass" group="5" fromto="0.115 0 0 0.115 -0.17 0" mass="0.05" />
+        </body>
+      </body>
+    </body>
+    <body name="guest_frame" pos="5.6 -2.1 0" euler="0 0 0">
+      <body name="guest_jamb0" pos="0 -0.77 0" euler="0 0 0">
+        <geom type="box" pos="0 0 1.1" size="0.12 0.03 1.1" material="wood" group="5" />
+      </body>
+      <body name="guest_jamb1" pos="0 0.77 0" euler="0 0 0">
+        <geom type="box" pos="0 0 1.1" size="0.12 0.03 1.1" material="wood" group="5" />
+      </body>
+      <geom type="box" pos="0 0 2.55" size="0.09 0.8 0.35" material="plaster" group="5" />
+      <geom type="box" pos="0 0 2.19" size="0.12 0.8 0.0425" material="wood" group="5" />
+      <body name="guest_leaf" pos="0 -0.73 0" euler="0 0 -1.51">
+        <joint name="guest_hinge" type="hinge" axis="0 0 1" range="-1.57 0" ref="-1.51" damping="1" frictionloss="0.15" />
+        <geom type="box" pos="0 0.72 1.065" size="0.029 0.72 1.045" material="wood" group="5" mass="12" name="guest_panel" />
+        <geom type="box" pos="-0.032 0.72 0.51" size="0.0035 0.585 0.365" material="darkwood" group="1" contype="0" conaffinity="0" mass="0" />
+        <geom type="box" pos="-0.037 0.72 0.51" size="0.0025 0.56 0.34" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+        <geom type="box" pos="-0.032 0.72 1.5" size="0.0035 0.585 0.495" material="darkwood" group="1" contype="0" conaffinity="0" mass="0" />
+        <geom type="box" pos="-0.037 0.72 1.5" size="0.0025 0.56 0.47" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+        <geom type="box" pos="-0.044 1.29 0.65" size="0.008 0.0375 0.105" material="brass" group="1" contype="0" conaffinity="0" mass="0" />
+        <geom type="box" pos="0.032 0.72 0.51" size="0.0035 0.585 0.365" material="darkwood" group="1" contype="0" conaffinity="0" mass="0" />
+        <geom type="box" pos="0.037 0.72 0.51" size="0.0025 0.56 0.34" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+        <geom type="box" pos="0.032 0.72 1.5" size="0.0035 0.585 0.495" material="darkwood" group="1" contype="0" conaffinity="0" mass="0" />
+        <geom type="box" pos="0.037 0.72 1.5" size="0.0025 0.56 0.47" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+        <geom type="box" pos="0.044 1.29 0.65" size="0.008 0.0375 0.105" material="brass" group="1" contype="0" conaffinity="0" mass="0" />
+        <body name="guest_handle" pos="0 1.29 0.65" euler="0 0 0" gravcomp="1">
+          <joint name="guest_handle_hinge" type="hinge" axis="1 0 0" range="0 0.785398" stiffness="0.15" springref="0" damping="0.03" frictionloss="0.005" armature="0.002" />
+          <geom type="capsule" size="0.015" material="brass" group="5" fromto="-0.035 0 0 -0.115 0 0" mass="0.05" />
+          <geom type="capsule" size="0.016" material="brass" group="5" fromto="-0.115 0 0 -0.115 -0.17 0" mass="0.05" />
+          <geom type="capsule" size="0.015" material="brass" group="5" fromto="0.035 0 0 0.115 0 0" mass="0.05" />
+          <geom type="capsule" size="0.016" material="brass" group="5" fromto="0.115 0 0 0.115 -0.17 0" mass="0.05" />
+        </body>
+      </body>
+    </body>
+    <body name="lounge_window" pos="1.45 6.66 0" euler="0 0 0">
+      <geom type="box" pos="0 0 1.65" size="1.675 0.0275 0.89" material="window" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-1.66 -0.047 1.65" size="0.0175 0.02 0.91" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-1.245 -0.047 1.65" size="0.0175 0.02 0.91" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-0.83 -0.047 1.65" size="0.0175 0.02 0.91" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-0.415 -0.047 1.65" size="0.0175 0.02 0.91" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="0 -0.047 1.65" size="0.0175 0.02 0.91" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="0.415 -0.047 1.65" size="0.0175 0.02 0.91" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="0.83 -0.047 1.65" size="0.0175 0.02 0.91" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="1.245 -0.047 1.65" size="0.0175 0.02 0.91" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="1.66 -0.047 1.65" size="0.0175 0.02 0.91" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="0 -0.055 0.75" size="1.69 0.025 0.023" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="0 -0.055 1.07" size="1.69 0.025 0.023" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="0 -0.055 2.2" size="1.69 0.025 0.023" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="0 -0.055 2.55" size="1.69 0.025 0.023" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="0 -0.085 0.735" size="1.8 0.12 0.0325" material="marble" group="5" />
+      <geom type="capsule" size="0.023" material="brass" group="1" fromto="-2.25 -0.12 2.7 2.25 -0.12 2.7" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="-1.47 -0.153 1.39" size="0.077 1.275" material="flax" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="-1.569 -0.12 1.39" size="0.077 1.275" material="sand" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="-1.668 -0.153 1.39" size="0.077 1.275" material="flax" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="-1.767 -0.12 1.39" size="0.077 1.275" material="sand" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="-1.866 -0.153 1.39" size="0.077 1.275" material="flax" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="-1.965 -0.12 1.39" size="0.077 1.275" material="sand" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="-2.064 -0.153 1.39" size="0.077 1.275" material="flax" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="1.47 -0.153 1.39" size="0.077 1.275" material="flax" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="1.569 -0.12 1.39" size="0.077 1.275" material="sand" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="1.668 -0.153 1.39" size="0.077 1.275" material="flax" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="1.767 -0.12 1.39" size="0.077 1.275" material="sand" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="1.866 -0.153 1.39" size="0.077 1.275" material="flax" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="1.965 -0.12 1.39" size="0.077 1.275" material="sand" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="2.064 -0.153 1.39" size="0.077 1.275" material="flax" group="1" contype="0" conaffinity="0" mass="0" />
+    </body>
+    <body name="master_window" pos="10.1 6.66 0" euler="0 0 0">
+      <geom type="box" pos="0 0 1.65" size="1.675 0.0275 0.89" material="window" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-1.66 -0.047 1.65" size="0.0175 0.02 0.91" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-1.245 -0.047 1.65" size="0.0175 0.02 0.91" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-0.83 -0.047 1.65" size="0.0175 0.02 0.91" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-0.415 -0.047 1.65" size="0.0175 0.02 0.91" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="0 -0.047 1.65" size="0.0175 0.02 0.91" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="0.415 -0.047 1.65" size="0.0175 0.02 0.91" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="0.83 -0.047 1.65" size="0.0175 0.02 0.91" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="1.245 -0.047 1.65" size="0.0175 0.02 0.91" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="1.66 -0.047 1.65" size="0.0175 0.02 0.91" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="0 -0.055 0.75" size="1.69 0.025 0.023" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="0 -0.055 1.07" size="1.69 0.025 0.023" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="0 -0.055 2.2" size="1.69 0.025 0.023" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="0 -0.055 2.55" size="1.69 0.025 0.023" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="0 -0.085 0.735" size="1.8 0.12 0.0325" material="marble" group="5" />
+      <geom type="capsule" size="0.023" material="brass" group="1" fromto="-2.25 -0.12 2.7 2.25 -0.12 2.7" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="-1.47 -0.153 1.39" size="0.077 1.275" material="flax" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="-1.569 -0.12 1.39" size="0.077 1.275" material="sand" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="-1.668 -0.153 1.39" size="0.077 1.275" material="flax" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="-1.767 -0.12 1.39" size="0.077 1.275" material="sand" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="-1.866 -0.153 1.39" size="0.077 1.275" material="flax" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="-1.965 -0.12 1.39" size="0.077 1.275" material="sand" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="-2.064 -0.153 1.39" size="0.077 1.275" material="flax" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="1.47 -0.153 1.39" size="0.077 1.275" material="flax" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="1.569 -0.12 1.39" size="0.077 1.275" material="sand" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="1.668 -0.153 1.39" size="0.077 1.275" material="flax" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="1.767 -0.12 1.39" size="0.077 1.275" material="sand" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="1.866 -0.153 1.39" size="0.077 1.275" material="flax" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="1.965 -0.12 1.39" size="0.077 1.275" material="sand" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="2.064 -0.153 1.39" size="0.077 1.275" material="flax" group="1" contype="0" conaffinity="0" mass="0" />
+    </body>
+    <body name="guest_window" pos="10.1 -6.66 0" euler="0 0 3.141593">
+      <geom type="box" pos="0 0 1.65" size="1.675 0.0275 0.89" material="window" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-1.66 -0.047 1.65" size="0.0175 0.02 0.91" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-1.245 -0.047 1.65" size="0.0175 0.02 0.91" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-0.83 -0.047 1.65" size="0.0175 0.02 0.91" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-0.415 -0.047 1.65" size="0.0175 0.02 0.91" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="0 -0.047 1.65" size="0.0175 0.02 0.91" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="0.415 -0.047 1.65" size="0.0175 0.02 0.91" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="0.83 -0.047 1.65" size="0.0175 0.02 0.91" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="1.245 -0.047 1.65" size="0.0175 0.02 0.91" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="1.66 -0.047 1.65" size="0.0175 0.02 0.91" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="0 -0.055 0.75" size="1.69 0.025 0.023" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="0 -0.055 1.07" size="1.69 0.025 0.023" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="0 -0.055 2.2" size="1.69 0.025 0.023" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="0 -0.055 2.55" size="1.69 0.025 0.023" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="0 -0.085 0.735" size="1.8 0.12 0.0325" material="marble" group="5" />
+      <geom type="capsule" size="0.023" material="brass" group="1" fromto="-2.25 -0.12 2.7 2.25 -0.12 2.7" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="-1.47 -0.153 1.39" size="0.077 1.275" material="flax" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="-1.569 -0.12 1.39" size="0.077 1.275" material="sand" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="-1.668 -0.153 1.39" size="0.077 1.275" material="flax" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="-1.767 -0.12 1.39" size="0.077 1.275" material="sand" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="-1.866 -0.153 1.39" size="0.077 1.275" material="flax" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="-1.965 -0.12 1.39" size="0.077 1.275" material="sand" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="-2.064 -0.153 1.39" size="0.077 1.275" material="flax" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="1.47 -0.153 1.39" size="0.077 1.275" material="flax" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="1.569 -0.12 1.39" size="0.077 1.275" material="sand" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="1.668 -0.153 1.39" size="0.077 1.275" material="flax" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="1.767 -0.12 1.39" size="0.077 1.275" material="sand" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="1.866 -0.153 1.39" size="0.077 1.275" material="flax" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="1.965 -0.12 1.39" size="0.077 1.275" material="sand" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="2.064 -0.153 1.39" size="0.077 1.275" material="flax" group="1" contype="0" conaffinity="0" mass="0" />
+    </body>
+    <body name="dining_window" pos="-3.66 -2.5 0" euler="0 0 1.570796">
+      <geom type="box" pos="0 0 1.65" size="1.675 0.0275 0.89" material="window" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-1.66 -0.047 1.65" size="0.0175 0.02 0.91" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-1.245 -0.047 1.65" size="0.0175 0.02 0.91" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-0.83 -0.047 1.65" size="0.0175 0.02 0.91" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-0.415 -0.047 1.65" size="0.0175 0.02 0.91" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="0 -0.047 1.65" size="0.0175 0.02 0.91" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="0.415 -0.047 1.65" size="0.0175 0.02 0.91" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="0.83 -0.047 1.65" size="0.0175 0.02 0.91" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="1.245 -0.047 1.65" size="0.0175 0.02 0.91" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="1.66 -0.047 1.65" size="0.0175 0.02 0.91" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="0 -0.055 0.75" size="1.69 0.025 0.023" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="0 -0.055 1.07" size="1.69 0.025 0.023" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="0 -0.055 2.2" size="1.69 0.025 0.023" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="0 -0.055 2.55" size="1.69 0.025 0.023" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="0 -0.085 0.735" size="1.8 0.12 0.0325" material="marble" group="5" />
+      <geom type="capsule" size="0.023" material="brass" group="1" fromto="-2.25 -0.12 2.7 2.25 -0.12 2.7" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="-1.47 -0.153 1.39" size="0.077 1.275" material="flax" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="-1.569 -0.12 1.39" size="0.077 1.275" material="sand" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="-1.668 -0.153 1.39" size="0.077 1.275" material="flax" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="-1.767 -0.12 1.39" size="0.077 1.275" material="sand" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="-1.866 -0.153 1.39" size="0.077 1.275" material="flax" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="-1.965 -0.12 1.39" size="0.077 1.275" material="sand" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="-2.064 -0.153 1.39" size="0.077 1.275" material="flax" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="1.47 -0.153 1.39" size="0.077 1.275" material="flax" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="1.569 -0.12 1.39" size="0.077 1.275" material="sand" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="1.668 -0.153 1.39" size="0.077 1.275" material="flax" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="1.767 -0.12 1.39" size="0.077 1.275" material="sand" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="1.866 -0.153 1.39" size="0.077 1.275" material="flax" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="1.965 -0.12 1.39" size="0.077 1.275" material="sand" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="2.064 -0.153 1.39" size="0.077 1.275" material="flax" group="1" contype="0" conaffinity="0" mass="0" />
+    </body>
+    <body name="entry_console" pos="5.17 0 0" euler="0 0 0">
+      <geom type="box" pos="0 0 0.055" size="0.215 0.975 0.055" material="darkwood" group="5" />
+      <geom type="box" pos="0 0 0.415" size="0.27 1.025 0.315" material="wood" group="5" />
+      <geom type="box" pos="-0.28 -0.76875 0.415" size="0.0125 0.25025 0.2975" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-0.304 -0.76875 0.4818" size="0.011 0.07 0.0075" material="brass" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-0.28 -0.25625 0.415" size="0.0125 0.25025 0.2975" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-0.304 -0.25625 0.4818" size="0.011 0.07 0.0075" material="brass" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-0.28 0.25625 0.415" size="0.0125 0.25025 0.2975" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-0.304 0.25625 0.4818" size="0.011 0.07 0.0075" material="brass" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-0.28 0.76875 0.415" size="0.0125 0.25025 0.2975" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-0.304 0.76875 0.4818" size="0.011 0.07 0.0075" material="brass" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="0 0 0.73" size="0.29 1.045 0.02" material="wood" group="5" />
+    </body>
+    <geom type="box" pos="5.45 0 1.68" size="0.03 0.99 0.53" material="darkwood" group="1" contype="0" conaffinity="0" mass="0" />
+    <geom type="box" pos="5.415 0 1.68" size="0.01 0.95 0.49" material="brass" group="1" contype="0" conaffinity="0" mass="0" />
+    <geom type="mesh" pos="5.39 0 1.68" material="painting" group="1" mesh="scroll_184" contype="0" conaffinity="0" mass="0" />
+    <geom type="box" pos="5.465 -1.035 1.5" size="0.0375 0.0145 1.36" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+    <geom type="box" pos="5.465 -1.082 1.5" size="0.0375 0.0145 1.36" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+    <geom type="box" pos="5.465 -1.129 1.5" size="0.0375 0.0145 1.36" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+    <geom type="box" pos="5.465 -1.176 1.5" size="0.0375 0.0145 1.36" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+    <geom type="box" pos="5.465 -1.223 1.5" size="0.0375 0.0145 1.36" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+    <body name="foyer_lamp_-1" pos="4.95 -1.04 2.38" euler="0 0 0">
+      <geom type="capsule" size="0.012" material="charcoal" group="1" fromto="0 0 0.22 0 0 0.52" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="0 0 0" size="0.29 0.29 0.26" material="paper" group="1" euler="0 0 0" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="0 0 -0.195" size="0.1931398 0.0045" material="flax" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="0 0 -0.13" size="0.2528794 0.0045" material="flax" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="0 0 -0.065" size="0.2827278 0.0045" material="flax" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="0 0 0" size="0.292 0.0045" material="flax" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="0 0 0.065" size="0.2827278 0.0045" material="flax" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="0 0 0.13" size="0.2528794 0.0045" material="flax" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="0 0 0.195" size="0.1931398 0.0045" material="flax" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="0 0 -0.255" size="0.104 0.02" material="darkwood" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="0 0 0.255" size="0.104 0.02" material="darkwood" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="0 0 -0.36" size="0.014 0.095" material="rust" group="1" contype="0" conaffinity="0" mass="0" />
+    </body>
+    <geom type="box" pos="5.465 1.035 1.5" size="0.0375 0.0145 1.36" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+    <geom type="box" pos="5.465 1.082 1.5" size="0.0375 0.0145 1.36" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+    <geom type="box" pos="5.465 1.129 1.5" size="0.0375 0.0145 1.36" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+    <geom type="box" pos="5.465 1.176 1.5" size="0.0375 0.0145 1.36" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+    <geom type="box" pos="5.465 1.223 1.5" size="0.0375 0.0145 1.36" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+    <body name="foyer_lamp_1" pos="4.95 1.04 2.38" euler="0 0 0">
+      <geom type="capsule" size="0.012" material="charcoal" group="1" fromto="0 0 0.22 0 0 0.52" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="0 0 0" size="0.29 0.29 0.26" material="paper" group="1" euler="0 0 0" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="0 0 -0.195" size="0.1931398 0.0045" material="flax" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="0 0 -0.13" size="0.2528794 0.0045" material="flax" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="0 0 -0.065" size="0.2827278 0.0045" material="flax" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="0 0 0" size="0.292 0.0045" material="flax" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="0 0 0.065" size="0.2827278 0.0045" material="flax" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="0 0 0.13" size="0.2528794 0.0045" material="flax" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="0 0 0.195" size="0.1931398 0.0045" material="flax" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="0 0 -0.255" size="0.104 0.02" material="darkwood" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="0 0 0.255" size="0.104 0.02" material="darkwood" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="0 0 -0.36" size="0.014 0.095" material="rust" group="1" contype="0" conaffinity="0" mass="0" />
+    </body>
+    <body name="bonsai" pos="5.05 0.62 0.76" euler="0 0 0">
+      <geom type="cylinder" pos="0 0 0.0648" size="0.0684 0.0648" material="ceramic" group="5" />
+      <geom type="cylinder" pos="0 0 0.1296" size="0.072 0.0072" material="ivory" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="0 0 0.13752" size="0.0648 0.0018" material="coffee" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.00324" material="leaf" group="1" fromto="0 0 0.126 0.0972 0 0.2232" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="0.0972 0 0.2232" size="0.0324 0.00936 0.0864" material="leaf2" group="1" euler="0 0.7 0" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.00324" material="leaf" group="1" fromto="0 0 0.126 -0.0619121 0.05671237 0.23868" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="-0.0619121 0.05671237 0.23868" size="0.0324 0.00936 0.0864" material="leaf" group="1" euler="0 0.8262206 2.4" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.00324" material="leaf" group="1" fromto="0 0 0.126 0.004936253 -0.0561986 0.25416" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="0.004936253 -0.0561986 0.25416" size="0.0324 0.00936 0.0864" material="leaf" group="1" euler="0 0.8363946 4.8" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.00324" material="leaf" group="1" fromto="0 0 0.126 0.02426605 0.031658 0.26964" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="0.02426605 0.031658 0.26964" size="0.0324 0.00936 0.0864" material="leaf2" group="1" euler="0 0.721168 7.2" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.00324" material="leaf" group="1" fromto="0 0 0.126 -0.04881596 -0.008642261 0.28512" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="-0.04881596 -0.008642261 0.28512" size="0.0324 0.00936 0.0864" material="leaf" group="1" euler="0 0.5864796 9.6" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.00324" material="leaf" group="1" fromto="0 0 0.126 0.06461345 -0.0410851 0.3006" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="0.06461345 -0.0410851 0.3006" size="0.0324 0.00936 0.0864" material="leaf" group="1" euler="0 0.5561614 12" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.00324" material="leaf" group="1" fromto="0 0 0.126 -0.02495621 0.09275423 0.31608" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="-0.02495621 0.09275423 0.31608" size="0.0324 0.00936 0.0864" material="leaf2" group="1" euler="0 0.6580877 14.4" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.00324" material="leaf" group="1" fromto="0 0 0.126 -0.04151285 -0.07998078 0.33156" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="-0.04151285 -0.07998078 0.33156" size="0.0324 0.00936 0.0864" material="leaf" group="1" euler="0 0.798548 16.8" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.00324" material="leaf" group="1" fromto="0 0 0.126 0.06030696 0.02204411 0.34704" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="0.06030696 0.02204411 0.34704" size="0.0324 0.00936 0.0864" material="leaf" group="1" euler="0 0.8484037 19.2" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.00324" material="leaf" group="1" fromto="0 0 0.126 -0.03897522 0.01607331 0.36252" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="-0.03897522 0.01607331 0.36252" size="0.0324 0.00936 0.0864" material="leaf2" group="1" euler="0 0.7618178 21.6" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.00324" material="leaf" group="1" fromto="0 0 0.126 0.01876345 -0.04005802 0.378" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="0.01876345 -0.04005802 0.378" size="0.0324 0.00936 0.0864" material="leaf" group="1" euler="0 0.6183968 24" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.00324" material="leaf" group="1" fromto="0 0 0.126 0.02048271 0.06539473 0.39348" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="0.02048271 0.06539473 0.39348" size="0.0324 0.00936 0.0864" material="leaf" group="1" euler="0 0.5500015 26.4" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.00324" material="leaf" group="1" fromto="0 0 0.126 -0.08018715 -0.04651737 0.40896" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="-0.08018715 -0.04651737 0.40896" size="0.0324 0.00936 0.0864" material="leaf2" group="1" euler="0 0.6195141 28.8" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.00324" material="leaf" group="1" fromto="0 0 0.126 0.09233922 -0.02025425 0.42444" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="0.09233922 -0.02025425 0.42444" size="0.0324 0.00936 0.0864" material="leaf" group="1" euler="0 0.7630251 31.2" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.00324" material="leaf" group="1" fromto="0 0 0.126 -0.04163419 0.0591556 0.43992" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="-0.04163419 0.0591556 0.43992" size="0.0324 0.00936 0.0864" material="leaf" group="1" euler="0 0.8485911 33.6" contype="0" conaffinity="0" mass="0" />
+    </body>
+    <geom type="ellipsoid" pos="5.08 -0.65 0.9" size="0.08 0.08 0.15" material="jade" group="1" euler="0 0 0" contype="0" conaffinity="0" mass="0" />
+    <geom type="cylinder" pos="5.08 -0.65 1.035" size="0.038 0.05" material="jade" group="1" contype="0" conaffinity="0" mass="0" />
+    <geom type="ellipsoid" pos="5.08 -0.46 0.9" size="0.08 0.08 0.15" material="ceramic" group="1" euler="0 0 0" contype="0" conaffinity="0" mass="0" />
+    <geom type="cylinder" pos="5.08 -0.46 1.035" size="0.038 0.05" material="ceramic" group="1" contype="0" conaffinity="0" mass="0" />
+    <geom type="ellipsoid" pos="5.08 -0.27 0.9" size="0.08 0.08 0.15" material="rust" group="1" euler="0 0 0" contype="0" conaffinity="0" mass="0" />
+    <geom type="cylinder" pos="5.08 -0.27 1.035" size="0.038 0.05" material="rust" group="1" contype="0" conaffinity="0" mass="0" />
+    <body name="sofa" pos="-0.05 4.24 0" euler="0 0 0">
+      <geom type="box" pos="0 0 0.16" size="0.52 1.76 0.115" material="wood" group="5" />
+      <geom type="mesh" pos="0.09 -1.025 0.36" material="sand" group="5" mesh="padded_0" euler="0 0 0" />
+      <geom type="mesh" pos="-0.37 -1.025 0.68" material="sand" group="5" mesh="padded_1" euler="0 -0.16 0" />
+      <geom type="mesh" pos="0.09 0 0.36" material="sand" group="5" mesh="padded_0" euler="0 0 0" />
+      <geom type="mesh" pos="-0.37 0 0.68" material="sand" group="5" mesh="padded_1" euler="0 -0.16 0" />
+      <geom type="mesh" pos="0.09 1.025 0.36" material="sand" group="5" mesh="padded_0" euler="0 0 0" />
+      <geom type="mesh" pos="-0.37 1.025 0.68" material="sand" group="5" mesh="padded_1" euler="0 -0.16 0" />
+      <geom type="mesh" pos="0.02 -1.66 0.49" material="sand" group="5" mesh="padded_2" euler="0 0 0" />
+      <geom type="mesh" pos="-0.04 -1.22 0.715" material="moss" group="5" mesh="padded_3" euler="-0.21 -0.31 -0.22" />
+      <geom type="mesh" pos="0.02 1.66 0.49" material="sand" group="5" mesh="padded_2" euler="0 0 0" />
+      <geom type="mesh" pos="-0.04 1.22 0.715" material="ochre" group="5" mesh="padded_3" euler="0.21 -0.31 0.22" />
+      <geom type="box" pos="1 1.035 0.17" size="0.48 0.51 0.13" material="wood" group="5" />
+      <geom type="mesh" pos="1 1.035 0.36" material="sand" group="5" mesh="padded_4" euler="0 0 0" />
+    </body>
+    <geom type="box" pos="1.68 4.22 0.001" size="1.89 1.92 0.0005" material="denim" group="1" contype="0" conaffinity="0" mass="0" />
+    <geom type="box" pos="1.68 4.22 0.0016" size="1.836 1.866 0.0005" material="sand" group="1" contype="0" conaffinity="0" mass="0" />
+    <geom type="box" pos="1.68 4.22 0.0022" size="1.782 1.812 0.0005" material="denim" group="1" contype="0" conaffinity="0" mass="0" />
+    <geom type="box" pos="1.68 4.22 0.0028" size="1.728 1.758 0.0005" material="sand" group="1" contype="0" conaffinity="0" mass="0" />
+    <geom type="box" pos="0.39 2.69 0.0036" size="0.06 0.06 0.0005" material="flax" group="1" euler="0 0 0.785" contype="0" conaffinity="0" mass="0" />
+    <geom type="box" pos="0.39 5.75 0.0036" size="0.06 0.06 0.0005" material="flax" group="1" euler="0 0 0.785" contype="0" conaffinity="0" mass="0" />
+    <geom type="box" pos="0.82 2.69 0.0036" size="0.06 0.06 0.0005" material="flax" group="1" euler="0 0 0.785" contype="0" conaffinity="0" mass="0" />
+    <geom type="box" pos="0.82 5.75 0.0036" size="0.06 0.06 0.0005" material="flax" group="1" euler="0 0 0.785" contype="0" conaffinity="0" mass="0" />
+    <geom type="box" pos="1.25 2.69 0.0036" size="0.06 0.06 0.0005" material="flax" group="1" euler="0 0 0.785" contype="0" conaffinity="0" mass="0" />
+    <geom type="box" pos="1.25 5.75 0.0036" size="0.06 0.06 0.0005" material="flax" group="1" euler="0 0 0.785" contype="0" conaffinity="0" mass="0" />
+    <geom type="box" pos="1.68 2.69 0.0036" size="0.06 0.06 0.0005" material="flax" group="1" euler="0 0 0.785" contype="0" conaffinity="0" mass="0" />
+    <geom type="box" pos="1.68 5.75 0.0036" size="0.06 0.06 0.0005" material="flax" group="1" euler="0 0 0.785" contype="0" conaffinity="0" mass="0" />
+    <geom type="box" pos="2.11 2.69 0.0036" size="0.06 0.06 0.0005" material="flax" group="1" euler="0 0 0.785" contype="0" conaffinity="0" mass="0" />
+    <geom type="box" pos="2.11 5.75 0.0036" size="0.06 0.06 0.0005" material="flax" group="1" euler="0 0 0.785" contype="0" conaffinity="0" mass="0" />
+    <geom type="box" pos="2.54 2.69 0.0036" size="0.06 0.06 0.0005" material="flax" group="1" euler="0 0 0.785" contype="0" conaffinity="0" mass="0" />
+    <geom type="box" pos="2.54 5.75 0.0036" size="0.06 0.06 0.0005" material="flax" group="1" euler="0 0 0.785" contype="0" conaffinity="0" mass="0" />
+    <geom type="box" pos="2.97 2.69 0.0036" size="0.06 0.06 0.0005" material="flax" group="1" euler="0 0 0.785" contype="0" conaffinity="0" mass="0" />
+    <geom type="box" pos="2.97 5.75 0.0036" size="0.06 0.06 0.0005" material="flax" group="1" euler="0 0 0.785" contype="0" conaffinity="0" mass="0" />
+    <body name="tea_table" pos="1.87 3.83 0" euler="0 0 0">
+      <geom type="box" pos="0 0 0.405" size="0.44 0.82 0.035" material="marble" group="5" />
+      <geom type="capsule" size="0.035" material="darkwood" group="5" fromto="-0.37 -0.75 0.035 -0.32 -0.7 0.365" />
+      <geom type="capsule" size="0.035" material="darkwood" group="5" fromto="-0.37 0.75 0.035 -0.32 0.7 0.365" />
+      <geom type="capsule" size="0.035" material="darkwood" group="5" fromto="0.37 -0.75 0.035 0.32 -0.7 0.365" />
+      <geom type="capsule" size="0.035" material="darkwood" group="5" fromto="0.37 0.75 0.035 0.32 0.7 0.365" />
+      <geom type="box" pos="0 0 0.18" size="0.365 0.73 0.0225" material="wood" group="5" />
+      <geom type="box" pos="0 0 0.463" size="0.225 0.32 0.0215" material="wood" group="5" />
+      <geom type="ellipsoid" pos="0 0.1 0.55" size="0.102 0.102 0.082" material="coffee" group="1" euler="0 0 0" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="0 0.1 0.63" size="0.065 0.01" material="coffee" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.022" material="coffee" group="1" fromto="0 0.16 0.54 0 0.27 0.61" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="-0.14 -0.17 0.513" size="0.043 0.03" material="ceramic" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="-0.14 -0.17 0.544" size="0.035 0.001" material="coffee" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="0 -0.17 0.513" size="0.043 0.03" material="ceramic" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="0 -0.17 0.544" size="0.035 0.001" material="coffee" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="0.14 -0.17 0.513" size="0.043 0.03" material="ceramic" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="0.14 -0.17 0.544" size="0.035 0.001" material="coffee" group="1" contype="0" conaffinity="0" mass="0" />
+    </body>
+    <body name="tv_console" pos="5.19 4.74 0" euler="0 0 0">
+      <geom type="box" pos="0 0 0.055" size="0.215 1.5 0.055" material="darkwood" group="5" />
+      <geom type="box" pos="0 0 0.29" size="0.27 1.55 0.19" material="wood" group="5" />
+      <geom type="box" pos="-0.28 -1.291667 0.29" size="0.0125 0.2523333 0.1725" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-0.304 -1.291667 0.3168" size="0.011 0.07 0.0075" material="brass" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-0.28 -0.775 0.29" size="0.0125 0.2523333 0.1725" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-0.304 -0.775 0.3168" size="0.011 0.07 0.0075" material="brass" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-0.28 -0.2583333 0.29" size="0.0125 0.2523333 0.1725" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-0.304 -0.2583333 0.3168" size="0.011 0.07 0.0075" material="brass" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-0.28 0.2583333 0.29" size="0.0125 0.2523333 0.1725" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-0.304 0.2583333 0.3168" size="0.011 0.07 0.0075" material="brass" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-0.28 0.775 0.29" size="0.0125 0.2523333 0.1725" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-0.304 0.775 0.3168" size="0.011 0.07 0.0075" material="brass" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-0.28 1.291667 0.29" size="0.0125 0.2523333 0.1725" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-0.304 1.291667 0.3168" size="0.011 0.07 0.0075" material="brass" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="0 0 0.48" size="0.29 1.57 0.02" material="wood" group="5" />
+    </body>
+    <geom type="box" pos="5.445 4.74 1.47" size="0.042 1.145 0.665" material="charcoal" group="5" />
+    <geom type="box" pos="5.397 4.74 1.47" size="0.0075 1.12 0.635" material="ink" group="1" contype="0" conaffinity="0" mass="0" />
+    <geom type="box" pos="5.11 4.74 0.555" size="0.055 0.69 0.048" material="charcoal" group="5" />
+    <geom type="box" pos="5.47 3.14 1.45" size="0.035 0.011 1.42" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+    <geom type="box" pos="5.47 3.178 1.45" size="0.035 0.011 1.42" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+    <geom type="box" pos="5.47 3.216 1.45" size="0.035 0.011 1.42" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+    <geom type="box" pos="5.47 3.254 1.45" size="0.035 0.011 1.42" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+    <geom type="box" pos="5.47 3.292 1.45" size="0.035 0.011 1.42" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+    <geom type="box" pos="5.47 3.33 1.45" size="0.035 0.011 1.42" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+    <geom type="box" pos="5.47 3.368 1.45" size="0.035 0.011 1.42" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+    <geom type="box" pos="5.47 3.406 1.45" size="0.035 0.011 1.42" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+    <geom type="box" pos="5.47 3.444 1.45" size="0.035 0.011 1.42" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+    <geom type="box" pos="5.47 3.482 1.45" size="0.035 0.011 1.42" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+    <geom type="box" pos="5.47 3.52 1.45" size="0.035 0.011 1.42" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+    <geom type="box" pos="5.47 3.558 1.45" size="0.035 0.011 1.42" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+    <geom type="box" pos="5.47 3.596 1.45" size="0.035 0.011 1.42" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+    <geom type="box" pos="5.47 3.634 1.45" size="0.035 0.011 1.42" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+    <geom type="box" pos="5.47 3.672 1.45" size="0.035 0.011 1.42" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+    <geom type="box" pos="5.47 3.71 1.45" size="0.035 0.011 1.42" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+    <geom type="box" pos="5.47 3.748 1.45" size="0.035 0.011 1.42" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+    <geom type="box" pos="5.47 3.786 1.45" size="0.035 0.011 1.42" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+    <body name="ficus" pos="4.34 6.12 0" euler="0 0 0">
+      <geom type="cylinder" pos="0 0 0.18" size="0.19 0.18" material="ceramic" group="5" />
+      <geom type="cylinder" pos="0 0 0.36" size="0.2 0.02" material="ivory" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="0 0 0.382" size="0.18 0.005" material="coffee" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.009" material="leaf" group="1" fromto="0 0 0.35 0.27 0 0.62" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="0.27 0 0.62" size="0.09 0.026 0.24" material="leaf2" group="1" euler="0 0.7 0" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.009" material="leaf" group="1" fromto="0 0 0.35 -0.171978 0.1575343 0.663" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="-0.171978 0.1575343 0.663" size="0.09 0.026 0.24" material="leaf" group="1" euler="0 0.8262206 2.4" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.009" material="leaf" group="1" fromto="0 0 0.35 0.01371181 -0.1561072 0.706" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="0.01371181 -0.1561072 0.706" size="0.09 0.026 0.24" material="leaf" group="1" euler="0 0.8363946 4.8" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.009" material="leaf" group="1" fromto="0 0 0.35 0.06740569 0.08793888 0.749" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="0.06740569 0.08793888 0.749" size="0.09 0.026 0.24" material="leaf2" group="1" euler="0 0.721168 7.2" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.009" material="leaf" group="1" fromto="0 0 0.35 -0.1355999 -0.02400628 0.792" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="-0.1355999 -0.02400628 0.792" size="0.09 0.026 0.24" material="leaf" group="1" euler="0 0.5864796 9.6" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.009" material="leaf" group="1" fromto="0 0 0.35 0.1794818 -0.1141253 0.835" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="0.1794818 -0.1141253 0.835" size="0.09 0.026 0.24" material="leaf" group="1" euler="0 0.5561614 12" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.009" material="leaf" group="1" fromto="0 0 0.35 -0.06932281 0.2576506 0.878" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="-0.06932281 0.2576506 0.878" size="0.09 0.026 0.24" material="leaf2" group="1" euler="0 0.6580877 14.4" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.009" material="leaf" group="1" fromto="0 0 0.35 -0.1153135 -0.2221688 0.921" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="-0.1153135 -0.2221688 0.921" size="0.09 0.026 0.24" material="leaf" group="1" euler="0 0.798548 16.8" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.009" material="leaf" group="1" fromto="0 0 0.35 0.1675193 0.06123365 0.964" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="0.1675193 0.06123365 0.964" size="0.09 0.026 0.24" material="leaf" group="1" euler="0 0.8484037 19.2" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.009" material="leaf" group="1" fromto="0 0 0.35 -0.1082645 0.04464808 1.007" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="-0.1082645 0.04464808 1.007" size="0.09 0.026 0.24" material="leaf2" group="1" euler="0 0.7618178 21.6" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.009" material="leaf" group="1" fromto="0 0 0.35 0.05212069 -0.1112723 1.05" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="0.05212069 -0.1112723 1.05" size="0.09 0.026 0.24" material="leaf" group="1" euler="0 0.6183968 24" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.009" material="leaf" group="1" fromto="0 0 0.35 0.05689643 0.181652 1.093" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="0.05689643 0.181652 1.093" size="0.09 0.026 0.24" material="leaf" group="1" euler="0 0.5500015 26.4" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.009" material="leaf" group="1" fromto="0 0 0.35 -0.2227421 -0.1292149 1.136" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="-0.2227421 -0.1292149 1.136" size="0.09 0.026 0.24" material="leaf2" group="1" euler="0 0.6195141 28.8" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.009" material="leaf" group="1" fromto="0 0 0.35 0.2564978 -0.0562618 1.179" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="0.2564978 -0.0562618 1.179" size="0.09 0.026 0.24" material="leaf" group="1" euler="0 0.7630251 31.2" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.009" material="leaf" group="1" fromto="0 0 0.35 -0.1156505 0.1643211 1.222" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="-0.1156505 0.1643211 1.222" size="0.09 0.026 0.24" material="leaf" group="1" euler="0 0.8485911 33.6" contype="0" conaffinity="0" mass="0" />
+    </body>
+    <body name="palm" pos="-0.92 6.03 0" euler="0 0 0">
+      <geom type="cylinder" pos="0 0 0.2304" size="0.2432 0.2304" material="ceramic" group="5" />
+      <geom type="cylinder" pos="0 0 0.4608" size="0.256 0.0256" material="ivory" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="0 0 0.48896" size="0.2304 0.0064" material="coffee" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.01152" material="leaf" group="1" fromto="0 0 0.448 0.3456 0 0.7936" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="0.3456 0 0.7936" size="0.1152 0.03328 0.3072" material="leaf2" group="1" euler="0 0.7 0" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.01152" material="leaf" group="1" fromto="0 0 0.448 -0.2201319 0.201644 0.84864" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="-0.2201319 0.201644 0.84864" size="0.1152 0.03328 0.3072" material="leaf" group="1" euler="0 0.8262206 2.4" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.01152" material="leaf" group="1" fromto="0 0 0.448 0.01755112 -0.1998172 0.90368" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="0.01755112 -0.1998172 0.90368" size="0.1152 0.03328 0.3072" material="leaf" group="1" euler="0 0.8363946 4.8" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.01152" material="leaf" group="1" fromto="0 0 0.448 0.08627928 0.1125618 0.95872" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="0.08627928 0.1125618 0.95872" size="0.1152 0.03328 0.3072" material="leaf2" group="1" euler="0 0.721168 7.2" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.01152" material="leaf" group="1" fromto="0 0 0.448 -0.1735679 -0.03072804 1.01376" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="-0.1735679 -0.03072804 1.01376" size="0.1152 0.03328 0.3072" material="leaf" group="1" euler="0 0.5864796 9.6" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.01152" material="leaf" group="1" fromto="0 0 0.448 0.2297367 -0.1460804 1.0688" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="0.2297367 -0.1460804 1.0688" size="0.1152 0.03328 0.3072" material="leaf" group="1" euler="0 0.5561614 12" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.01152" material="leaf" group="1" fromto="0 0 0.448 -0.0887332 0.3297928 1.12384" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="-0.0887332 0.3297928 1.12384" size="0.1152 0.03328 0.3072" material="leaf2" group="1" euler="0 0.6580877 14.4" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.01152" material="leaf" group="1" fromto="0 0 0.448 -0.1476012 -0.2843761 1.17888" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="-0.1476012 -0.2843761 1.17888" size="0.1152 0.03328 0.3072" material="leaf" group="1" euler="0 0.798548 16.8" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.01152" material="leaf" group="1" fromto="0 0 0.448 0.2144248 0.07837907 1.23392" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="0.2144248 0.07837907 1.23392" size="0.1152 0.03328 0.3072" material="leaf" group="1" euler="0 0.8484037 19.2" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.01152" material="leaf" group="1" fromto="0 0 0.448 -0.1385786 0.05714955 1.28896" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="-0.1385786 0.05714955 1.28896" size="0.1152 0.03328 0.3072" material="leaf2" group="1" euler="0 0.7618178 21.6" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.01152" material="leaf" group="1" fromto="0 0 0.448 0.06671448 -0.1424285 1.344" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="0.06671448 -0.1424285 1.344" size="0.1152 0.03328 0.3072" material="leaf" group="1" euler="0 0.6183968 24" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.01152" material="leaf" group="1" fromto="0 0 0.448 0.07282743 0.2325146 1.39904" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="0.07282743 0.2325146 1.39904" size="0.1152 0.03328 0.3072" material="leaf" group="1" euler="0 0.5500015 26.4" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.01152" material="leaf" group="1" fromto="0 0 0.448 -0.2851099 -0.1653951 1.45408" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="-0.2851099 -0.1653951 1.45408" size="0.1152 0.03328 0.3072" material="leaf2" group="1" euler="0 0.6195141 28.8" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.01152" material="leaf" group="1" fromto="0 0 0.448 0.3283172 -0.07201511 1.50912" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="0.3283172 -0.07201511 1.50912" size="0.1152 0.03328 0.3072" material="leaf" group="1" euler="0 0.7630251 31.2" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.01152" material="leaf" group="1" fromto="0 0 0.448 -0.1480327 0.210331 1.56416" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="-0.1480327 0.210331 1.56416" size="0.1152 0.03328 0.3072" material="leaf" group="1" euler="0 0.8485911 33.6" contype="0" conaffinity="0" mass="0" />
+    </body>
+    <body name="lounge_lamp" pos="1.8 4.22 2.47" euler="0 0 0">
+      <geom type="capsule" size="0.012" material="charcoal" group="1" fromto="0 0 0.22 0 0 0.43" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="0 0 0" size="0.29 0.29 0.26" material="paper" group="1" euler="0 0 0" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="0 0 -0.195" size="0.1931398 0.0045" material="flax" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="0 0 -0.13" size="0.2528794 0.0045" material="flax" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="0 0 -0.065" size="0.2827278 0.0045" material="flax" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="0 0 0" size="0.292 0.0045" material="flax" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="0 0 0.065" size="0.2827278 0.0045" material="flax" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="0 0 0.13" size="0.2528794 0.0045" material="flax" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="0 0 0.195" size="0.1931398 0.0045" material="flax" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="0 0 -0.255" size="0.104 0.02" material="darkwood" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="0 0 0.255" size="0.104 0.02" material="darkwood" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="0 0 -0.36" size="0.014 0.095" material="rust" group="1" contype="0" conaffinity="0" mass="0" />
+    </body>
+    <body name="TrashBin_01" pos="0.9 2.18 0" euler="0 0 0">
+      <geom type="cylinder" pos="0 0 0.022" size="0.176 0.022" material="charcoal" group="5" />
+      <geom type="cylinder" pos="0 0 0.048" size="0.16 0.006" material="smoke" group="5" />
+      <geom type="box" pos="0.168 0 0.228" size="0.008 0.0225 0.198" material="jade" group="5" euler="0 0 0" />
+      <geom type="box" pos="0.169 0 0.421" size="0.0125 0.023 0.012" material="steel" group="5" euler="0 0 0" />
+      <geom type="box" pos="0.177 0 0.094" size="0.0025 0.0235 0.0065" material="brass" group="1" euler="0 0 0" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="0.1622755 0.0434816 0.228" size="0.008 0.0225 0.198" material="jade" group="5" euler="0 0 0.2617994" />
+      <geom type="box" pos="0.1632415 0.04374042 0.421" size="0.0125 0.023 0.012" material="steel" group="5" euler="0 0 0.2617994" />
+      <geom type="box" pos="0.1709689 0.04581097 0.094" size="0.0025 0.0235 0.0065" material="brass" group="1" euler="0 0 0.2617994" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="0.1454923 0.084 0.228" size="0.008 0.0225 0.198" material="jade" group="5" euler="0 0 0.5235988" />
+      <geom type="box" pos="0.1463583 0.0845 0.421" size="0.0125 0.023 0.012" material="steel" group="5" euler="0 0 0.5235988" />
+      <geom type="box" pos="0.1532865 0.0885 0.094" size="0.0025 0.0235 0.0065" material="brass" group="1" euler="0 0 0.5235988" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="0.1187939 0.1187939 0.228" size="0.008 0.0225 0.198" material="jade" group="5" euler="0 0 0.7853982" />
+      <geom type="box" pos="0.119501 0.119501 0.421" size="0.0125 0.023 0.012" material="steel" group="5" euler="0 0 0.7853982" />
+      <geom type="box" pos="0.1251579 0.1251579 0.094" size="0.0025 0.0235 0.0065" material="brass" group="1" euler="0 0 0.7853982" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="0.084 0.1454923 0.228" size="0.008 0.0225 0.198" material="jade" group="5" euler="0 0 1.047198" />
+      <geom type="box" pos="0.0845 0.1463583 0.421" size="0.0125 0.023 0.012" material="steel" group="5" euler="0 0 1.047198" />
+      <geom type="box" pos="0.0885 0.1532865 0.094" size="0.0025 0.0235 0.0065" material="brass" group="1" euler="0 0 1.047198" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="0.0434816 0.1622755 0.228" size="0.008 0.0225 0.198" material="jade" group="5" euler="0 0 1.308997" />
+      <geom type="box" pos="0.04374042 0.1632415 0.421" size="0.0125 0.023 0.012" material="steel" group="5" euler="0 0 1.308997" />
+      <geom type="box" pos="0.04581097 0.1709689 0.094" size="0.0025 0.0235 0.0065" material="brass" group="1" euler="0 0 1.308997" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="1.028703e-17 0.168 0.228" size="0.008 0.0225 0.198" material="jade" group="5" euler="0 0 1.570796" />
+      <geom type="box" pos="1.034827e-17 0.169 0.421" size="0.0125 0.023 0.012" material="steel" group="5" euler="0 0 1.570796" />
+      <geom type="box" pos="1.083812e-17 0.177 0.094" size="0.0025 0.0235 0.0065" material="brass" group="1" euler="0 0 1.570796" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-0.0434816 0.1622755 0.228" size="0.008 0.0225 0.198" material="jade" group="5" euler="0 0 1.832596" />
+      <geom type="box" pos="-0.04374042 0.1632415 0.421" size="0.0125 0.023 0.012" material="steel" group="5" euler="0 0 1.832596" />
+      <geom type="box" pos="-0.04581097 0.1709689 0.094" size="0.0025 0.0235 0.0065" material="brass" group="1" euler="0 0 1.832596" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-0.084 0.1454923 0.228" size="0.008 0.0225 0.198" material="jade" group="5" euler="0 0 2.094395" />
+      <geom type="box" pos="-0.0845 0.1463583 0.421" size="0.0125 0.023 0.012" material="steel" group="5" euler="0 0 2.094395" />
+      <geom type="box" pos="-0.0885 0.1532865 0.094" size="0.0025 0.0235 0.0065" material="brass" group="1" euler="0 0 2.094395" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-0.1187939 0.1187939 0.228" size="0.008 0.0225 0.198" material="jade" group="5" euler="0 0 2.356194" />
+      <geom type="box" pos="-0.119501 0.119501 0.421" size="0.0125 0.023 0.012" material="steel" group="5" euler="0 0 2.356194" />
+      <geom type="box" pos="-0.1251579 0.1251579 0.094" size="0.0025 0.0235 0.0065" material="brass" group="1" euler="0 0 2.356194" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-0.1454923 0.084 0.228" size="0.008 0.0225 0.198" material="jade" group="5" euler="0 0 2.617994" />
+      <geom type="box" pos="-0.1463583 0.0845 0.421" size="0.0125 0.023 0.012" material="steel" group="5" euler="0 0 2.617994" />
+      <geom type="box" pos="-0.1532865 0.0885 0.094" size="0.0025 0.0235 0.0065" material="brass" group="1" euler="0 0 2.617994" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-0.1622755 0.0434816 0.228" size="0.008 0.0225 0.198" material="jade" group="5" euler="0 0 2.879793" />
+      <geom type="box" pos="-0.1632415 0.04374042 0.421" size="0.0125 0.023 0.012" material="steel" group="5" euler="0 0 2.879793" />
+      <geom type="box" pos="-0.1709689 0.04581097 0.094" size="0.0025 0.0235 0.0065" material="brass" group="1" euler="0 0 2.879793" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-0.168 2.057407e-17 0.228" size="0.008 0.0225 0.198" material="jade" group="5" euler="0 0 3.141593" />
+      <geom type="box" pos="-0.169 2.069653e-17 0.421" size="0.0125 0.023 0.012" material="steel" group="5" euler="0 0 3.141593" />
+      <geom type="box" pos="-0.177 2.167625e-17 0.094" size="0.0025 0.0235 0.0065" material="brass" group="1" euler="0 0 3.141593" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-0.1622755 -0.0434816 0.228" size="0.008 0.0225 0.198" material="jade" group="5" euler="0 0 3.403392" />
+      <geom type="box" pos="-0.1632415 -0.04374042 0.421" size="0.0125 0.023 0.012" material="steel" group="5" euler="0 0 3.403392" />
+      <geom type="box" pos="-0.1709689 -0.04581097 0.094" size="0.0025 0.0235 0.0065" material="brass" group="1" euler="0 0 3.403392" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-0.1454923 -0.084 0.228" size="0.008 0.0225 0.198" material="jade" group="5" euler="0 0 3.665191" />
+      <geom type="box" pos="-0.1463583 -0.0845 0.421" size="0.0125 0.023 0.012" material="steel" group="5" euler="0 0 3.665191" />
+      <geom type="box" pos="-0.1532865 -0.0885 0.094" size="0.0025 0.0235 0.0065" material="brass" group="1" euler="0 0 3.665191" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-0.1187939 -0.1187939 0.228" size="0.008 0.0225 0.198" material="jade" group="5" euler="0 0 3.926991" />
+      <geom type="box" pos="-0.119501 -0.119501 0.421" size="0.0125 0.023 0.012" material="steel" group="5" euler="0 0 3.926991" />
+      <geom type="box" pos="-0.1251579 -0.1251579 0.094" size="0.0025 0.0235 0.0065" material="brass" group="1" euler="0 0 3.926991" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-0.084 -0.1454923 0.228" size="0.008 0.0225 0.198" material="jade" group="5" euler="0 0 4.18879" />
+      <geom type="box" pos="-0.0845 -0.1463583 0.421" size="0.0125 0.023 0.012" material="steel" group="5" euler="0 0 4.18879" />
+      <geom type="box" pos="-0.0885 -0.1532865 0.094" size="0.0025 0.0235 0.0065" material="brass" group="1" euler="0 0 4.18879" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-0.0434816 -0.1622755 0.228" size="0.008 0.0225 0.198" material="jade" group="5" euler="0 0 4.45059" />
+      <geom type="box" pos="-0.04374042 -0.1632415 0.421" size="0.0125 0.023 0.012" material="steel" group="5" euler="0 0 4.45059" />
+      <geom type="box" pos="-0.04581097 -0.1709689 0.094" size="0.0025 0.0235 0.0065" material="brass" group="1" euler="0 0 4.45059" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-3.08611e-17 -0.168 0.228" size="0.008 0.0225 0.198" material="jade" group="5" euler="0 0 4.712389" />
+      <geom type="box" pos="-3.10448e-17 -0.169 0.421" size="0.0125 0.023 0.012" material="steel" group="5" euler="0 0 4.712389" />
+      <geom type="box" pos="-3.251437e-17 -0.177 0.094" size="0.0025 0.0235 0.0065" material="brass" group="1" euler="0 0 4.712389" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="0.0434816 -0.1622755 0.228" size="0.008 0.0225 0.198" material="jade" group="5" euler="0 0 4.974188" />
+      <geom type="box" pos="0.04374042 -0.1632415 0.421" size="0.0125 0.023 0.012" material="steel" group="5" euler="0 0 4.974188" />
+      <geom type="box" pos="0.04581097 -0.1709689 0.094" size="0.0025 0.0235 0.0065" material="brass" group="1" euler="0 0 4.974188" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="0.084 -0.1454923 0.228" size="0.008 0.0225 0.198" material="jade" group="5" euler="0 0 5.235988" />
+      <geom type="box" pos="0.0845 -0.1463583 0.421" size="0.0125 0.023 0.012" material="steel" group="5" euler="0 0 5.235988" />
+      <geom type="box" pos="0.0885 -0.1532865 0.094" size="0.0025 0.0235 0.0065" material="brass" group="1" euler="0 0 5.235988" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="0.1187939 -0.1187939 0.228" size="0.008 0.0225 0.198" material="jade" group="5" euler="0 0 5.497787" />
+      <geom type="box" pos="0.119501 -0.119501 0.421" size="0.0125 0.023 0.012" material="steel" group="5" euler="0 0 5.497787" />
+      <geom type="box" pos="0.1251579 -0.1251579 0.094" size="0.0025 0.0235 0.0065" material="brass" group="1" euler="0 0 5.497787" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="0.1454923 -0.084 0.228" size="0.008 0.0225 0.198" material="jade" group="5" euler="0 0 5.759587" />
+      <geom type="box" pos="0.1463583 -0.0845 0.421" size="0.0125 0.023 0.012" material="steel" group="5" euler="0 0 5.759587" />
+      <geom type="box" pos="0.1532865 -0.0885 0.094" size="0.0025 0.0235 0.0065" material="brass" group="1" euler="0 0 5.759587" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="0.1622755 -0.0434816 0.228" size="0.008 0.0225 0.198" material="jade" group="5" euler="0 0 6.021386" />
+      <geom type="box" pos="0.1632415 -0.04374042 0.421" size="0.0125 0.023 0.012" material="steel" group="5" euler="0 0 6.021386" />
+      <geom type="box" pos="0.1709689 -0.04581097 0.094" size="0.0025 0.0235 0.0065" material="brass" group="1" euler="0 0 6.021386" contype="0" conaffinity="0" mass="0" />
+    </body>
+    <body name="dining" pos="0 -3.65 0" euler="0 0 0">
+      <geom type="cylinder" pos="0 0 0.08" size="0.44 0.07" material="darkwood" group="5" />
+      <geom type="cylinder" pos="0 0 0.405" size="0.215 0.325" material="wood" group="5" />
+      <geom type="cylinder" pos="0 0 0.755" size="0.82 0.045" material="wood" group="5" />
+      <geom type="cylinder" pos="0 0 0.805" size="0.78 0.009" material="marble" group="5" />
+      <geom type="cylinder" pos="0 0 0.84" size="0.425 0.021" material="jade" group="5" />
+      <body name="chair_0" pos="1.1 0 0" euler="0 0 0">
+        <geom type="box" pos="0 0 0.4" size="0.21 0.215 0.035" material="wood" group="5" />
+        <geom type="capsule" size="0.035" material="darkwood" group="5" fromto="-0.14 -0.145 0.035 -0.09 -0.095 0.36" />
+        <geom type="capsule" size="0.035" material="darkwood" group="5" fromto="-0.14 0.145 0.035 -0.09 0.095 0.36" />
+        <geom type="capsule" size="0.035" material="darkwood" group="5" fromto="0.14 -0.145 0.035 0.09 -0.095 0.36" />
+        <geom type="capsule" size="0.035" material="darkwood" group="5" fromto="0.14 0.145 0.035 0.09 0.095 0.36" />
+        <geom type="mesh" pos="0 0 0.47" material="moss" group="5" mesh="padded_5" euler="0 0 0" />
+        <geom type="capsule" size="0.023" material="wood" group="5" fromto="0.17 -0.18 0.43 0.21 -0.18 0.88" />
+        <geom type="capsule" size="0.023" material="wood" group="5" fromto="0.17 0.18 0.43 0.21 0.18 0.88" />
+        <geom type="mesh" pos="0.2 0 0.78" material="wood" group="5" mesh="padded_6" euler="0 0 0" />
+      </body>
+      <body name="setting_0" pos="0.61 0 0.82" euler="0 0 0">
+        <geom type="cylinder" pos="0 0 0" size="0.132 0.0075" material="ivory" group="1" contype="0" conaffinity="0" mass="0" />
+        <geom type="cylinder" pos="0 0 0.05" size="0.076 0.038" material="ceramic" group="1" contype="0" conaffinity="0" mass="0" />
+        <geom type="cylinder" pos="0 0 0.091" size="0.062 0.002" material="blue" group="1" contype="0" conaffinity="0" mass="0" />
+        <geom type="capsule" size="0.005" material="coffee" group="1" fromto="-0.105 0.164 0.01 0.105 0.164 0.01" contype="0" conaffinity="0" mass="0" />
+        <geom type="capsule" size="0.005" material="coffee" group="1" fromto="-0.105 0.18 0.01 0.105 0.18 0.01" contype="0" conaffinity="0" mass="0" />
+      </body>
+      <body name="chair_1" pos="0.55 0.9526279 0" euler="0 0 1.047198">
+        <geom type="box" pos="0 0 0.4" size="0.21 0.215 0.035" material="wood" group="5" />
+        <geom type="capsule" size="0.035" material="darkwood" group="5" fromto="-0.14 -0.145 0.035 -0.09 -0.095 0.36" />
+        <geom type="capsule" size="0.035" material="darkwood" group="5" fromto="-0.14 0.145 0.035 -0.09 0.095 0.36" />
+        <geom type="capsule" size="0.035" material="darkwood" group="5" fromto="0.14 -0.145 0.035 0.09 -0.095 0.36" />
+        <geom type="capsule" size="0.035" material="darkwood" group="5" fromto="0.14 0.145 0.035 0.09 0.095 0.36" />
+        <geom type="mesh" pos="0 0 0.47" material="moss" group="5" mesh="padded_5" euler="0 0 0" />
+        <geom type="capsule" size="0.023" material="wood" group="5" fromto="0.17 -0.18 0.43 0.21 -0.18 0.88" />
+        <geom type="capsule" size="0.023" material="wood" group="5" fromto="0.17 0.18 0.43 0.21 0.18 0.88" />
+        <geom type="mesh" pos="0.2 0 0.78" material="wood" group="5" mesh="padded_6" euler="0 0 0" />
+      </body>
+      <body name="setting_1" pos="0.305 0.5282755 0.82" euler="0 0 1.047198">
+        <geom type="cylinder" pos="0 0 0" size="0.132 0.0075" material="ivory" group="1" contype="0" conaffinity="0" mass="0" />
+        <geom type="cylinder" pos="0 0 0.05" size="0.076 0.038" material="ceramic" group="1" contype="0" conaffinity="0" mass="0" />
+        <geom type="cylinder" pos="0 0 0.091" size="0.062 0.002" material="blue" group="1" contype="0" conaffinity="0" mass="0" />
+        <geom type="capsule" size="0.005" material="coffee" group="1" fromto="-0.105 0.164 0.01 0.105 0.164 0.01" contype="0" conaffinity="0" mass="0" />
+        <geom type="capsule" size="0.005" material="coffee" group="1" fromto="-0.105 0.18 0.01 0.105 0.18 0.01" contype="0" conaffinity="0" mass="0" />
+      </body>
+      <body name="chair_2" pos="-0.55 0.9526279 0" euler="0 0 2.094395">
+        <geom type="box" pos="0 0 0.4" size="0.21 0.215 0.035" material="wood" group="5" />
+        <geom type="capsule" size="0.035" material="darkwood" group="5" fromto="-0.14 -0.145 0.035 -0.09 -0.095 0.36" />
+        <geom type="capsule" size="0.035" material="darkwood" group="5" fromto="-0.14 0.145 0.035 -0.09 0.095 0.36" />
+        <geom type="capsule" size="0.035" material="darkwood" group="5" fromto="0.14 -0.145 0.035 0.09 -0.095 0.36" />
+        <geom type="capsule" size="0.035" material="darkwood" group="5" fromto="0.14 0.145 0.035 0.09 0.095 0.36" />
+        <geom type="mesh" pos="0 0 0.47" material="moss" group="5" mesh="padded_5" euler="0 0 0" />
+        <geom type="capsule" size="0.023" material="wood" group="5" fromto="0.17 -0.18 0.43 0.21 -0.18 0.88" />
+        <geom type="capsule" size="0.023" material="wood" group="5" fromto="0.17 0.18 0.43 0.21 0.18 0.88" />
+        <geom type="mesh" pos="0.2 0 0.78" material="wood" group="5" mesh="padded_6" euler="0 0 0" />
+      </body>
+      <body name="setting_2" pos="-0.305 0.5282755 0.82" euler="0 0 2.094395">
+        <geom type="cylinder" pos="0 0 0" size="0.132 0.0075" material="ivory" group="1" contype="0" conaffinity="0" mass="0" />
+        <geom type="cylinder" pos="0 0 0.05" size="0.076 0.038" material="ceramic" group="1" contype="0" conaffinity="0" mass="0" />
+        <geom type="cylinder" pos="0 0 0.091" size="0.062 0.002" material="blue" group="1" contype="0" conaffinity="0" mass="0" />
+        <geom type="capsule" size="0.005" material="coffee" group="1" fromto="-0.105 0.164 0.01 0.105 0.164 0.01" contype="0" conaffinity="0" mass="0" />
+        <geom type="capsule" size="0.005" material="coffee" group="1" fromto="-0.105 0.18 0.01 0.105 0.18 0.01" contype="0" conaffinity="0" mass="0" />
+      </body>
+      <body name="chair_3" pos="-1.1 1.347111e-16 0" euler="0 0 3.141593">
+        <geom type="box" pos="0 0 0.4" size="0.21 0.215 0.035" material="wood" group="5" />
+        <geom type="capsule" size="0.035" material="darkwood" group="5" fromto="-0.14 -0.145 0.035 -0.09 -0.095 0.36" />
+        <geom type="capsule" size="0.035" material="darkwood" group="5" fromto="-0.14 0.145 0.035 -0.09 0.095 0.36" />
+        <geom type="capsule" size="0.035" material="darkwood" group="5" fromto="0.14 -0.145 0.035 0.09 -0.095 0.36" />
+        <geom type="capsule" size="0.035" material="darkwood" group="5" fromto="0.14 0.145 0.035 0.09 0.095 0.36" />
+        <geom type="mesh" pos="0 0 0.47" material="moss" group="5" mesh="padded_5" euler="0 0 0" />
+        <geom type="capsule" size="0.023" material="wood" group="5" fromto="0.17 -0.18 0.43 0.21 -0.18 0.88" />
+        <geom type="capsule" size="0.023" material="wood" group="5" fromto="0.17 0.18 0.43 0.21 0.18 0.88" />
+        <geom type="mesh" pos="0.2 0 0.78" material="wood" group="5" mesh="padded_6" euler="0 0 0" />
+      </body>
+      <body name="setting_3" pos="-0.61 7.470345e-17 0.82" euler="0 0 3.141593">
+        <geom type="cylinder" pos="0 0 0" size="0.132 0.0075" material="ivory" group="1" contype="0" conaffinity="0" mass="0" />
+        <geom type="cylinder" pos="0 0 0.05" size="0.076 0.038" material="ceramic" group="1" contype="0" conaffinity="0" mass="0" />
+        <geom type="cylinder" pos="0 0 0.091" size="0.062 0.002" material="blue" group="1" contype="0" conaffinity="0" mass="0" />
+        <geom type="capsule" size="0.005" material="coffee" group="1" fromto="-0.105 0.164 0.01 0.105 0.164 0.01" contype="0" conaffinity="0" mass="0" />
+        <geom type="capsule" size="0.005" material="coffee" group="1" fromto="-0.105 0.18 0.01 0.105 0.18 0.01" contype="0" conaffinity="0" mass="0" />
+      </body>
+      <body name="chair_4" pos="-0.55 -0.9526279 0" euler="0 0 4.18879">
+        <geom type="box" pos="0 0 0.4" size="0.21 0.215 0.035" material="wood" group="5" />
+        <geom type="capsule" size="0.035" material="darkwood" group="5" fromto="-0.14 -0.145 0.035 -0.09 -0.095 0.36" />
+        <geom type="capsule" size="0.035" material="darkwood" group="5" fromto="-0.14 0.145 0.035 -0.09 0.095 0.36" />
+        <geom type="capsule" size="0.035" material="darkwood" group="5" fromto="0.14 -0.145 0.035 0.09 -0.095 0.36" />
+        <geom type="capsule" size="0.035" material="darkwood" group="5" fromto="0.14 0.145 0.035 0.09 0.095 0.36" />
+        <geom type="mesh" pos="0 0 0.47" material="moss" group="5" mesh="padded_5" euler="0 0 0" />
+        <geom type="capsule" size="0.023" material="wood" group="5" fromto="0.17 -0.18 0.43 0.21 -0.18 0.88" />
+        <geom type="capsule" size="0.023" material="wood" group="5" fromto="0.17 0.18 0.43 0.21 0.18 0.88" />
+        <geom type="mesh" pos="0.2 0 0.78" material="wood" group="5" mesh="padded_6" euler="0 0 0" />
+      </body>
+      <body name="setting_4" pos="-0.305 -0.5282755 0.82" euler="0 0 4.18879">
+        <geom type="cylinder" pos="0 0 0" size="0.132 0.0075" material="ivory" group="1" contype="0" conaffinity="0" mass="0" />
+        <geom type="cylinder" pos="0 0 0.05" size="0.076 0.038" material="ceramic" group="1" contype="0" conaffinity="0" mass="0" />
+        <geom type="cylinder" pos="0 0 0.091" size="0.062 0.002" material="blue" group="1" contype="0" conaffinity="0" mass="0" />
+        <geom type="capsule" size="0.005" material="coffee" group="1" fromto="-0.105 0.164 0.01 0.105 0.164 0.01" contype="0" conaffinity="0" mass="0" />
+        <geom type="capsule" size="0.005" material="coffee" group="1" fromto="-0.105 0.18 0.01 0.105 0.18 0.01" contype="0" conaffinity="0" mass="0" />
+      </body>
+      <body name="chair_5" pos="0.55 -0.9526279 0" euler="0 0 5.235988">
+        <geom type="box" pos="0 0 0.4" size="0.21 0.215 0.035" material="wood" group="5" />
+        <geom type="capsule" size="0.035" material="darkwood" group="5" fromto="-0.14 -0.145 0.035 -0.09 -0.095 0.36" />
+        <geom type="capsule" size="0.035" material="darkwood" group="5" fromto="-0.14 0.145 0.035 -0.09 0.095 0.36" />
+        <geom type="capsule" size="0.035" material="darkwood" group="5" fromto="0.14 -0.145 0.035 0.09 -0.095 0.36" />
+        <geom type="capsule" size="0.035" material="darkwood" group="5" fromto="0.14 0.145 0.035 0.09 0.095 0.36" />
+        <geom type="mesh" pos="0 0 0.47" material="moss" group="5" mesh="padded_5" euler="0 0 0" />
+        <geom type="capsule" size="0.023" material="wood" group="5" fromto="0.17 -0.18 0.43 0.21 -0.18 0.88" />
+        <geom type="capsule" size="0.023" material="wood" group="5" fromto="0.17 0.18 0.43 0.21 0.18 0.88" />
+        <geom type="mesh" pos="0.2 0 0.78" material="wood" group="5" mesh="padded_6" euler="0 0 0" />
+      </body>
+      <body name="setting_5" pos="0.305 -0.5282755 0.82" euler="0 0 5.235988">
+        <geom type="cylinder" pos="0 0 0" size="0.132 0.0075" material="ivory" group="1" contype="0" conaffinity="0" mass="0" />
+        <geom type="cylinder" pos="0 0 0.05" size="0.076 0.038" material="ceramic" group="1" contype="0" conaffinity="0" mass="0" />
+        <geom type="cylinder" pos="0 0 0.091" size="0.062 0.002" material="blue" group="1" contype="0" conaffinity="0" mass="0" />
+        <geom type="capsule" size="0.005" material="coffee" group="1" fromto="-0.105 0.164 0.01 0.105 0.164 0.01" contype="0" conaffinity="0" mass="0" />
+        <geom type="capsule" size="0.005" material="coffee" group="1" fromto="-0.105 0.18 0.01 0.105 0.18 0.01" contype="0" conaffinity="0" mass="0" />
+      </body>
+    </body>
+    <body name="table_green" pos="0 -3.65 0.865" euler="0 0 0">
+      <geom type="cylinder" pos="0 0 0.0612" size="0.0646 0.0612" material="ceramic" group="5" />
+      <geom type="cylinder" pos="0 0 0.1224" size="0.068 0.0068" material="ivory" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="0 0 0.12988" size="0.0612 0.0017" material="coffee" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.00306" material="leaf" group="1" fromto="0 0 0.119 0.0918 0 0.2108" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="0.0918 0 0.2108" size="0.0306 0.00884 0.0816" material="leaf2" group="1" euler="0 0.7 0" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.00306" material="leaf" group="1" fromto="0 0 0.119 -0.05847254 0.05356168 0.22542" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="-0.05847254 0.05356168 0.22542" size="0.0306 0.00884 0.0816" material="leaf" group="1" euler="0 0.8262206 2.4" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.00306" material="leaf" group="1" fromto="0 0 0.119 0.004662016 -0.05307645 0.24004" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="0.004662016 -0.05307645 0.24004" size="0.0306 0.00884 0.0816" material="leaf" group="1" euler="0 0.8363946 4.8" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.00306" material="leaf" group="1" fromto="0 0 0.119 0.02291793 0.02989922 0.25466" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="0.02291793 0.02989922 0.25466" size="0.0306 0.00884 0.0816" material="leaf2" group="1" euler="0 0.721168 7.2" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.00306" material="leaf" group="1" fromto="0 0 0.119 -0.04610397 -0.008162136 0.26928" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="-0.04610397 -0.008162136 0.26928" size="0.0306 0.00884 0.0816" material="leaf" group="1" euler="0 0.5864796 9.6" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.00306" material="leaf" group="1" fromto="0 0 0.119 0.06102381 -0.0388026 0.2839" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="0.06102381 -0.0388026 0.2839" size="0.0306 0.00884 0.0816" material="leaf" group="1" euler="0 0.5561614 12" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.00306" material="leaf" group="1" fromto="0 0 0.119 -0.02356976 0.08760122 0.29852" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="-0.02356976 0.08760122 0.29852" size="0.0306 0.00884 0.0816" material="leaf2" group="1" euler="0 0.6580877 14.4" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.00306" material="leaf" group="1" fromto="0 0 0.119 -0.03920658 -0.07553741 0.31314" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="-0.03920658 -0.07553741 0.31314" size="0.0306 0.00884 0.0816" material="leaf" group="1" euler="0 0.798548 16.8" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.00306" material="leaf" group="1" fromto="0 0 0.119 0.05695658 0.02081944 0.32776" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="0.05695658 0.02081944 0.32776" size="0.0306 0.00884 0.0816" material="leaf" group="1" euler="0 0.8484037 19.2" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.00306" material="leaf" group="1" fromto="0 0 0.119 -0.03680993 0.01518035 0.34238" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="-0.03680993 0.01518035 0.34238" size="0.0306 0.00884 0.0816" material="leaf2" group="1" euler="0 0.7618178 21.6" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.00306" material="leaf" group="1" fromto="0 0 0.119 0.01772103 -0.03783258 0.357" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="0.01772103 -0.03783258 0.357" size="0.0306 0.00884 0.0816" material="leaf" group="1" euler="0 0.6183968 24" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.00306" material="leaf" group="1" fromto="0 0 0.119 0.01934479 0.06176169 0.37162" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="0.01934479 0.06176169 0.37162" size="0.0306 0.00884 0.0816" material="leaf" group="1" euler="0 0.5500015 26.4" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.00306" material="leaf" group="1" fromto="0 0 0.119 -0.07573231 -0.04393307 0.38624" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="-0.07573231 -0.04393307 0.38624" size="0.0306 0.00884 0.0816" material="leaf2" group="1" euler="0 0.6195141 28.8" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.00306" material="leaf" group="1" fromto="0 0 0.119 0.08720926 -0.01912901 0.40086" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="0.08720926 -0.01912901 0.40086" size="0.0306 0.00884 0.0816" material="leaf" group="1" euler="0 0.7630251 31.2" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.00306" material="leaf" group="1" fromto="0 0 0.119 -0.03932118 0.05586918 0.41548" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="-0.03932118 0.05586918 0.41548" size="0.0306 0.00884 0.0816" material="leaf" group="1" euler="0 0.8485911 33.6" contype="0" conaffinity="0" mass="0" />
+    </body>
+    <body name="dining_lamp" pos="0 -3.65 2.16" euler="0 0 0">
+      <geom type="capsule" size="0.012" material="charcoal" group="1" fromto="0 0 0.22 0 0 0.74" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="0 0 0" size="0.29 0.29 0.26" material="paper" group="1" euler="0 0 0" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="0 0 -0.195" size="0.1931398 0.0045" material="flax" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="0 0 -0.13" size="0.2528794 0.0045" material="flax" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="0 0 -0.065" size="0.2827278 0.0045" material="flax" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="0 0 0" size="0.292 0.0045" material="flax" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="0 0 0.065" size="0.2827278 0.0045" material="flax" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="0 0 0.13" size="0.2528794 0.0045" material="flax" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="0 0 0.195" size="0.1931398 0.0045" material="flax" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="0 0 -0.255" size="0.104 0.02" material="darkwood" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="0 0 0.255" size="0.104 0.02" material="darkwood" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="0 0 -0.36" size="0.014 0.095" material="rust" group="1" contype="0" conaffinity="0" mass="0" />
+    </body>
+    <body name="kitchen" pos="3.56 -6.33 0" euler="0 0 0">
+      <geom type="box" pos="0 0 0.43" size="1.825 0.34 0.43" material="wood" group="5" />
+      <geom type="box" pos="0 0.02 0.894" size="1.89 0.375 0.036" material="marble" group="5" />
+      <geom type="box" pos="0 -0.344 1.28" size="1.86 0.022 0.38" material="marble" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-1.53 0.35 0.463" size="0.2465 0.015 0.3755" material="tea" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-1.53 0.38 0.73" size="0.115 0.011 0.0095" material="brass" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-1.53 -0.126 2.05" size="0.25 0.215 0.44" material="ivory" group="5" />
+      <geom type="box" pos="-1.53 0.104 1.7" size="0.075 0.01 0.009" material="brass" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-1.02 0.35 0.463" size="0.2465 0.015 0.3755" material="tea" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-1.02 0.38 0.73" size="0.115 0.011 0.0095" material="brass" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-1.02 -0.126 2.05" size="0.25 0.215 0.44" material="ivory" group="5" />
+      <geom type="box" pos="-1.02 0.104 1.7" size="0.075 0.01 0.009" material="brass" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-0.51 0.35 0.463" size="0.2465 0.015 0.3755" material="tea" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-0.51 0.38 0.73" size="0.115 0.011 0.0095" material="brass" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-0.51 -0.126 2.05" size="0.25 0.215 0.44" material="ivory" group="5" />
+      <geom type="box" pos="-0.51 0.104 1.7" size="0.075 0.01 0.009" material="brass" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="0 0.35 0.463" size="0.2465 0.015 0.3755" material="tea" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="0 0.38 0.73" size="0.115 0.011 0.0095" material="brass" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="0 -0.126 2.05" size="0.25 0.215 0.44" material="ivory" group="5" />
+      <geom type="box" pos="0 0.104 1.7" size="0.075 0.01 0.009" material="brass" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="0.51 0.35 0.463" size="0.2465 0.015 0.3755" material="tea" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="0.51 0.38 0.73" size="0.115 0.011 0.0095" material="brass" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="1.02 0.35 0.463" size="0.2465 0.015 0.3755" material="tea" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="1.02 0.38 0.73" size="0.115 0.011 0.0095" material="brass" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="1.53 0.35 0.463" size="0.2465 0.015 0.3755" material="tea" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="1.53 0.38 0.73" size="0.115 0.011 0.0095" material="brass" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="1.53 -0.126 2.05" size="0.25 0.215 0.44" material="ivory" group="5" />
+      <geom type="box" pos="1.53 0.104 1.7" size="0.075 0.01 0.009" material="brass" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="0.755 -0.05 1.8" size="0.5 0.28 0.085" material="smoke" group="5" />
+      <geom type="box" pos="0.755 -0.14 2.2" size="0.23 0.19 0.39" material="steel" group="5" />
+      <geom type="box" pos="0.755 0 0.95" size="0.455 0.285 0.0195" material="ink" group="5" />
+      <geom type="cylinder" pos="0.55 0 0.982" size="0.155 0.0175" material="charcoal" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="0.55 0 1.006" size="0.126 0.007" material="smoke" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="0.96 0 0.982" size="0.155 0.0175" material="charcoal" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="0.96 0 1.006" size="0.126 0.007" material="smoke" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-0.87 0 0.937" size="0.39 0.225 0.009" material="steel" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-0.87 0 0.948" size="0.345 0.185 0.005" material="smoke" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.02" material="steel" group="1" fromto="-0.87 -0.21 0.94 -0.87 -0.21 1.3" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.02" material="steel" group="1" fromto="-0.87 -0.21 1.3 -0.87 0.02 1.3" contype="0" conaffinity="0" mass="0" />
+    </body>
+    <body name="fridge" pos="5.04 -4.76 0" euler="0 0 0">
+      <geom type="box" pos="0 0 0.98" size="0.395 0.545 0.975" material="smoke" group="5" />
+      <geom type="box" pos="-0.43 -0.267 1.24" size="0.0475 0.26 0.697" material="silver" group="5" />
+      <geom type="box" pos="-0.51 -0.053 1.19" size="0.025 0.0125 0.36" material="smoke" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-0.43 0.267 1.24" size="0.0475 0.26 0.697" material="silver" group="5" />
+      <geom type="box" pos="-0.51 0.053 1.19" size="0.025 0.0125 0.36" material="smoke" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-0.43 0 0.286" size="0.046 0.53 0.235" material="steel" group="5" />
+      <geom type="box" pos="-0.482 0.28 1.54" size="0.0065 0.102 0.12" material="ink" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-0.49 0.28 1.58" size="0.004 0.051 0.006" material="window" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-0.49 0.28 1.54" size="0.004 0.051 0.006" material="window" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-0.49 0.28 1.5" size="0.004 0.051 0.006" material="window" group="1" contype="0" conaffinity="0" mass="0" />
+    </body>
+    <body name="kitchen_plant" pos="4.95 -3.39 0" euler="0 0 0">
+      <geom type="cylinder" pos="0 0 0.153" size="0.1615 0.153" material="ceramic" group="5" />
+      <geom type="cylinder" pos="0 0 0.306" size="0.17 0.017" material="ivory" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="0 0 0.3247" size="0.153 0.00425" material="coffee" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.00765" material="leaf" group="1" fromto="0 0 0.2975 0.2295 0 0.527" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="0.2295 0 0.527" size="0.0765 0.0221 0.204" material="leaf2" group="1" euler="0 0.7 0" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.00765" material="leaf" group="1" fromto="0 0 0.2975 -0.1461813 0.1339042 0.56355" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="-0.1461813 0.1339042 0.56355" size="0.0765 0.0221 0.204" material="leaf" group="1" euler="0 0.8262206 2.4" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.00765" material="leaf" group="1" fromto="0 0 0.2975 0.01165504 -0.1326911 0.6001" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="0.01165504 -0.1326911 0.6001" size="0.0765 0.0221 0.204" material="leaf" group="1" euler="0 0.8363946 4.8" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.00765" material="leaf" group="1" fromto="0 0 0.2975 0.05729484 0.07474804 0.63665" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="0.05729484 0.07474804 0.63665" size="0.0765 0.0221 0.204" material="leaf2" group="1" euler="0 0.721168 7.2" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.00765" material="leaf" group="1" fromto="0 0 0.2975 -0.1152599 -0.02040534 0.6732" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="-0.1152599 -0.02040534 0.6732" size="0.0765 0.0221 0.204" material="leaf" group="1" euler="0 0.5864796 9.6" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.00765" material="leaf" group="1" fromto="0 0 0.2975 0.1525595 -0.0970065 0.70975" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="0.1525595 -0.0970065 0.70975" size="0.0765 0.0221 0.204" material="leaf" group="1" euler="0 0.5561614 12" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.00765" material="leaf" group="1" fromto="0 0 0.2975 -0.05892439 0.2190031 0.7463" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="-0.05892439 0.2190031 0.7463" size="0.0765 0.0221 0.204" material="leaf2" group="1" euler="0 0.6580877 14.4" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.00765" material="leaf" group="1" fromto="0 0 0.2975 -0.09801644 -0.1888435 0.78285" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="-0.09801644 -0.1888435 0.78285" size="0.0765 0.0221 0.204" material="leaf" group="1" euler="0 0.798548 16.8" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.00765" material="leaf" group="1" fromto="0 0 0.2975 0.1423914 0.0520486 0.8194" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="0.1423914 0.0520486 0.8194" size="0.0765 0.0221 0.204" material="leaf" group="1" euler="0 0.8484037 19.2" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.00765" material="leaf" group="1" fromto="0 0 0.2975 -0.09202483 0.03795087 0.85595" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="-0.09202483 0.03795087 0.85595" size="0.0765 0.0221 0.204" material="leaf2" group="1" euler="0 0.7618178 21.6" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.00765" material="leaf" group="1" fromto="0 0 0.2975 0.04430259 -0.09458144 0.8925" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="0.04430259 -0.09458144 0.8925" size="0.0765 0.0221 0.204" material="leaf" group="1" euler="0 0.6183968 24" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.00765" material="leaf" group="1" fromto="0 0 0.2975 0.04836196 0.1544042 0.92905" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="0.04836196 0.1544042 0.92905" size="0.0765 0.0221 0.204" material="leaf" group="1" euler="0 0.5500015 26.4" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.00765" material="leaf" group="1" fromto="0 0 0.2975 -0.1893308 -0.1098327 0.9656" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="-0.1893308 -0.1098327 0.9656" size="0.0765 0.0221 0.204" material="leaf2" group="1" euler="0 0.6195141 28.8" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.00765" material="leaf" group="1" fromto="0 0 0.2975 0.2180231 -0.04782253 1.00215" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="0.2180231 -0.04782253 1.00215" size="0.0765 0.0221 0.204" material="leaf" group="1" euler="0 0.7630251 31.2" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.00765" material="leaf" group="1" fromto="0 0 0.2975 -0.09830295 0.1396729 1.0387" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="-0.09830295 0.1396729 1.0387" size="0.0765 0.0221 0.204" material="leaf" group="1" euler="0 0.8485911 33.6" contype="0" conaffinity="0" mass="0" />
+    </body>
+    <body name="master_bed" pos="13.07 3.58 0" euler="0 0 0">
+      <geom type="box" pos="0 0 0.2" size="1.24 1.095 0.185" material="wood" group="5" />
+      <geom type="box" pos="1.26 0 0.74" size="0.08 1.23 0.73" material="wood" group="5" />
+      <geom type="mesh" pos="1.13 -0.549 0.99" material="moss" group="5" mesh="padded_7" euler="0 0 0" />
+      <geom type="mesh" pos="0.81 -0.52 0.79" material="cotton" group="5" mesh="padded_8" euler="0 0.15 0" />
+      <geom type="mesh" pos="1.13 0.549 0.99" material="moss" group="5" mesh="padded_7" euler="0 0 0" />
+      <geom type="mesh" pos="0.81 0.52 0.79" material="cotton" group="5" mesh="padded_8" euler="0 0.15 0" />
+      <geom type="mesh" pos="0 0 0.497" material="cotton" group="5" mesh="padded_9" euler="0 0 0" />
+      <geom type="mesh" pos="-0.35 0 0.635" material="moss" group="5" mesh="padded_10" euler="0 0 0" />
+      <geom type="mesh" pos="0.47 0 0.712" material="sand" group="5" mesh="padded_11" euler="0 0 0" />
+      <geom type="mesh" pos="-0.88 0 0.73" material="ochre" group="5" mesh="padded_12" euler="0 0 0" />
+    </body>
+    <body name="master_night_-1" pos="13.92 1.91 0" euler="0 0 0">
+      <geom type="box" pos="0 0 0.055" size="0.215 0.275 0.055" material="darkwood" group="5" />
+      <geom type="box" pos="0 0 0.355" size="0.27 0.325 0.255" material="wood" group="5" />
+      <geom type="box" pos="-0.28 0 0.355" size="0.0125 0.319 0.2375" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-0.304 0 0.4026" size="0.011 0.07 0.0075" material="brass" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="0 0 0.61" size="0.29 0.345 0.02" material="wood" group="5" />
+      <geom type="cylinder" pos="0 0 0.665" size="0.145 0.023" material="brass" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="0 0 0.83" size="0.039 0.16" material="brass" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="0 0 1.08" size="0.177 0.1325" material="paper" group="1" contype="0" conaffinity="0" mass="0" />
+    </body>
+    <body name="master_night_1" pos="13.92 5.25 0" euler="0 0 0">
+      <geom type="box" pos="0 0 0.055" size="0.215 0.275 0.055" material="darkwood" group="5" />
+      <geom type="box" pos="0 0 0.355" size="0.27 0.325 0.255" material="wood" group="5" />
+      <geom type="box" pos="-0.28 0 0.355" size="0.0125 0.319 0.2375" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-0.304 0 0.4026" size="0.011 0.07 0.0075" material="brass" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="0 0 0.61" size="0.29 0.345 0.02" material="wood" group="5" />
+      <geom type="cylinder" pos="0 0 0.665" size="0.145 0.023" material="brass" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="0 0 0.83" size="0.039 0.16" material="brass" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="0 0 1.08" size="0.177 0.1325" material="paper" group="1" contype="0" conaffinity="0" mass="0" />
+    </body>
+    <geom type="box" pos="14.44 3.58 2.04" size="0.03 0.9 0.475" material="darkwood" group="1" contype="0" conaffinity="0" mass="0" />
+    <geom type="box" pos="14.405 3.58 2.04" size="0.01 0.86 0.435" material="brass" group="1" contype="0" conaffinity="0" mass="0" />
+    <geom type="mesh" pos="14.38 3.58 2.04" material="painting" group="1" mesh="scroll_166" contype="0" conaffinity="0" mass="0" />
+    <body name="master_wardrobe" pos="6.08 4.88 0" euler="0 0 3.141593">
+      <geom type="box" pos="0 0 0.055" size="0.215 1.61 0.055" material="darkwood" group="5" />
+      <geom type="box" pos="0 0 1.325" size="0.27 1.66 1.225" material="wood" group="5" />
+      <geom type="box" pos="-0.28 -1.383333 1.325" size="0.0125 0.2706667 1.2075" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-0.304 -1.383333 1.683" size="0.011 0.07 0.0075" material="brass" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-0.28 -0.83 1.325" size="0.0125 0.2706667 1.2075" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-0.304 -0.83 1.683" size="0.011 0.07 0.0075" material="brass" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-0.28 -0.2766667 1.325" size="0.0125 0.2706667 1.2075" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-0.304 -0.2766667 1.683" size="0.011 0.07 0.0075" material="brass" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-0.28 0.2766667 1.325" size="0.0125 0.2706667 1.2075" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-0.304 0.2766667 1.683" size="0.011 0.07 0.0075" material="brass" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-0.28 0.83 1.325" size="0.0125 0.2706667 1.2075" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-0.304 0.83 1.683" size="0.011 0.07 0.0075" material="brass" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-0.28 1.383333 1.325" size="0.0125 0.2706667 1.2075" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-0.304 1.383333 1.683" size="0.011 0.07 0.0075" material="brass" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="0 0 2.55" size="0.29 1.68 0.02" material="wood" group="5" />
+    </body>
+    <body name="master_desk" pos="10.75 0.53 0" euler="0 0 0">
+      <geom type="box" pos="0 0 0.755" size="1.16 0.4 0.035" material="wood" group="5" />
+      <geom type="capsule" size="0.035" material="darkwood" group="5" fromto="-1.09 -0.33 0.035 -1.04 -0.28 0.715" />
+      <geom type="capsule" size="0.035" material="darkwood" group="5" fromto="-1.09 0.33 0.035 -1.04 0.28 0.715" />
+      <geom type="capsule" size="0.035" material="darkwood" group="5" fromto="1.09 -0.33 0.035 1.04 -0.28 0.715" />
+      <geom type="capsule" size="0.035" material="darkwood" group="5" fromto="1.09 0.33 0.035 1.04 0.28 0.715" />
+      <geom type="box" pos="-0.88 0 0.93" size="0.028 0.16 0.13" material="rust" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-0.815 0 0.95" size="0.028 0.16 0.15" material="jade" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-0.75 0 0.97" size="0.028 0.16 0.17" material="ivory" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-0.685 0 0.93" size="0.028 0.16 0.13" material="denim" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-0.62 0 0.95" size="0.028 0.16 0.15" material="rust" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-0.555 0 0.97" size="0.028 0.16 0.17" material="jade" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-0.49 0 0.93" size="0.028 0.16 0.13" material="ivory" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-0.425 0 0.95" size="0.028 0.16 0.15" material="denim" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="0.16 0 0.94" size="0.026 0.02 0.14" material="smoke" group="5" />
+      <geom type="box" pos="0.16 0 1.21" size="0.385 0.026 0.225" material="charcoal" group="5" />
+      <geom type="box" pos="0.16 0.03 1.21" size="0.365 0.007 0.204" material="ink" group="1" contype="0" conaffinity="0" mass="0" />
+    </body>
+    <geom type="cylinder" pos="10.87 1.26 0.24" size="0.224 0.235" material="wood" group="5" />
+    <geom type="cylinder" pos="10.87 1.26 0.51" size="0.24 0.045" material="moss" group="5" />
+    <body name="master_green" pos="13.78 6.16 0" euler="0 0 0">
+      <geom type="cylinder" pos="0 0 0.1584" size="0.1672 0.1584" material="ceramic" group="5" />
+      <geom type="cylinder" pos="0 0 0.3168" size="0.176 0.0176" material="ivory" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="0 0 0.33616" size="0.1584 0.0044" material="coffee" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.00792" material="leaf" group="1" fromto="0 0 0.308 0.2376 0 0.5456" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="0.2376 0 0.5456" size="0.0792 0.02288 0.2112" material="leaf2" group="1" euler="0 0.7 0" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.00792" material="leaf" group="1" fromto="0 0 0.308 -0.1513407 0.1386302 0.58344" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="-0.1513407 0.1386302 0.58344" size="0.0792 0.02288 0.2112" material="leaf" group="1" euler="0 0.8262206 2.4" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.00792" material="leaf" group="1" fromto="0 0 0.308 0.0120664 -0.1373743 0.62128" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="0.0120664 -0.1373743 0.62128" size="0.0792 0.02288 0.2112" material="leaf" group="1" euler="0 0.8363946 4.8" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.00792" material="leaf" group="1" fromto="0 0 0.308 0.05931701 0.07738621 0.65912" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="0.05931701 0.07738621 0.65912" size="0.0792 0.02288 0.2112" material="leaf2" group="1" euler="0 0.721168 7.2" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.00792" material="leaf" group="1" fromto="0 0 0.308 -0.1193279 -0.02112553 0.69696" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="-0.1193279 -0.02112553 0.69696" size="0.0792 0.02288 0.2112" material="leaf" group="1" euler="0 0.5864796 9.6" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.00792" material="leaf" group="1" fromto="0 0 0.308 0.157944 -0.1004303 0.7348" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="0.157944 -0.1004303 0.7348" size="0.0792 0.02288 0.2112" material="leaf" group="1" euler="0 0.5561614 12" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.00792" material="leaf" group="1" fromto="0 0 0.308 -0.06100407 0.2267326 0.77264" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="-0.06100407 0.2267326 0.77264" size="0.0792 0.02288 0.2112" material="leaf2" group="1" euler="0 0.6580877 14.4" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.00792" material="leaf" group="1" fromto="0 0 0.308 -0.1014758 -0.1955086 0.81048" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="-0.1014758 -0.1955086 0.81048" size="0.0792 0.02288 0.2112" material="leaf" group="1" euler="0 0.798548 16.8" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.00792" material="leaf" group="1" fromto="0 0 0.308 0.147417 0.05388561 0.84832" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="0.147417 0.05388561 0.84832" size="0.0792 0.02288 0.2112" material="leaf" group="1" euler="0 0.8484037 19.2" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.00792" material="leaf" group="1" fromto="0 0 0.308 -0.09527276 0.03929031 0.88616" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="-0.09527276 0.03929031 0.88616" size="0.0792 0.02288 0.2112" material="leaf2" group="1" euler="0 0.7618178 21.6" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.00792" material="leaf" group="1" fromto="0 0 0.308 0.04586621 -0.09791961 0.924" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="0.04586621 -0.09791961 0.924" size="0.0792 0.02288 0.2112" material="leaf" group="1" euler="0 0.6183968 24" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.00792" material="leaf" group="1" fromto="0 0 0.308 0.05006886 0.1598538 0.96184" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="0.05006886 0.1598538 0.96184" size="0.0792 0.02288 0.2112" material="leaf" group="1" euler="0 0.5500015 26.4" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.00792" material="leaf" group="1" fromto="0 0 0.308 -0.196013 -0.1137091 0.99968" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="-0.196013 -0.1137091 0.99968" size="0.0792 0.02288 0.2112" material="leaf2" group="1" euler="0 0.6195141 28.8" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.00792" material="leaf" group="1" fromto="0 0 0.308 0.2257181 -0.04951039 1.03752" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="0.2257181 -0.04951039 1.03752" size="0.0792 0.02288 0.2112" material="leaf" group="1" euler="0 0.7630251 31.2" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.00792" material="leaf" group="1" fromto="0 0 0.308 -0.1017725 0.1446026 1.07536" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="-0.1017725 0.1446026 1.07536" size="0.0792 0.02288 0.2112" material="leaf" group="1" euler="0 0.8485911 33.6" contype="0" conaffinity="0" mass="0" />
+    </body>
+    <body name="master_lamp" pos="10.1 3.68 2.46" euler="0 0 0">
+      <geom type="capsule" size="0.012" material="charcoal" group="1" fromto="0 0 0.22 0 0 0.44" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="0 0 0" size="0.29 0.29 0.26" material="paper" group="1" euler="0 0 0" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="0 0 -0.195" size="0.1931398 0.0045" material="flax" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="0 0 -0.13" size="0.2528794 0.0045" material="flax" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="0 0 -0.065" size="0.2827278 0.0045" material="flax" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="0 0 0" size="0.292 0.0045" material="flax" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="0 0 0.065" size="0.2827278 0.0045" material="flax" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="0 0 0.13" size="0.2528794 0.0045" material="flax" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="0 0 0.195" size="0.1931398 0.0045" material="flax" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="0 0 -0.255" size="0.104 0.02" material="darkwood" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="0 0 0.255" size="0.104 0.02" material="darkwood" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="0 0 -0.36" size="0.014 0.095" material="rust" group="1" contype="0" conaffinity="0" mass="0" />
+    </body>
+    <body name="guest_bed" pos="13.07 -3.58 0" euler="0 0 0">
+      <geom type="box" pos="0 0 0.2" size="1.24 1.095 0.185" material="wood" group="5" />
+      <geom type="box" pos="1.26 0 0.74" size="0.08 1.23 0.73" material="wood" group="5" />
+      <geom type="mesh" pos="1.13 -0.549 0.99" material="denim" group="5" mesh="padded_7" euler="0 0 0" />
+      <geom type="mesh" pos="0.81 -0.52 0.79" material="cotton" group="5" mesh="padded_8" euler="0 0.15 0" />
+      <geom type="mesh" pos="1.13 0.549 0.99" material="denim" group="5" mesh="padded_7" euler="0 0 0" />
+      <geom type="mesh" pos="0.81 0.52 0.79" material="cotton" group="5" mesh="padded_8" euler="0 0.15 0" />
+      <geom type="mesh" pos="0 0 0.497" material="cotton" group="5" mesh="padded_9" euler="0 0 0" />
+      <geom type="mesh" pos="-0.35 0 0.635" material="denim" group="5" mesh="padded_10" euler="0 0 0" />
+      <geom type="mesh" pos="0.47 0 0.712" material="sand" group="5" mesh="padded_11" euler="0 0 0" />
+      <geom type="mesh" pos="-0.88 0 0.73" material="rose" group="5" mesh="padded_12" euler="0 0 0" />
+    </body>
+    <body name="guest_night_-1" pos="13.92 -5.25 0" euler="0 0 0">
+      <geom type="box" pos="0 0 0.055" size="0.215 0.275 0.055" material="darkwood" group="5" />
+      <geom type="box" pos="0 0 0.355" size="0.27 0.325 0.255" material="wood" group="5" />
+      <geom type="box" pos="-0.28 0 0.355" size="0.0125 0.319 0.2375" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-0.304 0 0.4026" size="0.011 0.07 0.0075" material="brass" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="0 0 0.61" size="0.29 0.345 0.02" material="wood" group="5" />
+      <geom type="cylinder" pos="0 0 0.665" size="0.145 0.023" material="brass" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="0 0 0.83" size="0.039 0.16" material="brass" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="0 0 1.08" size="0.177 0.1325" material="paper" group="1" contype="0" conaffinity="0" mass="0" />
+    </body>
+    <body name="guest_night_1" pos="13.92 -1.91 0" euler="0 0 0">
+      <geom type="box" pos="0 0 0.055" size="0.215 0.275 0.055" material="darkwood" group="5" />
+      <geom type="box" pos="0 0 0.355" size="0.27 0.325 0.255" material="wood" group="5" />
+      <geom type="box" pos="-0.28 0 0.355" size="0.0125 0.319 0.2375" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-0.304 0 0.4026" size="0.011 0.07 0.0075" material="brass" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="0 0 0.61" size="0.29 0.345 0.02" material="wood" group="5" />
+      <geom type="cylinder" pos="0 0 0.665" size="0.145 0.023" material="brass" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="0 0 0.83" size="0.039 0.16" material="brass" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="0 0 1.08" size="0.177 0.1325" material="paper" group="1" contype="0" conaffinity="0" mass="0" />
+    </body>
+    <geom type="box" pos="14.44 -3.58 2.04" size="0.03 0.9 0.475" material="darkwood" group="1" contype="0" conaffinity="0" mass="0" />
+    <geom type="box" pos="14.405 -3.58 2.04" size="0.01 0.86 0.435" material="brass" group="1" contype="0" conaffinity="0" mass="0" />
+    <geom type="mesh" pos="14.38 -3.58 2.04" material="painting" group="1" mesh="scroll_166" contype="0" conaffinity="0" mass="0" />
+    <body name="guest_wardrobe" pos="6.08 -4.88 0" euler="0 0 3.141593">
+      <geom type="box" pos="0 0 0.055" size="0.215 1.61 0.055" material="darkwood" group="5" />
+      <geom type="box" pos="0 0 1.325" size="0.27 1.66 1.225" material="wood" group="5" />
+      <geom type="box" pos="-0.28 -1.383333 1.325" size="0.0125 0.2706667 1.2075" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-0.304 -1.383333 1.683" size="0.011 0.07 0.0075" material="brass" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-0.28 -0.83 1.325" size="0.0125 0.2706667 1.2075" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-0.304 -0.83 1.683" size="0.011 0.07 0.0075" material="brass" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-0.28 -0.2766667 1.325" size="0.0125 0.2706667 1.2075" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-0.304 -0.2766667 1.683" size="0.011 0.07 0.0075" material="brass" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-0.28 0.2766667 1.325" size="0.0125 0.2706667 1.2075" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-0.304 0.2766667 1.683" size="0.011 0.07 0.0075" material="brass" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-0.28 0.83 1.325" size="0.0125 0.2706667 1.2075" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-0.304 0.83 1.683" size="0.011 0.07 0.0075" material="brass" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-0.28 1.383333 1.325" size="0.0125 0.2706667 1.2075" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-0.304 1.383333 1.683" size="0.011 0.07 0.0075" material="brass" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="0 0 2.55" size="0.29 1.68 0.02" material="wood" group="5" />
+    </body>
+    <body name="guest_desk" pos="10.75 -0.53 0" euler="0 0 0">
+      <geom type="box" pos="0 0 0.755" size="1.16 0.4 0.035" material="wood" group="5" />
+      <geom type="capsule" size="0.035" material="darkwood" group="5" fromto="-1.09 -0.33 0.035 -1.04 -0.28 0.715" />
+      <geom type="capsule" size="0.035" material="darkwood" group="5" fromto="-1.09 0.33 0.035 -1.04 0.28 0.715" />
+      <geom type="capsule" size="0.035" material="darkwood" group="5" fromto="1.09 -0.33 0.035 1.04 -0.28 0.715" />
+      <geom type="capsule" size="0.035" material="darkwood" group="5" fromto="1.09 0.33 0.035 1.04 0.28 0.715" />
+      <geom type="box" pos="-0.88 0 0.93" size="0.028 0.16 0.13" material="rust" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-0.815 0 0.95" size="0.028 0.16 0.15" material="jade" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-0.75 0 0.97" size="0.028 0.16 0.17" material="ivory" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-0.685 0 0.93" size="0.028 0.16 0.13" material="denim" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-0.62 0 0.95" size="0.028 0.16 0.15" material="rust" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-0.555 0 0.97" size="0.028 0.16 0.17" material="jade" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-0.49 0 0.93" size="0.028 0.16 0.13" material="ivory" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-0.425 0 0.95" size="0.028 0.16 0.15" material="denim" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="0.16 0 0.94" size="0.026 0.02 0.14" material="smoke" group="5" />
+      <geom type="box" pos="0.16 0 1.21" size="0.385 0.026 0.225" material="charcoal" group="5" />
+      <geom type="box" pos="0.16 -0.03 1.21" size="0.365 0.007 0.204" material="ink" group="1" contype="0" conaffinity="0" mass="0" />
+    </body>
+    <geom type="cylinder" pos="10.87 -1.26 0.24" size="0.224 0.235" material="wood" group="5" />
+    <geom type="cylinder" pos="10.87 -1.26 0.51" size="0.24 0.045" material="denim" group="5" />
+    <body name="guest_green" pos="13.78 -6.16 0" euler="0 0 0">
+      <geom type="cylinder" pos="0 0 0.1584" size="0.1672 0.1584" material="ceramic" group="5" />
+      <geom type="cylinder" pos="0 0 0.3168" size="0.176 0.0176" material="ivory" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="0 0 0.33616" size="0.1584 0.0044" material="coffee" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.00792" material="leaf" group="1" fromto="0 0 0.308 0.2376 0 0.5456" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="0.2376 0 0.5456" size="0.0792 0.02288 0.2112" material="leaf2" group="1" euler="0 0.7 0" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.00792" material="leaf" group="1" fromto="0 0 0.308 -0.1513407 0.1386302 0.58344" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="-0.1513407 0.1386302 0.58344" size="0.0792 0.02288 0.2112" material="leaf" group="1" euler="0 0.8262206 2.4" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.00792" material="leaf" group="1" fromto="0 0 0.308 0.0120664 -0.1373743 0.62128" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="0.0120664 -0.1373743 0.62128" size="0.0792 0.02288 0.2112" material="leaf" group="1" euler="0 0.8363946 4.8" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.00792" material="leaf" group="1" fromto="0 0 0.308 0.05931701 0.07738621 0.65912" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="0.05931701 0.07738621 0.65912" size="0.0792 0.02288 0.2112" material="leaf2" group="1" euler="0 0.721168 7.2" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.00792" material="leaf" group="1" fromto="0 0 0.308 -0.1193279 -0.02112553 0.69696" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="-0.1193279 -0.02112553 0.69696" size="0.0792 0.02288 0.2112" material="leaf" group="1" euler="0 0.5864796 9.6" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.00792" material="leaf" group="1" fromto="0 0 0.308 0.157944 -0.1004303 0.7348" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="0.157944 -0.1004303 0.7348" size="0.0792 0.02288 0.2112" material="leaf" group="1" euler="0 0.5561614 12" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.00792" material="leaf" group="1" fromto="0 0 0.308 -0.06100407 0.2267326 0.77264" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="-0.06100407 0.2267326 0.77264" size="0.0792 0.02288 0.2112" material="leaf2" group="1" euler="0 0.6580877 14.4" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.00792" material="leaf" group="1" fromto="0 0 0.308 -0.1014758 -0.1955086 0.81048" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="-0.1014758 -0.1955086 0.81048" size="0.0792 0.02288 0.2112" material="leaf" group="1" euler="0 0.798548 16.8" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.00792" material="leaf" group="1" fromto="0 0 0.308 0.147417 0.05388561 0.84832" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="0.147417 0.05388561 0.84832" size="0.0792 0.02288 0.2112" material="leaf" group="1" euler="0 0.8484037 19.2" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.00792" material="leaf" group="1" fromto="0 0 0.308 -0.09527276 0.03929031 0.88616" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="-0.09527276 0.03929031 0.88616" size="0.0792 0.02288 0.2112" material="leaf2" group="1" euler="0 0.7618178 21.6" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.00792" material="leaf" group="1" fromto="0 0 0.308 0.04586621 -0.09791961 0.924" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="0.04586621 -0.09791961 0.924" size="0.0792 0.02288 0.2112" material="leaf" group="1" euler="0 0.6183968 24" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.00792" material="leaf" group="1" fromto="0 0 0.308 0.05006886 0.1598538 0.96184" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="0.05006886 0.1598538 0.96184" size="0.0792 0.02288 0.2112" material="leaf" group="1" euler="0 0.5500015 26.4" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.00792" material="leaf" group="1" fromto="0 0 0.308 -0.196013 -0.1137091 0.99968" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="-0.196013 -0.1137091 0.99968" size="0.0792 0.02288 0.2112" material="leaf2" group="1" euler="0 0.6195141 28.8" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.00792" material="leaf" group="1" fromto="0 0 0.308 0.2257181 -0.04951039 1.03752" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="0.2257181 -0.04951039 1.03752" size="0.0792 0.02288 0.2112" material="leaf" group="1" euler="0 0.7630251 31.2" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.00792" material="leaf" group="1" fromto="0 0 0.308 -0.1017725 0.1446026 1.07536" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="-0.1017725 0.1446026 1.07536" size="0.0792 0.02288 0.2112" material="leaf" group="1" euler="0 0.8485911 33.6" contype="0" conaffinity="0" mass="0" />
+    </body>
+    <body name="guest_lamp" pos="10.1 -3.68 2.46" euler="0 0 0">
+      <geom type="capsule" size="0.012" material="charcoal" group="1" fromto="0 0 0.22 0 0 0.44" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="0 0 0" size="0.29 0.29 0.26" material="paper" group="1" euler="0 0 0" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="0 0 -0.195" size="0.1931398 0.0045" material="flax" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="0 0 -0.13" size="0.2528794 0.0045" material="flax" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="0 0 -0.065" size="0.2827278 0.0045" material="flax" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="0 0 0" size="0.292 0.0045" material="flax" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="0 0 0.065" size="0.2827278 0.0045" material="flax" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="0 0 0.13" size="0.2528794 0.0045" material="flax" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="0 0 0.195" size="0.1931398 0.0045" material="flax" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="0 0 -0.255" size="0.104 0.02" material="darkwood" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="0 0 0.255" size="0.104 0.02" material="darkwood" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="0 0 -0.36" size="0.014 0.095" material="rust" group="1" contype="0" conaffinity="0" mass="0" />
+    </body>
+    <body name="entry_shoes" pos="-3.27 1.93 0" euler="0 0 3.141593">
+      <geom type="box" pos="0 0 0.055" size="0.215 1.62 0.055" material="darkwood" group="5" />
+      <geom type="box" pos="0 0 0.6" size="0.27 1.67 0.5" material="wood" group="5" />
+      <geom type="box" pos="-0.28 -1.391667 0.6" size="0.0125 0.2723333 0.4825" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-0.304 -1.391667 0.726" size="0.011 0.07 0.0075" material="brass" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-0.28 -0.835 0.6" size="0.0125 0.2723333 0.4825" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-0.304 -0.835 0.726" size="0.011 0.07 0.0075" material="brass" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-0.28 -0.2783333 0.6" size="0.0125 0.2723333 0.4825" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-0.304 -0.2783333 0.726" size="0.011 0.07 0.0075" material="brass" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-0.28 0.2783333 0.6" size="0.0125 0.2723333 0.4825" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-0.304 0.2783333 0.726" size="0.011 0.07 0.0075" material="brass" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-0.28 0.835 0.6" size="0.0125 0.2723333 0.4825" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-0.304 0.835 0.726" size="0.011 0.07 0.0075" material="brass" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-0.28 1.391667 0.6" size="0.0125 0.2723333 0.4825" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="-0.304 1.391667 0.726" size="0.011 0.07 0.0075" material="brass" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="box" pos="0 0 1.1" size="0.29 1.69 0.02" material="wood" group="5" />
+    </body>
+    <body name="entry_green" pos="-3.02 -0.48 0" euler="0 0 0">
+      <geom type="cylinder" pos="0 0 0.243" size="0.2565 0.243" material="ceramic" group="5" />
+      <geom type="cylinder" pos="0 0 0.486" size="0.27 0.027" material="ivory" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="cylinder" pos="0 0 0.5157" size="0.243 0.00675" material="coffee" group="1" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.01215" material="leaf" group="1" fromto="0 0 0.4725 0.3645 0 0.837" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="0.3645 0 0.837" size="0.1215 0.0351 0.324" material="leaf2" group="1" euler="0 0.7 0" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.01215" material="leaf" group="1" fromto="0 0 0.4725 -0.2321704 0.2126714 0.89505" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="-0.2321704 0.2126714 0.89505" size="0.1215 0.0351 0.324" material="leaf" group="1" euler="0 0.8262206 2.4" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.01215" material="leaf" group="1" fromto="0 0 0.4725 0.01851095 -0.2107447 0.9531" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="0.01851095 -0.2107447 0.9531" size="0.1215 0.0351 0.324" material="leaf" group="1" euler="0 0.8363946 4.8" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.01215" material="leaf" group="1" fromto="0 0 0.4725 0.09099768 0.1187175 1.01115" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="0.09099768 0.1187175 1.01115" size="0.1215 0.0351 0.324" material="leaf2" group="1" euler="0 0.721168 7.2" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.01215" material="leaf" group="1" fromto="0 0 0.4725 -0.1830599 -0.03240848 1.0692" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="-0.1830599 -0.03240848 1.0692" size="0.1215 0.0351 0.324" material="leaf" group="1" euler="0 0.5864796 9.6" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.01215" material="leaf" group="1" fromto="0 0 0.4725 0.2423004 -0.1540691 1.12725" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="0.2423004 -0.1540691 1.12725" size="0.1215 0.0351 0.324" material="leaf" group="1" euler="0 0.5561614 12" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.01215" material="leaf" group="1" fromto="0 0 0.4725 -0.09358579 0.3478284 1.1853" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="-0.09358579 0.3478284 1.1853" size="0.1215 0.0351 0.324" material="leaf2" group="1" euler="0 0.6580877 14.4" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.01215" material="leaf" group="1" fromto="0 0 0.4725 -0.1556732 -0.2999279 1.24335" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="-0.1556732 -0.2999279 1.24335" size="0.1215 0.0351 0.324" material="leaf" group="1" euler="0 0.798548 16.8" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.01215" material="leaf" group="1" fromto="0 0 0.4725 0.2261511 0.08266543 1.3014" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="0.2261511 0.08266543 1.3014" size="0.1215 0.0351 0.324" material="leaf" group="1" euler="0 0.8484037 19.2" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.01215" material="leaf" group="1" fromto="0 0 0.4725 -0.1461571 0.06027491 1.35945" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="-0.1461571 0.06027491 1.35945" size="0.1215 0.0351 0.324" material="leaf2" group="1" euler="0 0.7618178 21.6" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.01215" material="leaf" group="1" fromto="0 0 0.4725 0.07036293 -0.1502176 1.4175" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="0.07036293 -0.1502176 1.4175" size="0.1215 0.0351 0.324" material="leaf" group="1" euler="0 0.6183968 24" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.01215" material="leaf" group="1" fromto="0 0 0.4725 0.07681018 0.2452303 1.47555" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="0.07681018 0.2452303 1.47555" size="0.1215 0.0351 0.324" material="leaf" group="1" euler="0 0.5500015 26.4" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.01215" material="leaf" group="1" fromto="0 0 0.4725 -0.3007018 -0.1744401 1.5336" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="-0.3007018 -0.1744401 1.5336" size="0.1215 0.0351 0.324" material="leaf2" group="1" euler="0 0.6195141 28.8" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.01215" material="leaf" group="1" fromto="0 0 0.4725 0.3462721 -0.07595344 1.59165" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="0.3462721 -0.07595344 1.59165" size="0.1215 0.0351 0.324" material="leaf" group="1" euler="0 0.7630251 31.2" contype="0" conaffinity="0" mass="0" />
+      <geom type="capsule" size="0.01215" material="leaf" group="1" fromto="0 0 0.4725 -0.1561282 0.2218335 1.6497" contype="0" conaffinity="0" mass="0" />
+      <geom type="ellipsoid" pos="-0.1561282 0.2218335 1.6497" size="0.1215 0.0351 0.324" material="leaf" group="1" euler="0 0.8485911 33.6" contype="0" conaffinity="0" mass="0" />
+    </body>
+    <geom type="box" pos="-3.61 0.36 1.94" size="0.06 0.0255 0.81" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+    <geom type="box" pos="-3.61 0.556 1.94" size="0.06 0.0255 0.81" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+    <geom type="box" pos="-3.61 0.752 1.94" size="0.06 0.0255 0.81" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+    <geom type="box" pos="-3.61 0.948 1.94" size="0.06 0.0255 0.81" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+    <geom type="box" pos="-3.61 1.144 1.94" size="0.06 0.0255 0.81" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+    <geom type="box" pos="-3.61 1.34 1.94" size="0.06 0.0255 0.81" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+    <geom type="box" pos="-3.61 1.536 1.94" size="0.06 0.0255 0.81" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+    <geom type="box" pos="-3.61 1.732 1.94" size="0.06 0.0255 0.81" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+    <geom type="box" pos="-3.61 1.928 1.94" size="0.06 0.0255 0.81" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+    <geom type="box" pos="-3.61 2.124 1.94" size="0.06 0.0255 0.81" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+    <geom type="box" pos="-3.61 2.32 1.94" size="0.06 0.0255 0.81" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+    <geom type="box" pos="-3.61 2.516 1.94" size="0.06 0.0255 0.81" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+    <geom type="box" pos="-3.61 2.712 1.94" size="0.06 0.0255 0.81" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+    <geom type="box" pos="-3.61 2.908 1.94" size="0.06 0.0255 0.81" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+    <geom type="box" pos="-3.61 3.104 1.94" size="0.06 0.0255 0.81" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+    <geom type="box" pos="-3.61 3.3 1.94" size="0.06 0.0255 0.81" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+    <geom type="box" pos="-3.61 3.496 1.94" size="0.06 0.0255 0.81" material="wood" group="1" contype="0" conaffinity="0" mass="0" />
+    <geom type="cylinder" pos="-3.25 0.7 1.28" size="0.104 0.155" material="ceramic" group="1" contype="0" conaffinity="0" mass="0" />
+    <geom type="cylinder" pos="-3.25 0.7 1.45" size="0.096 0.014" material="darkwood" group="1" contype="0" conaffinity="0" mass="0" />
+    <geom type="cylinder" pos="-3.25 0.99 1.28" size="0.104 0.155" material="ceramic" group="1" contype="0" conaffinity="0" mass="0" />
+    <geom type="cylinder" pos="-3.25 0.99 1.45" size="0.096 0.014" material="darkwood" group="1" contype="0" conaffinity="0" mass="0" />
+    <geom type="cylinder" pos="-3.25 1.28 1.28" size="0.104 0.155" material="ceramic" group="1" contype="0" conaffinity="0" mass="0" />
+    <geom type="cylinder" pos="-3.25 1.28 1.45" size="0.096 0.014" material="darkwood" group="1" contype="0" conaffinity="0" mass="0" />
+    <geom type="cylinder" pos="-3.25 1.57 1.28" size="0.104 0.155" material="ceramic" group="1" contype="0" conaffinity="0" mass="0" />
+    <geom type="cylinder" pos="-3.25 1.57 1.45" size="0.096 0.014" material="darkwood" group="1" contype="0" conaffinity="0" mass="0" />
+  </worldbody>
+  <contact>
+    <exclude body1="master_jamb0" body2="master_leaf" />
+    <exclude body1="guest_jamb0" body2="guest_leaf" />
+  </contact>
+</mujocoinclude>

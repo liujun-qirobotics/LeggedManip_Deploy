@@ -32,6 +32,10 @@ class Coordinator final : public rclcpp::Node {
   status_timeout_=declare_parameter<double>("status_timeout",0.20);
   if(path.empty()||!std::isfinite(ground_)||!validTime(manual_timeout_)||!validTime(release_delay_)||!validTime(source_timeout_)||!validTime(status_timeout_)) throw std::runtime_error("invalid coordinator configuration");
   config_=teleop::MapperConfig::Load(path);
+  spin_gain_=declare_parameter("navigation.spin_gain",1.);
+  spin_floor_=declare_parameter("navigation.spin_min_yaw",0.);
+  if(!std::isfinite(spin_gain_+spin_floor_)||spin_gain_<1||spin_floor_<0||spin_floor_>config_.max_yaw)
+    throw std::runtime_error("invalid navigation spin compensation");
   out_=create_publisher<msg::TaskTarget>("wbc/task_target",1);
   pause_=create_publisher<std_msgs::msg::Bool>("wbc/manual_pause",1);
   grip_=create_publisher<std_msgs::msg::Int8>("wbc/gripper_request",1);
@@ -62,7 +66,14 @@ class Coordinator final : public rclcpp::Node {
    if(!freshWbc()||manualPaused()||!session_id_.empty())return;
    if(!std::isfinite(m->linear.x)||!std::isfinite(m->linear.y)||!std::isfinite(m->angular.z))return;
    if(age(nav_time_)>=source_timeout_)resetNavigation();
-   nav_={static_cast<float>(std::clamp(m->linear.x,-double(config_.max_forward),double(config_.max_forward))),static_cast<float>(std::clamp(m->linear.y,-double(config_.max_lateral),double(config_.max_lateral))),static_cast<float>(std::clamp(m->angular.z,-double(config_.max_yaw),double(config_.max_yaw)))};nav_time_=Clock::now();
+   double yaw=m->angular.z;
+   // Only boost in-place turns. Preserve exact stops and reject numerical noise.
+   if(std::hypot(m->linear.x,m->linear.y)<.03 && (spin_gain_>1. || spin_floor_>0.)){
+    const double speed=std::abs(yaw);
+    if(speed<.01) yaw=0.;
+    else yaw=std::copysign(std::max(spin_floor_,std::min(speed*spin_gain_,std::max(speed,.60))),yaw);
+   }
+   nav_={static_cast<float>(std::clamp(m->linear.x,-double(config_.max_forward),double(config_.max_forward))),static_cast<float>(std::clamp(m->linear.y,-double(config_.max_lateral),double(config_.max_lateral))),static_cast<float>(std::clamp(yaw,-double(config_.max_yaw),double(config_.max_yaw)))};nav_time_=Clock::now();
   });
   skill_sub_=create_subscription<msg::SkillTarget>("wbc/input/skill",1,[this](msg::SkillTarget::ConstSharedPtr m){
    if(!freshWbc()||manualPaused()||session_id_.empty()||m->session_id!=session_id_||!validTarget(m->target))return;
@@ -134,14 +145,15 @@ class Coordinator final : public rclcpp::Node {
   else if(age(nav_time_)<source_timeout_){
    constexpr float period=std::chrono::duration<float>(kPeriod).count();
    for(size_t i=0;i<nav_.size();++i){
-    const float accel=i==2?config_.max_yaw_accel:config_.max_linear_accel;
+    const bool spin=i==2 && std::hypot(nav_[0],nav_[1])<.03f;
+    const float accel=i==2?config_.max_yaw_accel*(spin?spin_gain_:1.):config_.max_linear_accel;
     nav_output_[i]=rampAxis(nav_output_[i],nav_[i],accel*period);
    }
    target_.base_velocity=nav_output_;
   }else resetNavigation();
   target_.header.stamp=get_clock()->now();out_->publish(target_);
  }
- teleop::MapperConfig config_;double ground_,manual_timeout_,release_delay_,source_timeout_,status_timeout_;
+ teleop::MapperConfig config_;double spin_gain_,spin_floor_,ground_,manual_timeout_,release_delay_,source_timeout_,status_timeout_;
  msg::WbcStatus status_;msg::ManualCommand manual_;msg::TaskTarget skill_,target_;std::array<float,3> rpy_{},nav_{},nav_output_{};
  Clock::time_point status_time_{},manual_time_{},manual_seen_{},nav_time_{},skill_time_{};bool initialized_{},manual_active_{};int last_grip_{};
  std::string session_id_,session_prefix_;uint64_t session_serial_{};

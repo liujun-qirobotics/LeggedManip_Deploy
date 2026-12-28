@@ -3,47 +3,65 @@ localization:
   max_age_sec: 0.5
   link0_in_base: [0.0, 0.0, 0.07]
 grasp:
-  target_source: ggcnn  # ggcnn / map / sim_truth
+  target_source: ggcnn  # ggcnn / map
   approach_distance: 0.05
   lift_height: 0.05
   carry_height: 0.15  # 相对抓取点的总抬升
-  pitch_rad: 1.0472  # 约 60°，训练配置的 pitch 上限
-  # 下列三项用于地图或真值模式及原位放置，不作用于 GG-CNN 抓取。
+  pitch_rad: 1.134464  # 向下 65°，距竖直向下 25°
+  # 下列三项用于地图抓取模式，不作用于 GG-CNN 抓取。
   forward_offset: 0.030  # 沿起始机身前向，m
   lateral_offset: -0.010  # 沿起始机身横向，左正右负，m
-  height_above_center: 0.005  # 抓取与原位释放点高于物体中心的距离，m
+  height_above_center: 0.005  # 抓取点高于物体中心的距离，m
 place:
+  bin_id: TrashBin_01
+  bin_position: [0.90, 2.18, 0.433]  # map XY 和桶口离地高度
+  release_clearance: 0.15
+  carry_position: [0.45, 0.0, 0.58]  # 运输时相对机身 XY、离地 Z
+  bin_distance: 0.56
+  bin_min_range: 0.43
+  bin_max_range: 0.65
+  bin_forward_speed: 0.25
+  bin_max_advance: 0.35
   home_position: [0.45, 0.0, 0.578]
 settle_sec: 1.0
 gripper_command_sec: 2.0
 
 # Nav2 结束后的小范围底盘对准。速度为 m/s、rad/s。
 approach:
-  distance: 1.15  # 地图观察航点与目标的距离
-  stop_distance: 0.62  # 视觉接近的停车触发距离，预留惯性
-  forward_speed: 0.22
-  max_travel: 0.95
-  tolerance_yaw: 0.10472  # 6° 内停转
-  resume_yaw: 0.174533  # 停稳期间超过 10° 才重新转向
+  distance: 0.45  # 抓取航点距目标的标称距离
+  min_range: 0.39
+  max_range: 0.56
+  tolerance_yaw: 0.052360  # 3° 内停转
+  resume_yaw: 0.087266  # 停稳期间超过 5° 才重新转向
   max_correction: 0.75
   max_yaw: 0.48
   min_yaw: 0.30
   stable_sec: 0.5
   timeout_sec: 60.0
 
+mobile_grasp:
+  overrides:
+    Banana_01: {distance: 0.79, min_range: 0.66, max_range: 0.90, stop_distance: 0.56, max_down_bias_m: 0.095}
+    Can_01: {distance: 0.72, min_range: 0.59, max_range: 0.85, stop_distance: 0.56}
+  distance: 0.72  # MuJoCo 视觉导航点到物体的水平距离
+  min_range: 0.59
+  max_range: 0.85
+  stop_distance: 0.56  # 锁定抓取点在机身前方的距离，m
+  forward_speed: 0.27
+  arm_speed: 0.12  # 移动期间末端平移速度上限，m/s
+  angular_speed: 0.55  # 移动期间末端转速上限，rad/s
+
 ggcnn:
-  grasp_miss_limit: 5  # 近观连续未检测到目标的帧数上限
-  grasp_confidence: 0.20  # 近观 YOLO 整图检测和技能接收共用
+  grasp_miss_limit: 5  # 观察连续未检测到目标的帧数上限
+  grasp_confidence: 0.20  # 观察 YOLO 检测、技能接收共用
   labels:
     Apple_01: apple
     Banana_01: banana
     Can_01: blue_can
-  far_observation: [0.40, 0.0, 0.50]
-  far_observation_pitch_rad: 0.6108652382  # 35°
-  observation: [0.35, 0.0, 0.40]  # 近观位，link0 XY 和离地高度（m）
+  observation: [0.42, 0.0, 0.44]  # 观察位，link0 XY 和离地高度（m）
   insertion_m: 0.035  # 沿抓取姿态的末端 +X 轴深入
   min_tcp_clearance_m: 0.005  # 仿真 TCP 目标最低离地高度
-  max_abs_roll_deg: 90.0  # 原地抓取，允许完整的平行夹爪 Roll 范围
+  max_abs_roll_deg: 90.0  # 允许完整的平行夹爪 Roll 范围
   observation_pitch_rad: 0.9599310886  # 55°，向前下方看
-  pitch_rad: 0.785398  # 45° 抓取
+  pitch_rad: 1.134464  # 向下 65°，距竖直向下 25°
   timeout_sec: 8.0

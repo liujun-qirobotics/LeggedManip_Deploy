@@ -1,0 +1,23 @@
+<mujoco model="Go2 PiPER flat">
+  <include file="../robot/go2_piper/robot.xml"/>
+  <visual>
+    <headlight diffuse=".22 .23 .24" ambient=".37 .38 .40" specular="0 0 0"/>
+    <rgba haze="0.15 0.25 0.35 1"/>
+    <global azimuth="-130" elevation="-20"/>
+  </visual>
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1="0.39 0.51 0.63" rgb2=".78 .82 .84" width="512" height="3072"/>
+    <texture type="2d" name="groundplane" builtin="checker" mark="edge" rgb1="0.2 0.3 0.4" rgb2="0.1 0.2 0.3"
+      markrgb="0.47 0.57 0.65" width="300" height="300"/>
+    <material name="groundplane" texture="groundplane" texuniform="true" texrepeat="3 3" reflectance="0" specular=".02"/>
+    <texture name="grid" type="2d" builtin="checker" width="512" height="512" rgb1=".1 .2 .3" rgb2=".2 .3 .4"/>
+    <material name="grid_mat" texture="grid" texrepeat="1 1" texuniform="true" reflectance=".2"/>
+  </asset>
+  <worldbody>
+    <light pos="0 0 4" dir=".42 -.38 -1" directional="true"
+           diffuse=".32 .30 .27" specular=".025 .025 .025" castshadow="true"/>
+    <light pos="0 0 3" dir="-.6 .4 -.8" directional="true"
+           diffuse=".10 .12 .15" specular="0 0 0" castshadow="false"/>
+    <geom name="floor" group="5" type="plane" size="0 0 0.05" material="groundplane" friction="1.5 0.5 0.5"/>
+  </worldbody>
+</mujoco>

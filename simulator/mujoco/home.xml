@@ -1,0 +1,17 @@
+<mujoco model="Courtyard | Two bedrooms">
+  <include file="../robot/go2_piper/robot.xml"/>
+  <visual>
+    <headlight ambient=".45 .44 .43" diffuse=".20 .21 .22" specular=".02 .02 .02"/>
+    <quality shadowsize="2048"/>
+    <map znear=".0006" zfar="5" shadowscale="1.2"/>
+    <rgba haze=".72 .78 .82 1"/>
+  </visual>
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1=".55 .69 .79" rgb2=".95 .93 .87" width="512" height="3072"/>
+  </asset>
+  <worldbody>
+    <light directional="true" pos="4 5 6" dir=".38 -.65 -1" diffuse=".44 .40 .33" specular=".05 .045 .04"/>
+    <light directional="true" pos="4 -4 4" dir="-.7 .4 -.6" diffuse=".13 .16 .19" specular="0 0 0" castshadow="false"/>
+  </worldbody>
+  <include file="home/interior.xml"/>
+</mujoco>

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ROS integration smoke test using a synthetic plant; not an Isaac physics test."""
+"""ROS integration smoke test using a synthetic plant."""
 import sys
 import time
 import subprocess

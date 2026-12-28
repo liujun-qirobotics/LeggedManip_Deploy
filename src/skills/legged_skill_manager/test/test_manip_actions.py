@@ -16,7 +16,7 @@ class Check(Node):
  def __init__(self):
   super().__init__('manip_action_test');self.pose=[.45,0.,.578,1.,0.,0.,0.];self.grips=[];self.targets=[]
   self.tf=TransformBroadcaster(self);self.localize=True;self.base_y=3.
-  self.base=self.create_publisher(PoseStamped,'isaac/base_pose',1)
+  self.base=self.create_publisher(PoseStamped,'/mujoco/sim/base_pose',1)
   self.status=self.create_publisher(WbcStatus,'wbc/status',1);self.manual=self.create_publisher(ManualCommand,'wbc/input/manual',1)
   self.create_subscription(TaskTarget,'wbc/task_target',self.on_target,1);self.create_subscription(Int8,'wbc/gripper_request',lambda m:self.grips.append(m.data),10)
   self.create_timer(.02,self.publish_status);self.grasp=ActionClient(self,GraspObject,'skills/grasp_object');self.place=ActionClient(self,PlaceObject,'skills/place_object')
@@ -45,6 +45,7 @@ def main():
   skills=Path(tmp)/'skills.yaml'
   cfg=yaml.safe_load((ROOT/'simulator/config/skills.yaml').read_text())
   cfg['grasp'].update(target_source='map',forward_offset=0.,lateral_offset=0.,height_above_center=.01,pitch_rad=math.radians(35))
+  cfg['place']['bin_position']=[2.,3.37,.433]
   cfg.update(gripper_command_sec=.2,settle_sec=0.)
   skills.write_text(yaml.safe_dump(cfg))
   cmds=[[str(prefix/'legged_wbc_controller/lib/legged_wbc_controller/command_coordinator'),'--ros-args','-p',f'config:={config}'],[str(prefix/'legged_skill_manager/lib/legged_skill_manager/skill_manager.py'),'--ros-args','-p',f'config:={config}','-p',f'skills_config:={skills}','-p','max_linear_speed:=0.5','-p','max_angular_speed:=3.0']]
@@ -58,25 +59,24 @@ def main():
    n.base_y=2.81
    n.wait(r.done,15);assert r.result().result.result_code==GraspObject.Result.SUCCESS,r.result().result
    assert 1 in n.grips and -1 in n.grips and n.grips.index(1)<n.grips.index(-1),n.grips
-   assert abs(n.pose[0]-.64)<.002 and abs(n.pose[2]-.17)<.002,n.pose
+   assert math.dist(n.pose[:3],cfg["place"]["carry_position"])<.002,n.pose
    assert any(math.dist(v[:3],[.64,0.,.02])<.002 for v in n.targets)
    assert max(math.dist(a[:3],b[:3]) for a,b in zip(n.targets,n.targets[1:]))<.035
-   assert abs(n.pose[5]-math.sin(math.radians(35)/2))<.01,n.pose
+   assert abs(n.pose[5])<.01,n.pose
    n.grips.clear();p=PlaceObject.Goal();p.object_id='test'
    wrong=PlaceObject.Goal(object_id='other')
    h=n.send(n.place,wrong);r=h.get_result_async();n.wait(r.done,5)
    assert r.result().result.result_code==PlaceObject.Result.INVALID_GOAL
    n.targets.clear()
    h=n.send(n.place,p);r=h.get_result_async()
-   n.wait(lambda:n.pose[2]<.14)
-   n.base_y=3.
    n.wait(r.done,15);assert r.result().result.result_code==PlaceObject.Result.SUCCESS,r.result().result
    assert 1 in n.grips and -1 not in n.grips,n.grips
-   assert any(math.dist(v[:3],[.45,0.,.02])<.002 for v in n.targets)
+   assert any(math.dist(v[:3],[.64,0.,.02])<.002 for v in n.targets)
    assert max(abs(v[1]) for v in n.targets)<.02
    h=n.send(n.place,p);r=h.get_result_async();n.wait(r.done,5)
    assert r.result().result.result_code==PlaceObject.Result.INVALID_GOAL
    assert math.dist(n.pose[:3],cfg['place']['home_position'])<.002
+   n.base_y=3.
    invalid=GraspObject.Goal();invalid.object_id='out_of_range';invalid.object_position=[.45,0.,.57]
    h=n.send(n.grasp,invalid);r=h.get_result_async();n.wait(r.done,5);assert r.result().result.result_code==GraspObject.Result.INVALID_GOAL,r.result().result
    n.localize=False

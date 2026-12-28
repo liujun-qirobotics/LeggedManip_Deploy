@@ -1,0 +1,27 @@
+/**:
+  ros__parameters:
+    scene: simulator/mujoco/home_tasks.xml  # 带物体住宅。--mapping 使用 home.xml
+    headless: false
+    command_timeout: 1.0
+    publish_hz: 50
+    gripper_speed: 0.035
+    ground_height: 0.0  # 蓝色棋盘格地面，WBC 与手柄使用同一高度基准
+/mujoco/wbc_controller:
+  ros__parameters:
+    feedback_timeout: 0.5
+/mujoco/mujoco_sim:
+  ros__parameters:
+    viewport:
+      mode: chase  # F1 free 自由，F2 follow 前方回看，F3 chase 后方跟随
+      distance: 2.8  # 视点到观察中心的距离，米
+      elevation: -24.0  # 俯视为负，单位度
+    navigation:
+      enabled: true
+      scan_hz: 10
+      position_in_base_m: [0.10, 0.0, 0.34]
+      pitch_deg: 19.0
+/mujoco/wbc_command_coordinator:
+  ros__parameters:
+    navigation:
+      spin_gain: 2.0  # 原地旋转时的低速角速度及加速度倍率
+      spin_min_yaw: 0.36  # rad/s，设为 0 且倍率设为 1 可关闭

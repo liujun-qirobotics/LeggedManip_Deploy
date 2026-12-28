@@ -1,0 +1,4 @@
+<mujoco model="Two bedrooms with pickup objects">
+  <include file="home.xml"/>
+  <include file="home/objects.xml"/>
+</mujoco>
