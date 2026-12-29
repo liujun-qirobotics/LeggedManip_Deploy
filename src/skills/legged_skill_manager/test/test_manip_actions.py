@@ -45,7 +45,7 @@ def main():
   skills=Path(tmp)/'skills.yaml'
   cfg=yaml.safe_load((ROOT/'simulator/config/skills.yaml').read_text())
   cfg['grasp'].update(target_source='map',forward_offset=0.,lateral_offset=0.,height_above_center=.01,pitch_rad=math.radians(35))
-  cfg['place']['bin_position']=[2.,3.37,.433]
+  cfg['place']['bin_position']=[2.,3.37,.30]
   cfg.update(gripper_command_sec=.2,settle_sec=0.)
   skills.write_text(yaml.safe_dump(cfg))
   cmds=[[str(prefix/'legged_wbc_controller/lib/legged_wbc_controller/command_coordinator'),'--ros-args','-p',f'config:={config}'],[str(prefix/'legged_skill_manager/lib/legged_skill_manager/skill_manager.py'),'--ros-args','-p',f'config:={config}','-p',f'skills_config:={skills}','-p','max_linear_speed:=0.5','-p','max_angular_speed:=3.0']]
@@ -59,10 +59,10 @@ def main():
    n.base_y=2.81
    n.wait(r.done,15);assert r.result().result.result_code==GraspObject.Result.SUCCESS,r.result().result
    assert 1 in n.grips and -1 in n.grips and n.grips.index(1)<n.grips.index(-1),n.grips
-   assert math.dist(n.pose[:3],cfg["place"]["carry_position"])<.002,n.pose
+   assert math.dist(n.pose[:3],[.61,0.,.40])<.002,n.pose
    assert any(math.dist(v[:3],[.64,0.,.02])<.002 for v in n.targets)
    assert max(math.dist(a[:3],b[:3]) for a,b in zip(n.targets,n.targets[1:]))<.035
-   assert abs(n.pose[5])<.01,n.pose
+   assert abs(n.pose[5]-math.sin(math.radians(35)/2))<.01,n.pose
    n.grips.clear();p=PlaceObject.Goal();p.object_id='test'
    wrong=PlaceObject.Goal(object_id='other')
    h=n.send(n.place,wrong);r=h.get_result_async();n.wait(r.done,5)

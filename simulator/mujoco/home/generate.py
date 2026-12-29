@@ -333,8 +333,8 @@ cyl(bin_body,(0,0,.048),.16,.012,'smoke')
 for i in range(24):
     a=i*math.pi/12
     u,v=math.cos(a),math.sin(a)
-    box(bin_body,(.168*u,.168*v,.228),(.016,.045,.396),'jade',euler=(0,0,a))
-    box(bin_body,(.169*u,.169*v,.421),(.025,.046,.024),'steel',euler=(0,0,a))
+    box(bin_body,(.168*u,.168*v,.1615),(.016,.045,.263),'jade',euler=(0,0,a))
+    box(bin_body,(.169*u,.169*v,.288),(.025,.046,.024),'steel',euler=(0,0,a))
     box(bin_body,(.177*u,.177*v,.094),(.005,.047,.013),'brass',1,euler=(0,0,a))
 
 
@@ -464,11 +464,11 @@ def task_object(name,kind,pos,scale,yaw):
     add(b,'freejoint',name=name+'_free')
     geom(b,'mesh',None,None,kind,1,mesh=kind)
     # Small collision proxies are internal, leaving the textured skin visible.
-    def proxy(t,pos,size,mass,**kw):
+    def proxy(t,pos,size,mass,friction=(.9,.001,.0001),**kw):
         geom(b,t,pos,size,None,5,rgba=(0,0,0,0),mass=mass,condim=4,
-             friction=(.9,.001,.0001),**kw)
+             friction=friction,**kw)
     if kind=='apple':
-        proxy('sphere',(0,0,0),.065*scale,.07)
+        proxy('sphere',(0,0,0),.065*scale,.05,friction=(1.3,.005,.0001))
         rod(b,(0,0,.041*scale),(.008*scale,0,.086*scale),.0017,'coffee')
         oval(b,(.009,0,.032),(.009,.004,.0015),'leaf',(0,.4,0))
     elif kind=='banana':
@@ -479,7 +479,7 @@ def task_object(name,kind,pos,scale,yaw):
             rotation=np.array((w-y,x-z,w+y,z+x))/math.sqrt(2)
             proxy('capsule',np.array(field(item,'xformOp:translate'))*scale,
                   (field(item,'radius')*scale,field(item,'height')*scale/2),
-                  .06/len(pieces),quat=rotation)
+                  .045/len(pieces),friction=(1.3,.005,.0001),quat=rotation)
     else:
         proxy('cylinder',(0,0,0),(.032*scale,.06*scale),.06)
         for s in [-1,1]:

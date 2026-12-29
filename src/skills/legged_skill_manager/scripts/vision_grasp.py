@@ -26,9 +26,6 @@ class WristTracker:
         self.mount = np.array(node.skills_cfg['localization']['link0_in_base'])
         self.pitch = node.skills_cfg['ggcnn']['pitch_rad']
         cfg = node.skills_cfg['ggcnn']
-        self.miss_limit = cfg.get('grasp_miss_limit', 5)
-        if type(self.miss_limit) is not int or self.miss_limit < 1:
-            raise ValueError('grasp_miss_limit must be a positive integer')
         self.grasp_confidence = float(cfg.get('grasp_confidence', .20))
         if not 0 < self.grasp_confidence <= 1:
             raise ValueError('invalid grasp_confidence')
@@ -46,7 +43,7 @@ class WristTracker:
             QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL))
         self.request_id = self.label = ''
         self.states = deque(maxlen=60)
-        self.samples = ()
+        self.locked = None
         self.reason = 'no wrist detections'
         self.tool_topic = node.declare_parameter('tool_pose_topic', '/mujoco/sim/tool_pose').value
         feedback = (PoseStamped, self.tool_topic)
@@ -65,10 +62,8 @@ class WristTracker:
             if label not in ('apple', 'banana', 'blue_can'):
                 raise ValueError(f'unsupported GG-CNN object: {object_id}')
             token = uuid.uuid4().hex
-        self.samples = ()
-        self.grasp_miss = None
-        self.miss_count = 0
-        self.last_grasp_stamp = -1
+        self.locked = None
+        self.request_start_ns = self.node.get_clock().now().nanoseconds
         self.image_stamp = None
         self.reason = 'no matching wrist detections'
         self.request_id, self.label, self.mode = token, label, mode
@@ -91,7 +86,7 @@ class WristTracker:
     def candidate(self, msg):
         try:
             data = json.loads(msg.data)
-            if (not self.request_id or not isinstance(data, dict)
+            if (self.locked is not None or not self.request_id or not isinstance(data, dict)
                     or data.get('request_id') != self.request_id or data.get('label') != self.label):
                 return
             locate = self.mode == 'locate'
@@ -99,24 +94,11 @@ class WristTracker:
                 return
             if locate and data.get('frame') == 'wrist_camera_optical_frame':
                 self.image_stamp = int(data['stamp_ns'])
-            if not locate and data.get('frame') == 'wrist_camera_optical_frame':
-                t = int(data['stamp_ns'])
-                if t <= self.last_grasp_stamp or not 0 <= self.node.get_clock().now().nanoseconds-t <= 400000000:
-                    return
-                self.last_grasp_stamp = t
-                if data.get('reason') == 'no_target':
-                    self.miss_count += 1
-                    self.reason = f'no_target ({self.miss_count}/{self.miss_limit})'
-                    if self.miss_count >= self.miss_limit:
-                        self.grasp_miss = (data['request_id'], t)
-                    return
-                self.miss_count = 0
             if data.get('reason') != ('located' if locate else 'candidate'):
-                self.samples = ()
                 self.reason = str(data.get('reason')) if isinstance(data, dict) else 'invalid message'
                 return
             t = int(data['stamp_ns'])
-            if not 0 <= self.node.get_clock().now().nanoseconds-t <= 400000000:
+            if t < self.request_start_ns or not 0 <= self.node.get_clock().now().nanoseconds-t <= 400000000:
                 raise ValueError('stale wrist candidate')
             confidence = 1. if self.label == 'blue_can' else data['confidence']
             if (data['frame'] != 'wrist_camera_optical_frame'
@@ -147,34 +129,19 @@ class WristTracker:
                 roll = math.remainder(math.atan2(axis[2], axis[1]), math.pi)
             if not np.isfinite(world).all() or not abs(roll) <= self.roll_limit:
                 raise ValueError('invalid center or roll outside range')
-            if not self.samples or t > self.samples[-1][0]:
-                self.samples = (*self.samples[-19:], (t, world, roll))
-                self.reason = 'waiting for consistent centers and angles'
+            # Keep the first valid pose even if another frame arrives before the next tree tick.
+            if self.request_id == data['request_id'] and self.locked is None:
+                self.locked = (self.request_id, t, world, roll)
+                self.reason = 'first valid pose locked'
+                self.node.get_logger().info(f'wrist locked label={self.label} request={self.request_id} stamp_ns={t}')
         except (KeyError, ValueError, TypeError, OverflowError, TransformException) as exc:
             self.reason = str(exc)
 
     def estimate(self, since):
-        now = self.node.get_clock().now().nanoseconds
-        rows = [s for s in self.samples if s[0] >= since and 0 <= now-s[0] < 1000000000]
-        minimum = 3 if self.mode == 'locate' else 5
-        spread = .035 if self.mode == 'locate' else .01
-        if len(rows) < minimum or now-rows[-1][0] > 400000000:
+        locked = self.locked
+        if locked is None or locked[0] != self.request_id or locked[1] < since:
             return None
-        # Bridge isolated misses, but never act on a previous detection alone.
-        if self.mode == 'grasp' and (self.grasp_miss or rows[-1][0] != self.last_grasp_stamp):
-            return None
-        centers, rolls = np.array([s[1] for s in rows]), np.array([s[2] for s in rows])
-        # Parallel jaws define an unoriented line. Unwrap around the newest
-        # observation so +89 and -89 degrees are two degrees apart, not 178.
-        aligned = rolls[-1] + (rolls-rolls[-1]+math.pi/2) % math.pi - math.pi/2
-        valid = ((np.linalg.norm(centers-np.median(centers, axis=0), axis=1) < spread)
-                 & (np.abs(aligned-np.median(aligned)) < .35))
-        if valid.sum() < max(minimum, len(rows)*.65) or not valid[-1]:
-            return None
-        roll = math.remainder(float(np.median(aligned[valid])), math.pi)
-        if abs(roll) > self.roll_limit:
-            return None
-        return np.median(centers[valid], axis=0), roll
+        return locked[2], locked[3]
 
     def tcp_error(self, center):
         """World error relative to the locked visual point, never object truth."""

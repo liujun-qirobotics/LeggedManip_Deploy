@@ -6,7 +6,9 @@ grasp:
   target_source: ggcnn  # ggcnn / map
   approach_distance: 0.05
   lift_height: 0.05
-  carry_height: 0.15  # 相对抓取点的总抬升
+  intermediate_lift: 0.15  # 相对抓取点的中间抬升高度
+  carry_height: 0.40  # 运输时末端离地高度，m
+  carry_retract_x: 0.03  # 最终抬升时沿机身 -X 回收，m
   pitch_rad: 1.134464  # 向下 65°，距竖直向下 25°
   # 下列三项用于地图抓取模式，不作用于 GG-CNN 抓取。
   forward_offset: 0.030  # 沿起始机身前向，m
@@ -14,9 +16,8 @@ grasp:
   height_above_center: 0.005  # 抓取点高于物体中心的距离，m
 place:
   bin_id: TrashBin_01
-  bin_position: [0.90, 2.18, 0.433]  # map XY 和桶口离地高度
+  bin_position: [0.90, 2.18, 0.30]  # map XY 和桶口离地高度
   release_clearance: 0.15
-  carry_position: [0.45, 0.0, 0.58]  # 运输时相对机身 XY、离地 Z
   bin_distance: 0.56
   bin_min_range: 0.43
   bin_max_range: 0.65
@@ -41,8 +42,9 @@ approach:
 
 mobile_grasp:
   overrides:
+    Apple_01: {max_down_bias_m: 0.095}
     Banana_01: {distance: 0.79, min_range: 0.66, max_range: 0.90, stop_distance: 0.56, max_down_bias_m: 0.095}
-    Can_01: {distance: 0.72, min_range: 0.59, max_range: 0.85, stop_distance: 0.56}
+    Can_01: {distance: 0.72, min_range: 0.59, max_range: 0.85, stop_distance: 0.60, approach_speed: 0.18}
   distance: 0.72  # MuJoCo 视觉导航点到物体的水平距离
   min_range: 0.59
   max_range: 0.85
@@ -52,7 +54,6 @@ mobile_grasp:
   angular_speed: 0.55  # 移动期间末端转速上限，rad/s
 
 ggcnn:
-  grasp_miss_limit: 5  # 观察连续未检测到目标的帧数上限
   grasp_confidence: 0.20  # 观察 YOLO 检测、技能接收共用
   labels:
     Apple_01: apple
@@ -62,6 +63,9 @@ ggcnn:
   insertion_m: 0.035  # 沿抓取姿态的末端 +X 轴深入
   min_tcp_clearance_m: 0.005  # 仿真 TCP 目标最低离地高度
   max_abs_roll_deg: 90.0  # 允许完整的平行夹爪 Roll 范围
+  observation_linear_speed: 0.12  # 仅移至观察位，m/s
+  observation_angular_speed: 0.60  # rad/s
+  observation_settle_sec: 0.30  # 开爪与移臂并行结束后等待
   observation_pitch_rad: 0.9599310886  # 55°，向前下方看
   pitch_rad: 1.134464  # 向下 65°，距竖直向下 25°
   timeout_sec: 8.0

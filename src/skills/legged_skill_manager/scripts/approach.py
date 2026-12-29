@@ -38,7 +38,7 @@ class ApproachObjectTree(py_trees.behaviour.Behaviour):
         if node.target_source == 'ggcnn':
             override = node.skills_cfg['mobile_grasp'].get('overrides', {}).get(request.object_id)
             if override:
-                self.cfg = dict(self.cfg, **{k: override[k] for k in ('distance','min_range','max_range')})
+                self.cfg = dict(self.cfg, **{k: override[k] for k in ('distance','min_range','max_range') if k in override})
                 validate(self.cfg)
         place = node.skills_cfg['place']
         self.bin = request.object_id == place['bin_id']

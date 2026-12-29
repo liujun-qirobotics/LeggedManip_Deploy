@@ -523,77 +523,77 @@
     <body name="TrashBin_01" pos="0.9 2.18 0" euler="0 0 0">
       <geom type="cylinder" pos="0 0 0.022" size="0.176 0.022" material="charcoal" group="5" />
       <geom type="cylinder" pos="0 0 0.048" size="0.16 0.006" material="smoke" group="5" />
-      <geom type="box" pos="0.168 0 0.228" size="0.008 0.0225 0.198" material="jade" group="5" euler="0 0 0" />
-      <geom type="box" pos="0.169 0 0.421" size="0.0125 0.023 0.012" material="steel" group="5" euler="0 0 0" />
+      <geom type="box" pos="0.168 0 0.1615" size="0.008 0.0225 0.1315" material="jade" group="5" euler="0 0 0" />
+      <geom type="box" pos="0.169 0 0.288" size="0.0125 0.023 0.012" material="steel" group="5" euler="0 0 0" />
       <geom type="box" pos="0.177 0 0.094" size="0.0025 0.0235 0.0065" material="brass" group="1" euler="0 0 0" contype="0" conaffinity="0" mass="0" />
-      <geom type="box" pos="0.1622755 0.0434816 0.228" size="0.008 0.0225 0.198" material="jade" group="5" euler="0 0 0.2617994" />
-      <geom type="box" pos="0.1632415 0.04374042 0.421" size="0.0125 0.023 0.012" material="steel" group="5" euler="0 0 0.2617994" />
+      <geom type="box" pos="0.1622755 0.0434816 0.1615" size="0.008 0.0225 0.1315" material="jade" group="5" euler="0 0 0.2617994" />
+      <geom type="box" pos="0.1632415 0.04374042 0.288" size="0.0125 0.023 0.012" material="steel" group="5" euler="0 0 0.2617994" />
       <geom type="box" pos="0.1709689 0.04581097 0.094" size="0.0025 0.0235 0.0065" material="brass" group="1" euler="0 0 0.2617994" contype="0" conaffinity="0" mass="0" />
-      <geom type="box" pos="0.1454923 0.084 0.228" size="0.008 0.0225 0.198" material="jade" group="5" euler="0 0 0.5235988" />
-      <geom type="box" pos="0.1463583 0.0845 0.421" size="0.0125 0.023 0.012" material="steel" group="5" euler="0 0 0.5235988" />
+      <geom type="box" pos="0.1454923 0.084 0.1615" size="0.008 0.0225 0.1315" material="jade" group="5" euler="0 0 0.5235988" />
+      <geom type="box" pos="0.1463583 0.0845 0.288" size="0.0125 0.023 0.012" material="steel" group="5" euler="0 0 0.5235988" />
       <geom type="box" pos="0.1532865 0.0885 0.094" size="0.0025 0.0235 0.0065" material="brass" group="1" euler="0 0 0.5235988" contype="0" conaffinity="0" mass="0" />
-      <geom type="box" pos="0.1187939 0.1187939 0.228" size="0.008 0.0225 0.198" material="jade" group="5" euler="0 0 0.7853982" />
-      <geom type="box" pos="0.119501 0.119501 0.421" size="0.0125 0.023 0.012" material="steel" group="5" euler="0 0 0.7853982" />
+      <geom type="box" pos="0.1187939 0.1187939 0.1615" size="0.008 0.0225 0.1315" material="jade" group="5" euler="0 0 0.7853982" />
+      <geom type="box" pos="0.119501 0.119501 0.288" size="0.0125 0.023 0.012" material="steel" group="5" euler="0 0 0.7853982" />
       <geom type="box" pos="0.1251579 0.1251579 0.094" size="0.0025 0.0235 0.0065" material="brass" group="1" euler="0 0 0.7853982" contype="0" conaffinity="0" mass="0" />
-      <geom type="box" pos="0.084 0.1454923 0.228" size="0.008 0.0225 0.198" material="jade" group="5" euler="0 0 1.047198" />
-      <geom type="box" pos="0.0845 0.1463583 0.421" size="0.0125 0.023 0.012" material="steel" group="5" euler="0 0 1.047198" />
+      <geom type="box" pos="0.084 0.1454923 0.1615" size="0.008 0.0225 0.1315" material="jade" group="5" euler="0 0 1.047198" />
+      <geom type="box" pos="0.0845 0.1463583 0.288" size="0.0125 0.023 0.012" material="steel" group="5" euler="0 0 1.047198" />
       <geom type="box" pos="0.0885 0.1532865 0.094" size="0.0025 0.0235 0.0065" material="brass" group="1" euler="0 0 1.047198" contype="0" conaffinity="0" mass="0" />
-      <geom type="box" pos="0.0434816 0.1622755 0.228" size="0.008 0.0225 0.198" material="jade" group="5" euler="0 0 1.308997" />
-      <geom type="box" pos="0.04374042 0.1632415 0.421" size="0.0125 0.023 0.012" material="steel" group="5" euler="0 0 1.308997" />
+      <geom type="box" pos="0.0434816 0.1622755 0.1615" size="0.008 0.0225 0.1315" material="jade" group="5" euler="0 0 1.308997" />
+      <geom type="box" pos="0.04374042 0.1632415 0.288" size="0.0125 0.023 0.012" material="steel" group="5" euler="0 0 1.308997" />
       <geom type="box" pos="0.04581097 0.1709689 0.094" size="0.0025 0.0235 0.0065" material="brass" group="1" euler="0 0 1.308997" contype="0" conaffinity="0" mass="0" />
-      <geom type="box" pos="1.028703e-17 0.168 0.228" size="0.008 0.0225 0.198" material="jade" group="5" euler="0 0 1.570796" />
-      <geom type="box" pos="1.034827e-17 0.169 0.421" size="0.0125 0.023 0.012" material="steel" group="5" euler="0 0 1.570796" />
+      <geom type="box" pos="1.028703e-17 0.168 0.1615" size="0.008 0.0225 0.1315" material="jade" group="5" euler="0 0 1.570796" />
+      <geom type="box" pos="1.034827e-17 0.169 0.288" size="0.0125 0.023 0.012" material="steel" group="5" euler="0 0 1.570796" />
       <geom type="box" pos="1.083812e-17 0.177 0.094" size="0.0025 0.0235 0.0065" material="brass" group="1" euler="0 0 1.570796" contype="0" conaffinity="0" mass="0" />
-      <geom type="box" pos="-0.0434816 0.1622755 0.228" size="0.008 0.0225 0.198" material="jade" group="5" euler="0 0 1.832596" />
-      <geom type="box" pos="-0.04374042 0.1632415 0.421" size="0.0125 0.023 0.012" material="steel" group="5" euler="0 0 1.832596" />
+      <geom type="box" pos="-0.0434816 0.1622755 0.1615" size="0.008 0.0225 0.1315" material="jade" group="5" euler="0 0 1.832596" />
+      <geom type="box" pos="-0.04374042 0.1632415 0.288" size="0.0125 0.023 0.012" material="steel" group="5" euler="0 0 1.832596" />
       <geom type="box" pos="-0.04581097 0.1709689 0.094" size="0.0025 0.0235 0.0065" material="brass" group="1" euler="0 0 1.832596" contype="0" conaffinity="0" mass="0" />
-      <geom type="box" pos="-0.084 0.1454923 0.228" size="0.008 0.0225 0.198" material="jade" group="5" euler="0 0 2.094395" />
-      <geom type="box" pos="-0.0845 0.1463583 0.421" size="0.0125 0.023 0.012" material="steel" group="5" euler="0 0 2.094395" />
+      <geom type="box" pos="-0.084 0.1454923 0.1615" size="0.008 0.0225 0.1315" material="jade" group="5" euler="0 0 2.094395" />
+      <geom type="box" pos="-0.0845 0.1463583 0.288" size="0.0125 0.023 0.012" material="steel" group="5" euler="0 0 2.094395" />
       <geom type="box" pos="-0.0885 0.1532865 0.094" size="0.0025 0.0235 0.0065" material="brass" group="1" euler="0 0 2.094395" contype="0" conaffinity="0" mass="0" />
-      <geom type="box" pos="-0.1187939 0.1187939 0.228" size="0.008 0.0225 0.198" material="jade" group="5" euler="0 0 2.356194" />
-      <geom type="box" pos="-0.119501 0.119501 0.421" size="0.0125 0.023 0.012" material="steel" group="5" euler="0 0 2.356194" />
+      <geom type="box" pos="-0.1187939 0.1187939 0.1615" size="0.008 0.0225 0.1315" material="jade" group="5" euler="0 0 2.356194" />
+      <geom type="box" pos="-0.119501 0.119501 0.288" size="0.0125 0.023 0.012" material="steel" group="5" euler="0 0 2.356194" />
       <geom type="box" pos="-0.1251579 0.1251579 0.094" size="0.0025 0.0235 0.0065" material="brass" group="1" euler="0 0 2.356194" contype="0" conaffinity="0" mass="0" />
-      <geom type="box" pos="-0.1454923 0.084 0.228" size="0.008 0.0225 0.198" material="jade" group="5" euler="0 0 2.617994" />
-      <geom type="box" pos="-0.1463583 0.0845 0.421" size="0.0125 0.023 0.012" material="steel" group="5" euler="0 0 2.617994" />
+      <geom type="box" pos="-0.1454923 0.084 0.1615" size="0.008 0.0225 0.1315" material="jade" group="5" euler="0 0 2.617994" />
+      <geom type="box" pos="-0.1463583 0.0845 0.288" size="0.0125 0.023 0.012" material="steel" group="5" euler="0 0 2.617994" />
       <geom type="box" pos="-0.1532865 0.0885 0.094" size="0.0025 0.0235 0.0065" material="brass" group="1" euler="0 0 2.617994" contype="0" conaffinity="0" mass="0" />
-      <geom type="box" pos="-0.1622755 0.0434816 0.228" size="0.008 0.0225 0.198" material="jade" group="5" euler="0 0 2.879793" />
-      <geom type="box" pos="-0.1632415 0.04374042 0.421" size="0.0125 0.023 0.012" material="steel" group="5" euler="0 0 2.879793" />
+      <geom type="box" pos="-0.1622755 0.0434816 0.1615" size="0.008 0.0225 0.1315" material="jade" group="5" euler="0 0 2.879793" />
+      <geom type="box" pos="-0.1632415 0.04374042 0.288" size="0.0125 0.023 0.012" material="steel" group="5" euler="0 0 2.879793" />
       <geom type="box" pos="-0.1709689 0.04581097 0.094" size="0.0025 0.0235 0.0065" material="brass" group="1" euler="0 0 2.879793" contype="0" conaffinity="0" mass="0" />
-      <geom type="box" pos="-0.168 2.057407e-17 0.228" size="0.008 0.0225 0.198" material="jade" group="5" euler="0 0 3.141593" />
-      <geom type="box" pos="-0.169 2.069653e-17 0.421" size="0.0125 0.023 0.012" material="steel" group="5" euler="0 0 3.141593" />
+      <geom type="box" pos="-0.168 2.057407e-17 0.1615" size="0.008 0.0225 0.1315" material="jade" group="5" euler="0 0 3.141593" />
+      <geom type="box" pos="-0.169 2.069653e-17 0.288" size="0.0125 0.023 0.012" material="steel" group="5" euler="0 0 3.141593" />
       <geom type="box" pos="-0.177 2.167625e-17 0.094" size="0.0025 0.0235 0.0065" material="brass" group="1" euler="0 0 3.141593" contype="0" conaffinity="0" mass="0" />
-      <geom type="box" pos="-0.1622755 -0.0434816 0.228" size="0.008 0.0225 0.198" material="jade" group="5" euler="0 0 3.403392" />
-      <geom type="box" pos="-0.1632415 -0.04374042 0.421" size="0.0125 0.023 0.012" material="steel" group="5" euler="0 0 3.403392" />
+      <geom type="box" pos="-0.1622755 -0.0434816 0.1615" size="0.008 0.0225 0.1315" material="jade" group="5" euler="0 0 3.403392" />
+      <geom type="box" pos="-0.1632415 -0.04374042 0.288" size="0.0125 0.023 0.012" material="steel" group="5" euler="0 0 3.403392" />
       <geom type="box" pos="-0.1709689 -0.04581097 0.094" size="0.0025 0.0235 0.0065" material="brass" group="1" euler="0 0 3.403392" contype="0" conaffinity="0" mass="0" />
-      <geom type="box" pos="-0.1454923 -0.084 0.228" size="0.008 0.0225 0.198" material="jade" group="5" euler="0 0 3.665191" />
-      <geom type="box" pos="-0.1463583 -0.0845 0.421" size="0.0125 0.023 0.012" material="steel" group="5" euler="0 0 3.665191" />
+      <geom type="box" pos="-0.1454923 -0.084 0.1615" size="0.008 0.0225 0.1315" material="jade" group="5" euler="0 0 3.665191" />
+      <geom type="box" pos="-0.1463583 -0.0845 0.288" size="0.0125 0.023 0.012" material="steel" group="5" euler="0 0 3.665191" />
       <geom type="box" pos="-0.1532865 -0.0885 0.094" size="0.0025 0.0235 0.0065" material="brass" group="1" euler="0 0 3.665191" contype="0" conaffinity="0" mass="0" />
-      <geom type="box" pos="-0.1187939 -0.1187939 0.228" size="0.008 0.0225 0.198" material="jade" group="5" euler="0 0 3.926991" />
-      <geom type="box" pos="-0.119501 -0.119501 0.421" size="0.0125 0.023 0.012" material="steel" group="5" euler="0 0 3.926991" />
+      <geom type="box" pos="-0.1187939 -0.1187939 0.1615" size="0.008 0.0225 0.1315" material="jade" group="5" euler="0 0 3.926991" />
+      <geom type="box" pos="-0.119501 -0.119501 0.288" size="0.0125 0.023 0.012" material="steel" group="5" euler="0 0 3.926991" />
       <geom type="box" pos="-0.1251579 -0.1251579 0.094" size="0.0025 0.0235 0.0065" material="brass" group="1" euler="0 0 3.926991" contype="0" conaffinity="0" mass="0" />
-      <geom type="box" pos="-0.084 -0.1454923 0.228" size="0.008 0.0225 0.198" material="jade" group="5" euler="0 0 4.18879" />
-      <geom type="box" pos="-0.0845 -0.1463583 0.421" size="0.0125 0.023 0.012" material="steel" group="5" euler="0 0 4.18879" />
+      <geom type="box" pos="-0.084 -0.1454923 0.1615" size="0.008 0.0225 0.1315" material="jade" group="5" euler="0 0 4.18879" />
+      <geom type="box" pos="-0.0845 -0.1463583 0.288" size="0.0125 0.023 0.012" material="steel" group="5" euler="0 0 4.18879" />
       <geom type="box" pos="-0.0885 -0.1532865 0.094" size="0.0025 0.0235 0.0065" material="brass" group="1" euler="0 0 4.18879" contype="0" conaffinity="0" mass="0" />
-      <geom type="box" pos="-0.0434816 -0.1622755 0.228" size="0.008 0.0225 0.198" material="jade" group="5" euler="0 0 4.45059" />
-      <geom type="box" pos="-0.04374042 -0.1632415 0.421" size="0.0125 0.023 0.012" material="steel" group="5" euler="0 0 4.45059" />
+      <geom type="box" pos="-0.0434816 -0.1622755 0.1615" size="0.008 0.0225 0.1315" material="jade" group="5" euler="0 0 4.45059" />
+      <geom type="box" pos="-0.04374042 -0.1632415 0.288" size="0.0125 0.023 0.012" material="steel" group="5" euler="0 0 4.45059" />
       <geom type="box" pos="-0.04581097 -0.1709689 0.094" size="0.0025 0.0235 0.0065" material="brass" group="1" euler="0 0 4.45059" contype="0" conaffinity="0" mass="0" />
-      <geom type="box" pos="-3.08611e-17 -0.168 0.228" size="0.008 0.0225 0.198" material="jade" group="5" euler="0 0 4.712389" />
-      <geom type="box" pos="-3.10448e-17 -0.169 0.421" size="0.0125 0.023 0.012" material="steel" group="5" euler="0 0 4.712389" />
+      <geom type="box" pos="-3.08611e-17 -0.168 0.1615" size="0.008 0.0225 0.1315" material="jade" group="5" euler="0 0 4.712389" />
+      <geom type="box" pos="-3.10448e-17 -0.169 0.288" size="0.0125 0.023 0.012" material="steel" group="5" euler="0 0 4.712389" />
       <geom type="box" pos="-3.251437e-17 -0.177 0.094" size="0.0025 0.0235 0.0065" material="brass" group="1" euler="0 0 4.712389" contype="0" conaffinity="0" mass="0" />
-      <geom type="box" pos="0.0434816 -0.1622755 0.228" size="0.008 0.0225 0.198" material="jade" group="5" euler="0 0 4.974188" />
-      <geom type="box" pos="0.04374042 -0.1632415 0.421" size="0.0125 0.023 0.012" material="steel" group="5" euler="0 0 4.974188" />
+      <geom type="box" pos="0.0434816 -0.1622755 0.1615" size="0.008 0.0225 0.1315" material="jade" group="5" euler="0 0 4.974188" />
+      <geom type="box" pos="0.04374042 -0.1632415 0.288" size="0.0125 0.023 0.012" material="steel" group="5" euler="0 0 4.974188" />
       <geom type="box" pos="0.04581097 -0.1709689 0.094" size="0.0025 0.0235 0.0065" material="brass" group="1" euler="0 0 4.974188" contype="0" conaffinity="0" mass="0" />
-      <geom type="box" pos="0.084 -0.1454923 0.228" size="0.008 0.0225 0.198" material="jade" group="5" euler="0 0 5.235988" />
-      <geom type="box" pos="0.0845 -0.1463583 0.421" size="0.0125 0.023 0.012" material="steel" group="5" euler="0 0 5.235988" />
+      <geom type="box" pos="0.084 -0.1454923 0.1615" size="0.008 0.0225 0.1315" material="jade" group="5" euler="0 0 5.235988" />
+      <geom type="box" pos="0.0845 -0.1463583 0.288" size="0.0125 0.023 0.012" material="steel" group="5" euler="0 0 5.235988" />
       <geom type="box" pos="0.0885 -0.1532865 0.094" size="0.0025 0.0235 0.0065" material="brass" group="1" euler="0 0 5.235988" contype="0" conaffinity="0" mass="0" />
-      <geom type="box" pos="0.1187939 -0.1187939 0.228" size="0.008 0.0225 0.198" material="jade" group="5" euler="0 0 5.497787" />
-      <geom type="box" pos="0.119501 -0.119501 0.421" size="0.0125 0.023 0.012" material="steel" group="5" euler="0 0 5.497787" />
+      <geom type="box" pos="0.1187939 -0.1187939 0.1615" size="0.008 0.0225 0.1315" material="jade" group="5" euler="0 0 5.497787" />
+      <geom type="box" pos="0.119501 -0.119501 0.288" size="0.0125 0.023 0.012" material="steel" group="5" euler="0 0 5.497787" />
       <geom type="box" pos="0.1251579 -0.1251579 0.094" size="0.0025 0.0235 0.0065" material="brass" group="1" euler="0 0 5.497787" contype="0" conaffinity="0" mass="0" />
-      <geom type="box" pos="0.1454923 -0.084 0.228" size="0.008 0.0225 0.198" material="jade" group="5" euler="0 0 5.759587" />
-      <geom type="box" pos="0.1463583 -0.0845 0.421" size="0.0125 0.023 0.012" material="steel" group="5" euler="0 0 5.759587" />
+      <geom type="box" pos="0.1454923 -0.084 0.1615" size="0.008 0.0225 0.1315" material="jade" group="5" euler="0 0 5.759587" />
+      <geom type="box" pos="0.1463583 -0.0845 0.288" size="0.0125 0.023 0.012" material="steel" group="5" euler="0 0 5.759587" />
       <geom type="box" pos="0.1532865 -0.0885 0.094" size="0.0025 0.0235 0.0065" material="brass" group="1" euler="0 0 5.759587" contype="0" conaffinity="0" mass="0" />
-      <geom type="box" pos="0.1622755 -0.0434816 0.228" size="0.008 0.0225 0.198" material="jade" group="5" euler="0 0 6.021386" />
-      <geom type="box" pos="0.1632415 -0.04374042 0.421" size="0.0125 0.023 0.012" material="steel" group="5" euler="0 0 6.021386" />
+      <geom type="box" pos="0.1622755 -0.0434816 0.1615" size="0.008 0.0225 0.1315" material="jade" group="5" euler="0 0 6.021386" />
+      <geom type="box" pos="0.1632415 -0.04374042 0.288" size="0.0125 0.023 0.012" material="steel" group="5" euler="0 0 6.021386" />
       <geom type="box" pos="0.1709689 -0.04581097 0.094" size="0.0025 0.0235 0.0065" material="brass" group="1" euler="0 0 6.021386" contype="0" conaffinity="0" mass="0" />
     </body>
     <body name="dining" pos="0 -3.65 0" euler="0 0 0">

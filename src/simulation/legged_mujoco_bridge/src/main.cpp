@@ -38,6 +38,10 @@ void run(rclcpp::Node& node) {
   const auto path = std::filesystem::absolute(node.declare_parameter<std::string>("scene", "simulator/mujoco/flat.xml"));
   const double timeout = node.declare_parameter("command_timeout", 1.);
   const double speed = node.declare_parameter("gripper_speed", .035);
+  const double grip_kp = node.declare_parameter("gripper_kp", 225.);
+  const double grip_kd = node.declare_parameter("gripper_kd", 5.6);
+  if (!(grip_kp > 0 && grip_kd >= 0) || !std::isfinite(grip_kp + grip_kd))
+    throw std::runtime_error("Invalid gripper gains");
   const int hz = node.declare_parameter("publish_hz", 50);
   char error[2048]{};
   std::unique_ptr<mjModel, decltype(&mj_deleteModel)> m(
@@ -128,7 +132,7 @@ void run(rclcpp::Node& node) {
       auto [q,v,u] = drives[i];
       double effort = i<18 ? cmd.kp[i]*(cmd.position[i]-d->qpos[q])
           +cmd.kd[i]*(cmd.velocity[i]-d->qvel[v])+cmd.effort_ff[i]
-          : 180*((i==18 ? gap : -gap)-d->qpos[q])-5*d->qvel[v];
+          : grip_kp*((i==18 ? gap : -gap)-d->qpos[q])-grip_kd*d->qvel[v];
       d->ctrl[u] = std::clamp(effort,m->actuator_ctrlrange[2*u],m->actuator_ctrlrange[2*u+1]);
     }
     mj_step(m.get(),d.get());

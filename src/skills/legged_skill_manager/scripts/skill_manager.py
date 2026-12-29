@@ -59,10 +59,11 @@ class MoveTarget(py_trees.behaviour.Behaviour):
 
 class MapSegment(py_trees.behaviour.Behaviour):
     """Project map waypoints every tick. Start/home commands remain body-relative."""
-    def __init__(self, track, start, end, duration, grip=0):
+    def __init__(self, track, start, end, duration, grip=0, *, limits=None):
         super().__init__('gripper' if grip else 'track_map')
         self.track, self.start, self.end = track, start, end
         self.duration, self.grip = duration, grip
+        self.linear, self.angular = limits or (track.node.max_linear, track.node.max_angular)
 
     def initialise(self):
         self.started = time.monotonic()
@@ -107,10 +108,10 @@ class MapSegment(py_trees.behaviour.Behaviour):
                 self.filtered_xyz[2] = previous[2]
             desired[:3] = self.filtered_xyz
         delta = math.dist(previous[:3], desired[:3])
-        fraction = min(1., node.max_linear*dt/max(delta, 1e-12))
+        fraction = min(1., self.linear*dt/max(delta, 1e-12))
         dot = min(1., abs(sum(x*y for x,y in zip(previous[3:],desired[3:]))))
         angle = 2*math.acos(dot)
-        turn = min(1., node.max_angular*dt/max(angle, 1e-12))
+        turn = min(1., self.angular*dt/max(angle, 1e-12))
         candidate = [x+fraction*(y-x) for x,y in zip(previous[:3],desired[:3])] + slerp(previous[3:],desired[3:],turn)
         if getattr(track, 'mobile', False):
             node.guard_head(candidate)
@@ -126,11 +127,32 @@ class MapSegment(py_trees.behaviour.Behaviour):
             node.grip_pub.publish(SkillGripper(session_id=track.session, command=self.grip))
             self.last_sent = now
         # Finish the rate-limited command, without checking physical FK.
-        if progress >= 1 and delta <= node.max_linear*dt+.002 and angle <= node.max_angular*dt+.001:
+        if progress >= 1 and delta <= self.linear*dt+.002 and angle <= self.angular*dt+.001:
             return py_trees.common.Status.SUCCESS
         if now-self.started > self.duration+5.:
             raise ValueError('map target moving faster than WBC command limits')
         return py_trees.common.Status.RUNNING
+
+
+class CarryLift(MapSegment):
+    """Finish the lift relative to the last commanded grasp pose, not the navigation home pose."""
+    def __init__(self, track):
+        super().__init__(track, None, None, 1.)
+
+    def initialise(self):
+        super().initialise()
+        node = self.track.node
+        cfg = node.skills_cfg['grasp']
+        xyz, quat = self.track.pose[:3], self.track.pose[3:]
+        # Keep 10 mm beyond the head guard, never force the arm forward.
+        retract = min(cfg['carry_retract_x'], max(0., xyz[0]-.45))
+        target = [xyz[0]-retract, xyz[1], node.ground+cfg['carry_height']]
+        node.check_bounds(target+quat)
+        node.guard_head(target+quat)
+        self.start = (True, xyz, quat)
+        self.end = (True, target, quat)
+        self.duration = max(.5, 1.5*math.dist(xyz, target)/self.linear)+.1
+        node.get_logger().info(f'CarryLift {self.track.object_id} target={target} retract_m={retract:.3f}')
 
 
 class MobileReach(py_trees.behaviour.Behaviour):
@@ -142,7 +164,10 @@ class MobileReach(py_trees.behaviour.Behaviour):
         self.cfg = track.node.skills_cfg['mobile_grasp']
         override = self.cfg.get('overrides', {}).get(track.object_id, {})
         self.stop_distance = override.get('stop_distance', self.cfg['stop_distance'])
-        if not .48 <= self.stop_distance <= .56:
+        self.approach_speed = override.get('approach_speed', .21)
+        if not .15 <= self.approach_speed <= self.cfg['forward_speed']:
+            raise ValueError('invalid mobile approach speed')
+        if not .48 <= self.stop_distance <= .60:
             raise ValueError('invalid mobile stop distance')
 
     def relative(self):
@@ -204,7 +229,7 @@ class MobileReach(py_trees.behaviour.Behaviour):
         self.track.pose, self.track.stamp = pose, now
         vx = 0.
         if self.stopped is None:
-            vx = min(self.cfg['forward_speed'], .21+.65*(x-stop))
+            vx = min(self.cfg['forward_speed'], self.approach_speed+.65*(x-stop))
         cmd = SkillTarget(session_id=self.track.session)
         cmd.target.header.stamp = node.get_clock().now().to_msg()
         cmd.target.ee_pose = pose
@@ -356,9 +381,6 @@ class AcquireObservation(MapSegment):
     def update(self):
         status = super().update()
         node = self.track.node
-        miss = node.vision.grasp_miss
-        if miss and miss[0] == node.vision.request_id and miss[1] >= self.since:
-            raise ValueError(f'grasp full-frame detection failed: no_target for {node.vision.miss_limit} consecutive frames')
         if time.monotonic()-self.started > node.skills_cfg['ggcnn']['timeout_sec']:
             raise ValueError('grasp observation timeout: '+node.vision.reason)
         self.track.estimate = node.vision.estimate(self.since)
@@ -388,18 +410,19 @@ class SkillManager(Node):
             raise ValueError('invalid mobile grasp limits')
         grasp, place, loc = cfg['grasp'], cfg['place'], cfg['localization']
         for vector, size in ((loc['link0_in_base'], 3),
-                             (place['bin_position'], 3), (place['carry_position'], 3),
+                             (place['bin_position'], 3),
                              (place['home_position'], 3)):
             if len(vector) != size or not all(math.isfinite(x) for x in vector):
                 raise ValueError('invalid manipulation vector')
         if not (place['bin_id'].strip() and .10 <= place['release_clearance'] <= .30
                 and 0 < place['bin_min_range'] <= place['bin_distance'] <= place['bin_max_range'] < 1.5
-                and place['carry_position'][2] > place['bin_position'][2]+.08):
+                and place['bin_position'][2]+.08 < grasp['carry_height'] <= .85):
             raise ValueError('invalid bin placement configuration')
         if not (0 < loc['max_age_sec'] <= 2 and 0 <= cfg['settle_sec'] <= 5
                 and .2 <= cfg['gripper_command_sec'] <= 10
                 and 0 < grasp['approach_distance'] <= .25
-                and 0 < grasp['lift_height'] <= grasp['carry_height'] <= .5
+                and 0 < grasp['lift_height'] <= grasp['intermediate_lift'] < grasp['carry_height']
+                and 0 <= grasp['carry_retract_x'] <= .1
                 and abs(grasp.get('forward_offset', 0.)) <= .05
                 and abs(grasp.get('lateral_offset', 0.)) <= .05
                 and math.isfinite(grasp.get('height_above_center', 0.))
@@ -564,12 +587,21 @@ class SkillManager(Node):
         track = SimpleNamespace(node=self, session=session, pose=start, stamp=time.monotonic(),
                                 frame=lambda closing: lambda wp: wp[1]+wp[2])
         dot = min(1., abs(sum(a*b for a,b in zip(start[3:],target[2]))))
-        duration = max(1., 1.5*math.dist(start[:3],target[1])/self.max_linear,
-                       3*math.acos(dot)/self.max_angular)
+        linear = cfg.get('observation_linear_speed', .12)
+        angular = cfg.get('observation_angular_speed', .60)
+        settle = cfg.get('observation_settle_sec', .30)
+        if not (0 < linear <= .18 and 0 < angular <= 1. and 0 <= settle <= 5.):
+            raise ValueError('invalid observation speed or settle time')
+        # The same segment issues both commands. Allow a full opening even for a short move.
+        duration = max(1., self.skills_cfg['gripper_command_sec'],
+                       1.5*math.dist(start[:3],target[1])/linear, 3*math.acos(dot)/angular)
         track.object_id = request.object_id
         track.mode = 'grasp'
-        steps = [MapSegment(track, (True, start[:3], start[3:]), target, duration),
-                 MapSegment(track, target, target, 1.)]
+        self.get_logger().info(f'Observe {request.object_id} move_and_open_s={duration:.2f} settle_s={settle:.2f}')
+        steps = [MapSegment(track, (True, start[:3], start[3:]), target, duration,
+                            grip=1, limits=(linear, angular))]
+        if settle:
+            steps.append(MapSegment(track, target, target, settle))
         steps.append(AcquireObservation(track, target))
         return py_trees.composites.Sequence(name='observe', memory=True, children=steps), track
 
@@ -612,7 +644,7 @@ class SkillManager(Node):
             at_bin = self.last_grasp.destination == 'bin'
             estimate = None if at_bin else self.last_grasp.estimate
             if at_bin:
-                orientation = [1., 0., 0., 0.]
+                orientation = start[3:]
         if estimate is not None:
             center, orientation = estimate.center, estimate.orientation
             cfg = dict(cfg, forward_offset=0., lateral_offset=0., height_above_center=0.)
@@ -682,7 +714,7 @@ class SkillManager(Node):
         horizontal = d*math.cos(pitch)
         pre = [x-horizontal*c, y-horizontal*s, z+d*math.sin(pitch)]
         low = [x, y, z+cfg['lift_height']]
-        high = [x, y, z+cfg['carry_height']]
+        high = [x, y, z+cfg['intermediate_lift']]
         if kind == 'place':
             self.get_logger().info(f'PlaceObject {request.object_id} -> original grasp point')
             move(high, stage='return_high')
@@ -710,9 +742,7 @@ class SkillManager(Node):
         grip(-1)
         move(low)
         move(high)
-        # Lift clear before rotating to the body-relative travel pose.
-        cx, cy, height = place['carry_position']
-        move([cx, cy, self.ground+height], local=True)
+        steps.append(CarryLift(track))
         tree = py_trees.composites.Sequence(name=kind+'_object', memory=True, children=steps)
         return tree, track
 
@@ -797,10 +827,7 @@ class SkillManager(Node):
                             observing = False
                             locked_grasp = grasp
                             walking = True
-                            opened = (True, track.pose[:3], track.pose[3:])
-                            tree = py_trees.composites.Sequence(name='mobile_reach', memory=True, children=[
-                                MapSegment(track, opened, opened, self.skills_cfg['gripper_command_sec'], 1),
-                                MobileReach(track, grasp)])
+                            tree = MobileReach(track, grasp)
                             continue
                         if walking and tree.status == py_trees.common.Status.SUCCESS:
                             walking = False

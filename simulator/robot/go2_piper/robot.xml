@@ -341,8 +341,8 @@
     <motor name="link6" joint="joint6" class="go2" ctrlrange="-5.0 5.0"/>
 
 
-    <motor name="finger1" joint="finger_joint1" ctrlrange="-4 4"/>
-    <motor name="finger2" joint="finger_joint2" ctrlrange="-4 4"/>
+    <motor name="finger1" joint="finger_joint1" ctrlrange="-5 5"/>
+    <motor name="finger2" joint="finger_joint2" ctrlrange="-5 5"/>
   </actuator>
 
 <!-- <equality>

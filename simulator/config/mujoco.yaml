@@ -11,6 +11,8 @@
     feedback_timeout: 0.5
 /mujoco/mujoco_sim:
   ros__parameters:
+    gripper_kp: 225.0  # 单指位置增益 N/m
+    gripper_kd: 5.6  # 单指速度阻尼 N·s/m
     viewport:
       mode: chase  # F1 free 自由，F2 follow 前方回看，F3 chase 后方跟随
       distance: 2.8  # 视点到观察中心的距离，米
@@ -23,5 +25,5 @@
 /mujoco/wbc_command_coordinator:
   ros__parameters:
     navigation:
-      spin_gain: 2.0  # 原地旋转时的低速角速度及加速度倍率
-      spin_min_yaw: 0.36  # rad/s，设为 0 且倍率设为 1 可关闭
+      spin_gain: 1.8  # 原地旋转时的低速角速度及加速度倍率
+      spin_min_yaw: 0.35  # rad/s，设为 0 且倍率设为 1 可关闭

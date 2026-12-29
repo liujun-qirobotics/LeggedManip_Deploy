@@ -1,0 +1,125 @@
+{
+  "version": "1.0",
+  "root_node_id": "seq",
+  "nodes": [
+    {
+      "id": "seq",
+      "type": "Sequence"
+    },
+    {
+      "id": "goto_3",
+      "type": "GoToGoal",
+      "data": {
+        "params": {
+          "x": 7.8687,
+          "y": -2.70524,
+          "yaw": -0.72,
+          "approach_handoff_m": 0.05
+        }
+      }
+    },
+    {
+      "id": "align_3",
+      "type": "ApproachObject",
+      "data": {
+        "params": {
+          "object_id": "Can_01",
+          "object_position": [
+            8.41,
+            -3.18,
+            0.052
+          ],
+          "target_yaw": -0.72
+        }
+      }
+    },
+    {
+      "id": "pick_3",
+      "type": "GraspObject",
+      "data": {
+        "params": {
+          "object_id": "Can_01",
+          "object_position": [
+            8.41,
+            -3.18,
+            0.052
+          ]
+        }
+      }
+    },
+    {
+      "id": "bin_nav_3",
+      "type": "GoToGoal",
+      "data": {
+        "params": {
+          "x": 0.9,
+          "y": 1.62,
+          "yaw": 1.5707963267948966,
+          "approach_handoff_m": 0.05
+        }
+      }
+    },
+    {
+      "id": "bin_align_3",
+      "type": "ApproachObject",
+      "data": {
+        "params": {
+          "object_id": "TrashBin_01",
+          "object_position": [
+            0.9,
+            2.18,
+            0.30
+          ],
+          "target_yaw": 1.5707963267948966
+        }
+      }
+    },
+    {
+      "id": "place_3",
+      "type": "PlaceObject",
+      "data": {
+        "params": {
+          "object_id": "Can_01"
+        }
+      }
+    }
+  ],
+  "edges": [
+    {
+      "type": "execution",
+      "source": "seq",
+      "target": "goto_3",
+      "order": 0
+    },
+    {
+      "type": "execution",
+      "source": "seq",
+      "target": "align_3",
+      "order": 1
+    },
+    {
+      "type": "execution",
+      "source": "seq",
+      "target": "pick_3",
+      "order": 2
+    },
+    {
+      "type": "execution",
+      "source": "seq",
+      "target": "bin_nav_3",
+      "order": 3
+    },
+    {
+      "type": "execution",
+      "source": "seq",
+      "target": "bin_align_3",
+      "order": 4
+    },
+    {
+      "type": "execution",
+      "source": "seq",
+      "target": "place_3",
+      "order": 5
+    }
+  ]
+}
